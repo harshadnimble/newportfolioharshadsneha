@@ -22,7 +22,7 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
 
   return (
     <header className="sticky top-4 z-50 px-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-white/10 bg-[#0d0e0b]/95 py-2.5 pl-2 pr-3 text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:pl-3 sm:pr-5">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0d0e0b]/95 py-2.5 pl-2 pr-2 text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:gap-4 sm:pl-3 sm:pr-5">
         <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
           {leftLinks.map((link) =>
             link.active ? (
@@ -46,13 +46,13 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
           )}
         </nav>
 
-        <a href={getHref("#home")} className="flex shrink-0 items-center gap-2">
+        <a href={getHref("#home")} className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-ink">
             <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
               <path d="M6 16 L12 7 L18 16" />
             </svg>
           </span>
-          <span className="font-display whitespace-nowrap text-base font-bold tracking-tight sm:text-lg">
+          <span className="max-w-[min(52vw,14rem)] truncate font-display text-sm font-bold tracking-tight sm:text-lg">
             {profile.name}
           </span>
         </a>
@@ -70,7 +70,7 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
         </nav>
 
         <button
-          className="text-white md:hidden"
+          className="flex min-h-11 min-w-11 items-center justify-center text-white md:hidden"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -94,8 +94,8 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
               onClick={() => setMenuOpen(false)}
               className={
                 link.active
-                  ? "rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink"
-                  : "px-4 py-2 text-sm font-medium text-white/70"
+                  ? "flex min-h-11 items-center rounded-full bg-lime px-4 text-sm font-semibold text-ink"
+                  : "flex min-h-11 items-center px-4 text-sm font-medium text-white/70"
               }
             >
               {link.label}

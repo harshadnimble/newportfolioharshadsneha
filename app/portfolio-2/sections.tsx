@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -341,7 +341,7 @@ function SelectedWork() {
                       active === index ? "bg-white" : "bg-transparent"
                     }`}
                   />
-                  <h3 className={`font-display leading-tight transition-[font-size,font-weight] duration-300 ${active === index ? "text-[38px] font-bold" : "text-base font-normal sm:text-xl md:text-[1.4rem]"}`}>
+                  <h3 className={`font-display leading-tight transition-[font-size,font-weight] duration-300 ${active === index ? "text-[clamp(1.25rem,8vw,2.375rem)] font-bold md:text-[38px]" : "text-base font-normal sm:text-xl md:text-[1.4rem]"}`}>
                     {role.href ? (
                       <a href={role.href} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
                         {role.company}
@@ -385,7 +385,7 @@ function WhyWorkWithMe() {
       />
       <div className="relative mx-auto max-w-[1600px] pt-28 md:pt-40">
         <Reveal className="text-center">
-          <h2 className="whitespace-nowrap font-bold leading-[1.05] text-3xl sm:text-5xl md:text-[clamp(4rem,5.8vw,7rem)]">
+          <h2 className="font-bold leading-[1.05] text-[clamp(1.8rem,8vw,3rem)] sm:text-5xl md:text-[clamp(4rem,5.8vw,7rem)]">
             Why <span className="text-[#C2F22E]">Work With Me?</span>
           </h2>
           <p className="mt-8 text-base text-white/90 sm:text-lg md:text-2xl">Fast-track your Digital Projects</p>
@@ -706,15 +706,11 @@ function FAQ() {
 }
 
 function ContactFooter() {
-  const [year, setYear] = useState(2026);
+  const year = new Date().getFullYear();
   const socials = [
     { label: "Behance", href: "https://www.behance.net/harshadnimble" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/harshad-nimble-43378a197/" },
   ];
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
 
   return (
     <footer id="portfolio-contact" className="relative overflow-hidden px-6 pb-16 pt-24 text-white sm:px-10 md:pt-32">
@@ -748,7 +744,7 @@ function ContactFooter() {
                   href="mailto:harshadnimble@gmail.com"
                   className="under-multi-parent mt-3 inline-block text-lg text-white"
                 >
-                  <span className="under-multi">harshadnimble@gmail.com</span>
+                  <span className="under-multi break-all text-base sm:text-lg">harshadnimble@gmail.com</span>
                 </a>
               </div>
               <ul className="flex gap-4">
