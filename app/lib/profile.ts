@@ -1,0 +1,82 @@
+export const profile = {
+  name: "Harshad Nimble",
+  initials: "HN",
+  role: "Lead Visual Designer",
+  company: "Sharpsell.ai",
+  location: "Mumbai, Maharashtra, India",
+  tagline: "BRAND IDENTITY + VISUAL DESIGN + UI/UX + ART DIRECTION",
+  bio: "As the Lead Visual Designer at Sharpsell.ai, I drive the creative vision behind our user experiences — shaping brand identity, product visuals and campaign design end to end.",
+  behance: "https://www.behance.net/harshadnimble",
+  linkedin: "https://www.linkedin.com/in/harshad-nimble-43378a197/",
+};
+
+export const education = [
+  {
+    school: "Zee Institute of Creative Art (ZICA)",
+    location: "Borivali, Mumbai",
+    period: "2018 — 2022",
+  },
+];
+
+export const certifications = [
+  { name: "Fundamentals of Digital Marketing", issuer: "Google" },
+  { name: "Content and Creative Design Certification", issuer: "LinkedIn" },
+  { name: "Digital Marketing Certified", issuer: "HubSpot Academy" },
+  { name: "Apple Ads Certified", issuer: "Apple" },
+];
+
+export const experience = [
+  {
+    company: "Sharpsell.ai",
+    role: "Lead Visual Designer",
+    period: "Current",
+    description:
+      "Driving creative vision across product and brand — visual design, brand identity and campaign work.",
+  },
+];
+
+export const interests = [
+  "Brand Identity",
+  "Typography",
+  "UI/UX Design",
+  "Art Direction",
+  "Motion Design",
+];
+
+export const tools = ["Ps", "Ai", "Id", "Xd", "Fg"];
+
+export type WorkSectionData = {
+  slug: string;
+  label: string;
+  title: string;
+  description: string;
+};
+
+export const workSections: WorkSectionData[] = [
+  {
+    slug: "logofolio",
+    label: "Portfolio — LogoFolio",
+    title: "LogoFolio",
+    description:
+      "A collection of logo and mark design work. Real case studies from Behance are being migrated in here.",
+  },
+  {
+    slug: "visual-identity",
+    label: "Portfolio — Visual Identity",
+    title: "Visual Identity",
+    description:
+      "Brand identity systems — logo, color, type and guidelines built for cohesive, recognizable brands.",
+  },
+  {
+    slug: "website-design",
+    label: "Portfolio — Website Design",
+    title: "Website Design",
+    description: "Web design and product UI work, from concept to responsive layouts.",
+  },
+  {
+    slug: "social-media",
+    label: "Portfolio — Social Media",
+    title: "Social Media Design",
+    description: "Campaign and content design for social — templates, carousels and ad creative.",
+  },
+];

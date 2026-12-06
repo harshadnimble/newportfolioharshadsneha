@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --lime: #C2F22E;
+  --lime-dim: #b8e632;
+  --ink: #111210;
+  --ink-soft: #2a2b27;
+  --paper: #ffffff;
+  --mist: #f6f7ef;
+  --muted: #68695f;
+  --line: rgba(17, 18, 16, 0.1);
+}
+
+@theme inline {
+  --color-lime: var(--lime);
+  --color-lime-dim: var(--lime-dim);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-muted: var(--muted);
+  --font-display: var(--font-poppins);
+  --font-sans: var(--font-poppins);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:black;
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+@property --reveal {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.radial-mask-bg-fill {
+  --reveal: 0%;
+  -webkit-mask-image: radial-gradient(circle at center, black var(--reveal), transparent calc(var(--reveal) + 18%));
+  mask-image: radial-gradient(circle at center, black var(--reveal), transparent calc(var(--reveal) + 18%));
+  transition: --reveal 0.5s ease;
+}
+
+.group:hover .radial-mask-bg-fill {
+  --reveal: 150%;
+}
+
+.under-multi {
+  transition: background-size 0.6s ease;
+  background-image: linear-gradient(#fff, #fff);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+}
+
+.under-multi-parent:hover .under-multi {
+  background-size: 100% 1px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}

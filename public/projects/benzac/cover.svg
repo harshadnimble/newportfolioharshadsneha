@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#f2efed"/>
+  <circle cx="1000" cy="170" r="270" fill="#e94550"/>
+  <circle cx="1000" cy="170" r="190" fill="#f2efed"/>
+  <circle cx="1000" cy="170" r="112" fill="#e94550"/>
+  <path d="M0 650H1200V800H0z" fill="#191919"/>
+  <path d="M78 82H216" stroke="#191919" stroke-width="4"/>
+  <text x="78" y="372" fill="#191919" font-family="Arial, Helvetica, sans-serif" font-size="146" font-weight="700" letter-spacing="-8">BENZAC</text>
+  <text x="84" y="440" fill="#595454" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" letter-spacing="6">CAMPAIGN FILMS</text>
+  <text x="84" y="734" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" letter-spacing="5">BENZAC INDIA · SHORT-FORM VIDEO</text>
+</svg>
