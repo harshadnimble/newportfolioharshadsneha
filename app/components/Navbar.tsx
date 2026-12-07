@@ -5,13 +5,13 @@ import { profile } from "../lib/profile";
 const leftLinks: { label: string; href: string; active?: boolean }[] = [
   { label: "Home", href: "#home", active: true },
   { label: "About", href: "#about" },
-  { label: "Service", href: "#service" },
+  { label: "Services", href: "#services" },
 ];
 
 const rightLinks: { label: string; href: string; active?: boolean }[] = [
-  { label: "Resume", href: "#resume" },
-  { label: "Project", href: "#project" },
-  { label: "Contact", href: "#connect" },
+  { label: "Awards", href: "#awards" },
+  { label: "Work", href: "#selected-work" },
+  { label: "Contact", href: "#portfolio-contact" },
 ];
 
 const allLinks = [...leftLinks, ...rightLinks];
@@ -90,7 +90,7 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
           {allLinks.map((link) => (
             <a
               key={link.label}
-              href={link.href}
+              href={getHref(link.href)}
               onClick={() => setMenuOpen(false)}
               className={
                 link.active
