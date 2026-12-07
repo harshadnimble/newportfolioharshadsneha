@@ -1,81 +1,97 @@
 import Image from "next/image";
 
+const workPreviews = [
+  {
+    href: "/portfolio/khelo-fantasy",
+    src: "/projects/khelo-fantasy/gallery/image-01.jpg",
+    alt: "Khelo Fantasy Live app and campaign design",
+    className:
+      "left-[3%] top-[8%] z-20 aspect-[0.88] w-[45%] sm:left-[7%] sm:w-[42%] lg:left-[2%] lg:top-[8%] lg:w-[42%]",
+    sizes: "(max-width: 640px) 42vw, 260px",
+  },
+  {
+    href: "/portfolio/amg",
+    src: "/projects/amg/gallery/amgperformancecentermumbai_1661752926_2915317307140016054_11335775649.jpg",
+    alt: "AMG automotive campaign artwork",
+    className:
+      "right-[1%] top-[20%] z-10 aspect-[1.16] w-[54%] sm:right-[2%] sm:top-[14%] sm:w-[54%] lg:right-[0%] lg:top-[17%] lg:w-[55%]",
+    sizes: "(max-width: 640px) 50vw, 360px",
+  },
+  {
+    href: "/portfolio/olivia",
+    src: "/projects/olivia/gallery/image-01.jpg",
+    alt: "Olivia beauty campaign artwork",
+    className:
+      "bottom-[4%] right-[8%] z-30 aspect-[1.48] w-[50%] sm:bottom-[3%] sm:right-[11%] sm:w-[48%] lg:bottom-[3%] lg:right-[12%] lg:w-[48%]",
+    sizes: "(max-width: 640px) 46vw, 340px",
+  },
+];
+
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[max(42rem,calc(100svh-5rem))] w-full items-center overflow-hidden bg-[#090a08] text-white md:min-h-[calc(100svh-5rem)]"
+      aria-labelledby="hero-heading"
+      className="relative isolate min-h-[calc(100svh-5rem)] overflow-hidden bg-[#050706] text-white"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse at 67% 55%, rgba(133, 205, 37, 0.19), transparent 44%), linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px)",
+        backgroundSize: "auto, 54px 54px, 54px 54px",
+      }}
     >
-      <div className="absolute inset-0">
-        <Image
-          src="/banner-2.png"
-          alt="Harshad Nimble seated at his keyboard in his design studio"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[58%_center]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/45 to-transparent md:from-black/85 md:via-black/25" />
-      </div>
-
-      <div className="relative z-10 w-full px-6 py-16 sm:px-10 md:px-16 lg:px-24">
-        <div className="max-w-[48rem]" data-enter>
-          <p className="mb-5 flex items-center gap-4 font-display text-xs font-semibold uppercase tracking-[0.55em] text-white/90 sm:text-sm">
-            Designer <span className="h-px w-24 bg-white/80 sm:w-36" />
+      <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] w-full max-w-[1600px] grid-cols-1 items-center gap-5 px-6 py-12 sm:px-10 md:px-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-4 lg:px-16 lg:py-10">
+        <div className="relative z-30 max-w-[760px]" data-enter>
+          <p className="mb-5 font-display text-sm font-semibold uppercase tracking-wide text-lime sm:mb-6 sm:text-base">
+            Product &amp; Brand Designer
           </p>
-          <h1 className="font-display text-[clamp(3.25rem,9.4vw,8rem)] font-black uppercase leading-[0.82] tracking-[-0.055em]">
-            <span className="block">Harshad</span>
-            <span className="block italic text-[#b9f400]">Nimble</span>
+          <h1
+            id="hero-heading"
+            className="font-display text-[clamp(3rem,8.4vw,5.7rem)] font-bold leading-[0.96] tracking-[-0.055em] sm:text-[clamp(4rem,7.2vw,6.5rem)] lg:text-[clamp(4.1rem,5.7vw,5.8rem)]"
+          >
+            <span className="block">Design That</span>
+            <span className="block">Speaks</span>
+            <span className="block text-lime lg:whitespace-nowrap">to Your Audience</span>
           </h1>
-          <p className="mt-6 font-display text-[0.68rem] font-bold uppercase tracking-[0.34em] text-white/90 sm:text-sm sm:tracking-[0.42em]">
-            Motion <span className="px-2 text-[#b9f400]">•</span> Graphics <span className="px-2 text-[#b9f400]">•</span> Branding
+          <p className="mt-6 max-w-[600px] text-base leading-relaxed text-white/70 sm:mt-8 sm:text-lg sm:leading-[1.6]">
+            I create brand identities, motion graphics, and digital experiences
+            that help brands connect with the people they want to reach.
           </p>
-          <p className="mt-10 max-w-sm font-display text-3xl font-semibold italic leading-[0.95] text-white sm:text-5xl">
-            Design<br />Create<br />Inspire
-            <span className="mt-3 block h-1 w-44 -rotate-6 rounded-full bg-[#b9f400]" />
-          </p>
-          <ul className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5" aria-label="Creative and development tools">
-            <li>
-              <button type="button" aria-label="Adobe After Effects" title="After Effects" className="group relative flex size-10 items-center justify-center rounded-lg border border-[#9992ff]/70 bg-[#1b1140]/90 shadow-[0_0_14px_rgba(153,146,255,0.12)] transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#c5c1ff] hover:shadow-[0_0_22px_rgba(153,146,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5c1ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://img.icons8.com/color/48/adobe-after-effects.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">After Effects</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-label="Adobe Premiere Pro" title="Premiere Pro" className="group relative flex size-10 items-center justify-center rounded-lg border border-[#9b9dff]/70 bg-[#101640]/90 shadow-[0_0_14px_rgba(115,120,255,0.12)] transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#c8caff] hover:shadow-[0_0_22px_rgba(115,120,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8caff] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://img.icons8.com/color/48/adobe-premiere-pro.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">Premiere Pro</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-label="Adobe Photoshop" title="Photoshop" className="group relative flex size-10 items-center justify-center rounded-lg border border-[#36c8ff]/70 bg-[#06283a]/90 shadow-[0_0_14px_rgba(54,200,255,0.12)] transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#8ae1ff] hover:shadow-[0_0_22px_rgba(54,200,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8ae1ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://img.icons8.com/color/48/adobe-photoshop.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">Photoshop</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-label="Adobe Illustrator" title="Illustrator" className="group relative flex size-10 items-center justify-center rounded-lg border border-[#ffbd4b]/70 bg-[#39220a]/90 shadow-[0_0_14px_rgba(255,189,75,0.12)] transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#ffda8a] hover:shadow-[0_0_22px_rgba(255,189,75,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffda8a] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://img.icons8.com/color/48/adobe-illustrator.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">Illustrator</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-label="Figma" title="Figma" className="group relative flex size-10 items-center justify-center rounded-lg border border-white/35 bg-black/75 transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-white/80 hover:shadow-[0_0_22px_rgba(255,255,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://img.icons8.com/color/48/figma--v1.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">Figma</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-label="Visual Studio Code" title="VS Code" className="group relative flex size-10 items-center justify-center rounded-lg border border-[#36a9f4]/50 bg-[#071e32]/90 transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#74c7ff] hover:shadow-[0_0_22px_rgba(54,169,244,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#74c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://img.icons8.com/color/48/visual-studio-code-2019.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">VS Code</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-label="Google Antigravity" title="Antigravity" className="group relative flex size-10 items-center justify-center rounded-lg border border-[#8fa6ff]/45 bg-[#101426]/90 transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#a7c7ff] hover:shadow-[0_0_22px_rgba(92,151,255,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a7c7ff] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">Antigravity</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-label="Google Stitch" title="Google Stitch" className="group relative flex size-10 items-center justify-center rounded-lg border border-[#8ee5da]/45 bg-[#071f20]/90 transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#9af4e8] hover:shadow-[0_0_22px_rgba(87,221,203,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9af4e8] focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:size-11">
-                <Image unoptimized src="https://www.gstatic.com/labs-code/stitch/favicon-512x512.png" alt="" width={28} height={28} className="object-contain transition-transform duration-200 group-hover:scale-110" /><span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">Google Stitch</span>
-              </button>
-            </li>
-          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
+            <a
+              href="#selected-work"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-lime px-6 text-base font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:bg-lime-dim active:translate-y-0 sm:px-7"
+            >
+              View Selected Work <span aria-hidden="true" className="text-xl leading-none">→</span>
+            </a>
+            <a
+              href="#portfolio-contact"
+              className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/75 px-6 text-base font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:border-lime hover:text-lime active:translate-y-0 sm:px-7"
+            >
+              Let&apos;s Collaborate
+            </a>
+          </div>
+        </div>
+
+        <div className="relative mx-auto h-[370px] w-full max-w-[620px] sm:h-[500px] lg:h-[570px]" role="group" aria-label="Selected design work">
+          <div aria-hidden="true" className="absolute inset-[15%] rounded-full bg-lime/15 blur-[90px]" />
+          {workPreviews.map((work) => (
+            <a
+              key={work.src}
+              href={work.href}
+              aria-label={`View ${work.alt}`}
+              className={`group absolute overflow-hidden rounded-xl border border-white/35 bg-[#111511] shadow-[0_24px_70px_rgba(0,0,0,0.55)] transition duration-300 hover:z-40 hover:-translate-y-1 hover:border-lime/80 hover:shadow-[0_24px_80px_rgba(122,198,38,0.24)] sm:rounded-2xl ${work.className}`}
+            >
+              <Image
+                src={work.src}
+                alt={work.alt}
+                fill
+                priority={work.src.includes("khelo-fantasy")}
+                sizes={work.sizes}
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
+              />
+            </a>
+          ))}
+          <span aria-hidden="true" className="absolute bottom-[1%] right-[2%] z-40 text-5xl leading-none text-white/60">✦</span>
         </div>
       </div>
     </section>
