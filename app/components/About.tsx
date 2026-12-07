@@ -3,33 +3,46 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative overflow-hidden px-4 py-8 text-white sm:px-6 md:px-0 md:py-10"
+      className="px-4 py-5 text-white sm:px-6 sm:py-7 lg:px-8"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[radial-gradient(ellipse_at_bottom_right,rgba(205,251,63,0.2),transparent_65%)]"
-      />
-      <div className="relative flex min-h-[338px] flex-col items-stretch gap-3 md:flex-row md:gap-[17px]">
-        <div className="flex h-14 w-full shrink-0 items-center rounded-2xl bg-lime px-5 text-ink md:my-auto md:h-[500px] md:w-[150px] md:justify-center md:rounded-l-none md:rounded-r-[21px] md:px-0">
-          <span className="font-display text-2xl font-bold leading-none tracking-tight md:-rotate-90 md:whitespace-nowrap md:text-[4.5rem]">
-            Experience
+      <div className="mx-auto max-w-6xl rounded-2xl border border-white/20 bg-[#191919] p-4 sm:p-6">
+        <div className="flex items-center gap-3 border-b border-white/20 pb-5 sm:gap-4 sm:pb-6">
+          <span className="flex min-h-14 min-w-20 items-center justify-center rounded-xl bg-lime px-4 text-lg font-semibold text-ink sm:min-h-14 sm:min-w-[88px] sm:text-xl">
+            About
           </span>
+          <div>
+            <h2 id="about-heading" className="font-display text-2xl font-bold leading-tight sm:text-3xl">
+              About <span className="text-lime">Me</span>
+            </h2>
+            <p className="mt-1 text-sm text-white/75 sm:text-base">
+              Creative Designer <span aria-hidden="true">·</span> 8+ Years Experience
+            </p>
+          </div>
         </div>
 
-        <div className="min-w-0 flex-1 rounded-[21px] border border-white/20 bg-[#191919] px-5 py-6 sm:px-6 md:px-[19px] md:py-8">
-          <h2 id="about-heading" className="font-display text-[2rem] font-bold leading-tight sm:text-[2.4rem] md:text-[4.6rem]">
-            About <span className="text-[#C2F22E]">Me</span>
-          </h2>
-          <p className="mt-2 max-w-7xl text-sm leading-[1.35] text-white/95 md:text-[25px]">
-            I&apos;m Harshad Nimble, a Creative Designer with 8+ years of experience in graphic design, motion graphics, video editing, creative strategy, and brand communication. I specialize in creating impactful brand visuals, engaging digital experiences, motion graphics, and marketing creatives. I have worked across industries including sports, e-commerce, automotive, and real estate, combining creative thinking with visual storytelling to deliver meaningful design solutions.
+        <div className="py-5 sm:py-6">
+          <h3 className="font-display text-base font-semibold sm:text-lg">
+            Creative thinking meets visual storytelling.
+          </h3>
+          <p className="mt-3 max-w-5xl text-sm leading-relaxed text-white/70 sm:text-base">
+            I&apos;m Harshad Nimble, a Creative Designer with 8+ years of experience in graphic design, motion graphics, video editing, and creative strategy. I create impactful brand visuals, digital experiences, and marketing campaigns for brands across multiple industries.
           </p>
 
-          <h3 className="mt-4 font-display text-[2rem] font-bold leading-tight sm:text-[2.4rem] md:text-[3.6rem]">
-            <span className="text-[#C2F22E]">Education</span>
-          </h3>
-          <div className="mt-2 space-y-1 text-base leading-relaxed text-white/95 md:text-[25px] md:leading-5">
-            <p>VFX in Film Making</p>
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+            <div className="rounded-xl bg-[#252525] p-4 sm:p-5">
+              <p className="font-display text-2xl font-bold leading-none text-lime">08+</p>
+              <p className="mt-5 text-sm text-white/90">Years of Experience</p>
+            </div>
+            <div className="rounded-xl bg-[#252525] p-4 sm:p-5">
+              <p className="font-display text-2xl font-bold leading-none text-lime">50+</p>
+              <p className="mt-5 text-sm text-white/90">Brands Worked With</p>
+            </div>
           </div>
+        </div>
+
+        <div className="border-t border-white/20 pt-5 sm:pt-6">
+          <h3 className="font-display text-base font-semibold text-white/90 sm:text-lg">Education</h3>
+          <p className="mt-4 text-sm text-white/90 sm:text-base">VFX in Film Making</p>
         </div>
       </div>
     </section>
