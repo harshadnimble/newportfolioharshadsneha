@@ -177,7 +177,7 @@ export default function CaseStudiesBento({
             {/* Hero Feature Card */}
             <Link
               href={`/portfolio/${hero.slug}`}
-              className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border-2 border-[#C2F22E]/85 bg-[#17120e] shadow-[0_0_32px_rgba(194,242,46,0.16)] transition-all duration-300 hover:border-[#C2F22E] sm:min-h-[420px] md:col-span-2 lg:col-span-8 lg:row-span-2"
+              className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[#C2F22E]/75 bg-[#17120e] shadow-[0_0_28px_rgba(194,242,46,0.14)] transition-all duration-300 hover:border-[#C2F22E] sm:min-h-[420px] md:col-span-2 lg:col-span-8 lg:row-span-2"
             >
               <div className="absolute inset-0 grid grid-cols-[1.35fr_0.65fr] gap-2 p-2.5 sm:p-3">
                 <div className="relative h-full w-full overflow-hidden rounded-xl">

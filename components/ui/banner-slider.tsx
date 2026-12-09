@@ -71,9 +71,9 @@ function CoverflowBannerCard({
       data-banner-index={index}
       aria-label={item.title}
       style={{ x, scale, rotateY, opacity, zIndex, transformStyle: "preserve-3d" }}
-      className="group absolute left-1/2 top-1/2 -ml-[calc(var(--bw)/2)] -mt-[calc(var(--bh)/2)] h-[var(--bh)] w-[var(--bw)] cursor-pointer overflow-hidden rounded-2xl border border-white/20 bg-[#121411] p-1 shadow-[0_24px_64px_rgba(0,0,0,0.75)] transition-colors hover:border-[#C2F22E]/70"
+      className="group absolute left-1/2 top-1/2 -ml-[calc(var(--bw)/2)] -mt-[calc(var(--bh)/2)] h-[var(--bh)] w-[var(--bw)] cursor-pointer overflow-hidden rounded-xl border border-white/12 bg-[#121411] shadow-[0_24px_64px_rgba(0,0,0,0.75)] transition-colors hover:border-[#C2F22E]/60"
     >
-      <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#0d0e0c]">
+      <div className="relative h-full w-full overflow-hidden bg-[#0d0e0c]">
         <Image
           src={item.src}
           alt={item.title}
@@ -103,7 +103,7 @@ export function BannerSlider({
   ),
   subtitle = "A curated showcase of branding, UI/UX, motion graphics, and digital campaigns.",
   portfolioHref = "/portfolio",
-  interval = 3600,
+  interval = 1800,
   className,
 }: BannerSliderProps) {
   const n = items.length;
@@ -115,7 +115,7 @@ export function BannerSlider({
   const [activeItem, setActiveItem] = React.useState<BannerSlideItem | null>(null);
   const dragging = React.useRef<{ x: number; p: number; moved: boolean } | null>(null);
   const ref = React.useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.25 });
+  const inView = useInView(ref, { amount: 0.1 });
   const reduce = useReducedMotion();
 
   const [geo, setGeo] = React.useState({ bw: 248, bh: 470, stepX: 112, h: 500 });
@@ -150,7 +150,7 @@ export function BannerSlider({
     (to: number) => {
       target.current = to;
       setActiveIndex(((to % n) + n) % n);
-      animate(pos, to, { duration: 0.85, ease });
+      animate(pos, to, { duration: 0.42, ease });
       setTick((t) => t + 1);
     },
     [pos, n],
