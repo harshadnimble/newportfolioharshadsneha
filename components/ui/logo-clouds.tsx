@@ -84,18 +84,29 @@ function LogoItem({
         opacity: 1,
         transition: { type: "spring", stiffness: 340, damping: 24 },
       }}
-      className="flex h-16 w-full shrink-0 cursor-default items-center justify-center rounded-2xl border border-white/15 bg-[radial-gradient(circle_at_50%_35%,rgba(176,186,162,0.58)_0%,rgba(118,126,108,0.48)_55%,rgba(68,74,62,0.46)_100%)] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_20px_rgba(0,0,0,0.28)] backdrop-blur-md transition-colors hover:border-lime/55 sm:h-[4.25rem] sm:w-36"
+      className="group relative flex h-16 w-full shrink-0 cursor-default items-center justify-center overflow-hidden rounded-xl border border-white/12 bg-gradient-to-b from-[#20231e]/95 via-[#181a16]/95 to-[#121411]/95 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-md transition-colors hover:border-[#C2F22E]/45 sm:h-[5.25rem] sm:rounded-2xl sm:px-4 sm:py-3"
       title={logo.name}
     >
-      {logo.icon}
+      {/* Gentle soft center luminance so both light & dark brand logos remain clear */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_75%_at_50%_50%,rgba(168,175,162,0.4)_0%,rgba(88,94,82,0.18)_62%,transparent_100%)]"
+      />
+      <span className="relative z-10 flex h-full w-full items-center justify-center">
+        {logo.icon}
+      </span>
     </motion.div>
   );
 }
 
 export default function LogoCloudSwap({
   logos = DEFAULT_LOGOS,
-  title = <>Trusted by Founders and <span className="text-[#C2F22E]">Brands</span></>,
-  subtitle = "Teams I've designed brand identity, UI/UX, and motion work for.",
+  title = (
+    <>
+      Trusted by Founders and <span className="text-[#C2F22E]">Brands</span>
+    </>
+  ),
+  subtitle = "Teams I've designed brand identity, UI/UX, and motion work for — from startups to global leaders.",
   interval = 3200,
   stagger = 0.11,
   className,
@@ -109,33 +120,22 @@ export default function LogoCloudSwap({
 
   return (
     <section
-      className={cn("w-full bg-transparent px-4 py-12 text-white sm:py-16", className)}
+      className={cn("relative w-full bg-transparent px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12", className)}
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+      <div className="mx-auto max-w-3xl text-center">
+        <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+          Clients &amp; Partners
+        </span>
+        <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-3 text-sm text-white/60">{subtitle}</p>
+          <p className="mt-3 text-sm text-white/60 sm:text-base">{subtitle}</p>
         )}
       </div>
 
-      <div className="mx-auto mt-10 max-w-7xl sm:mt-12">
-        <div className="hidden items-center justify-center gap-4 sm:flex sm:flex-wrap sm:gap-5 md:gap-6">
-          {logos.map((logo, i) => (
-            <LogoItem
-              key={logo.id ?? i}
-              logo={logo}
-              index={i}
-              isWaving={waving}
-              stagger={stagger}
-              totalCount={logos.length}
-              onDone={() => setWaving(false)}
-            />
-          ))}
-        </div>
-
-        <div className="grid grid-cols-2 place-items-stretch gap-3 sm:hidden">
+      <div className="mx-auto mt-10 max-w-[1400px] sm:mt-12">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-3.5 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 xl:gap-4">
           {logos.map((logo, i) => (
             <LogoItem
               key={logo.id ?? i}

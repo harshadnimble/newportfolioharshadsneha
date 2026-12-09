@@ -29,12 +29,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
 }
 
 body {
   background:black;
   color: var(--ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
 }
 
 ::-webkit-scrollbar {

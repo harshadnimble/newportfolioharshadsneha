@@ -4,7 +4,7 @@ import { profile } from "../lib/profile";
 
 const leftLinks: { label: string; href: string; active?: boolean }[] = [
   { label: "Home", href: "#home", active: true },
-  { label: "About", href: "#about" },
+  { label: "About", href: "#profile" },
   { label: "Services", href: "#services" },
 ];
 
@@ -21,7 +21,7 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
   const getHref = (href: string) => (href.startsWith("#") ? `${baseHref}${href}` : href);
 
   return (
-    <header className="sticky top-4 z-50 px-4">
+    <header className="sticky top-3 z-50 px-3 sm:top-4 sm:px-4">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0d0e0b]/95 py-2.5 pl-2 pr-2 text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:gap-4 sm:pl-3 sm:pr-5">
         <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
           {leftLinks.map((link) =>

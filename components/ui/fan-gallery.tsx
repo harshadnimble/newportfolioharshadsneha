@@ -99,7 +99,9 @@ export function FanGallery({
       const vw = window.innerWidth
       if (vw < 640) {
         const radius = 800
-        setGeo({ cw: 200, ch: 260, step: 19, radius, h: 250 })
+        const cw = Math.min(200, Math.round(vw * 0.5))
+        const ch = Math.round(cw * 1.3)
+        setGeo({ cw, ch, step: 18, radius, h: ch + 52 })
         return
       }
       const avail = Math.min(vw, 1600) - 48
@@ -194,7 +196,7 @@ export function FanGallery({
 
       <Link
         href="/portfolio"
-        className="mx-auto mt-6 flex min-h-16 w-fit items-center justify-center gap-4 rounded-full bg-lime px-10 py-5 text-lg font-bold text-ink transition-colors hover:bg-lime-dim sm:px-12 sm:text-xl"
+        className="mx-auto mt-6 flex min-h-14 w-fit items-center justify-center gap-3 rounded-full bg-lime px-8 py-4 text-base font-bold text-ink transition-colors hover:bg-lime-dim sm:min-h-16 sm:gap-4 sm:px-12 sm:py-5 sm:text-xl"
       >
         View Portfolio
         <ArrowRight className="size-5" strokeWidth={1.8} />

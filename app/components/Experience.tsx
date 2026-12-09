@@ -62,16 +62,16 @@ export default function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative px-5 py-10 text-white sm:px-8 md:px-10 md:py-16"
+      className="relative px-5 pt-4 pb-10 text-white sm:px-8 sm:pt-6 sm:pb-14 lg:px-12"
     >
-      <div className="mx-auto max-w-6xl rounded-2xl border border-white/25 bg-[#191919] p-5 shadow-2xl sm:p-7 md:p-8">
-        <header className="flex items-center gap-4 border-b border-white/20 pb-6">
-          <span className="grid h-14 min-w-20 place-items-center rounded-xl bg-lime px-4 font-display text-lg font-bold text-black">Experience</span>
-          <div>
-            <h2 id="experience-heading" className="font-display text-2xl font-bold sm:text-3xl">
+      <div className="mx-auto max-w-[1400px] rounded-2xl border border-white/14 bg-[#141713]/92 p-5 shadow-2xl backdrop-blur-sm sm:p-7 md:p-8">
+        <header className="flex items-center gap-3.5 border-b border-white/12 pb-5 sm:gap-4 sm:pb-6">
+          <span className="grid h-12 shrink-0 place-items-center rounded-xl bg-lime px-4 font-display text-base font-bold text-black sm:h-14 sm:px-5 sm:text-lg">Experience</span>
+          <div className="min-w-0">
+            <h2 id="experience-heading" className="font-display text-xl font-bold sm:text-3xl">
               Work <span className="text-lime">Experience</span>
             </h2>
-            <p className="mt-1 text-sm text-white/70 sm:text-base">Creative Designer · 8+ Years Experience</p>
+            <p className="mt-1 text-xs text-white/70 sm:text-base">Creative Designer · 8+ Years Experience</p>
           </div>
         </header>
 
@@ -82,14 +82,14 @@ export default function Experience() {
           </p>
         </div>
 
-        <div className="grid gap-3 border-b border-white/20 pb-6 sm:grid-cols-2">
-          <div className="rounded-xl bg-[#252525] p-5">
+        <div className="grid gap-4 border-t border-white/12 pt-6 sm:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
             <p className="font-display text-2xl font-bold text-lime">08+</p>
-            <p className="mt-3 text-sm text-white/80">Years of Experience</p>
+            <p className="mt-2 text-sm text-white/80">Years of Experience</p>
           </div>
-          <div className="rounded-xl bg-[#252525] p-5">
+          <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
             <p className="font-display text-2xl font-bold text-lime">50+</p>
-            <p className="mt-3 text-sm text-white/80">Brands Worked With</p>
+            <p className="mt-2 text-sm text-white/80">Brands Worked With</p>
           </div>
         </div>
 

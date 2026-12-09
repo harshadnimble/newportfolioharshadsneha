@@ -49,11 +49,15 @@ export type ToolItem = {
     | "illustrator"
     | "indesign"
     | "xd"
+    | "after-effects"
+    | "premiere-pro"
     | "figma"
     | "antigravity"
     | "stitch"
     | "google-ai-studio";
   name: string;
+  image?: string;
+  isWordmark?: boolean;
 };
 
 export const tools: ToolItem[] = [
@@ -61,10 +65,12 @@ export const tools: ToolItem[] = [
   { id: "illustrator", name: "Illustrator" },
   { id: "indesign", name: "InDesign" },
   { id: "xd", name: "Adobe XD" },
+  { id: "after-effects", name: "After Effects", image: "/tools/after-effects.png" },
+  { id: "premiere-pro", name: "Premiere Pro", image: "/tools/premiere-pro.png" },
   { id: "figma", name: "Figma" },
-  { id: "antigravity", name: "Antigravity" },
-  { id: "stitch", name: "Stitch" },
-  { id: "google-ai-studio", name: "Google AI Studio" },
+  { id: "antigravity", name: "Antigravity", image: "/tools/antigravity.png" },
+  { id: "stitch", name: "Stitch", image: "/tools/stitch.png", isWordmark: true },
+  { id: "google-ai-studio", name: "Google AI Studio", image: "/tools/google-ai-studio.png" },
 ];
 
 export type WorkSectionData = {

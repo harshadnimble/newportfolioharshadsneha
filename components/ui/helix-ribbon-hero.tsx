@@ -31,10 +31,14 @@ export interface HelixRibbonHeroProps {
   height?: string
   /** Screen heights of scroll the story takes. */
   screens?: number
-  /** First line of the headline. */
+  /** First hero headline block (up to 2 lines separated by \n). */
   greeting?: string
-  /** Second line, set under the first. */
+  /** Second hero headline block (up to 2 lines separated by \n; last line highlighted in lime). */
   name?: string
+  /** Optional eyebrow badge above the headline. */
+  eyebrow?: string
+  /** Optional discipline labels next to the project count pill. */
+  disciplines?: string
   portrait?: string
   portraitAlt?: string
   /** Up to sixteen ride the ribbon and appear in the closing grid. */
@@ -155,14 +159,27 @@ const CSS = [
   ".hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}",
-  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--hrh-font-display,Anton),Impact,'Arial Narrow',sans-serif;font-weight:900;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
+  ".hrh-line{white-space:nowrap;font-family:var(--hrh-font-display,Anton),Impact,'Arial Narrow',sans-serif;font-weight:900;line-height:0.94;letter-spacing:-0.02em;text-transform:uppercase}",
   ".hrh-ch{display:inline-block}",
-  ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#1c1c1c}",
-  ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
+  ".hrh-hero{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:calc(var(--hrh-g) * 2.2) var(--hrh-g) calc(var(--hrh-g) * 2.6);pointer-events:none}",
+  ".hrh-hero-grid{width:100%;max-width:1360px;display:grid;grid-template-columns:1.12fr 0.88fr;align-items:center;gap:clamp(24px,4vw,64px)}",
+  ".hrh-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:9999px;border:1px solid rgba(194,242,46,0.45);background:rgba(194,242,46,0.08);box-shadow:0 0 22px rgba(194,242,46,0.16);font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#C2F22E;width:fit-content}",
+  ".hrh-badge-dot{width:6px;height:6px;border-radius:9999px;background:#C2F22E;box-shadow:0 0 8px #C2F22E}",
+  ".hrh-stack{display:flex;flex-direction:column;margin-top:clamp(14px,2vw,22px)}",
+  ".hrh-stack-line{font-size:clamp(38px,5.6vw,90px);color:#f6f6ef}",
+  ".hrh-stack-lime{color:#C2F22E}",
+  ".hrh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:clamp(16px,2.2vw,26px)}",
+  ".hrh-count-pill{display:inline-flex;align-items:center;padding:6px 14px;border-radius:9999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.88)}",
+  ".hrh-disc{font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.56)}",
+  ".hrh-card-wrap{display:flex;justify-content:flex-end;width:100%}",
+  ".hrh-hud{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;border-radius:24px;border:1px solid rgba(255,255,255,0.16);background:rgba(22,24,19,0.84);backdrop-filter:blur(16px);padding:20px;box-shadow:0 24px 64px rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;overflow:hidden}",
+  ".hrh-hud-ring{position:relative;width:72%;aspect-ratio:1/1;border-radius:9999px;border:2.5px solid #C2F22E;box-shadow:0 0 32px rgba(194,242,46,0.42),inset 0 0 18px rgba(194,242,46,0.18);overflow:hidden;background:#10120f;z-index:2}",
+  ".hrh-hud-ring img{width:100%;height:100%;object-fit:cover}",
+  ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-hero,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
-  ".hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) .32s both}",
-  ".hrh-port img{width:100%;height:100%;object-fit:cover}",
-  ".hrh-root[data-ready=true] .hrh-fade{animation:hrh-fade .7s ease-out .55s both}",
+  ".hrh-root[data-ready=true] .hrh-hud{animation:hrh-port .85s cubic-bezier(.2,.75,.2,1) .28s both}",
+  ".hrh-root[data-ready=true] .hrh-fade{animation:hrh-fade .7s ease-out .5s both}",
+  "@media (max-width:960px){.hrh-hero-grid{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px}.hrh-badge{margin:0 auto}.hrh-meta{justify-content:center}.hrh-card-wrap{justify-content:center}.hrh-hud{max-width:250px;padding:14px}.hrh-stack-line{font-size:clamp(32px,9.2vw,52px)}}",
   ".hrh-nav{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:var(--hrh-g);padding-top:calc(var(--hrh-g) * .7);padding-bottom:calc(var(--hrh-g) * .7);background:var(--hrh-bg);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1}",
   ".hrh-nav a{color:inherit;text-decoration:none}",
   ".hrh-nav a:hover{opacity:.7}",
@@ -171,7 +188,6 @@ const CSS = [
   ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
   ".hrh-bio{margin:0;max-width:24em;font-size:clamp(17px,1.3vw,22px);font-weight:400;line-height:1.22;letter-spacing:-0.01em}",
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
-  ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
   ".hrh-card{position:absolute;left:0;top:0;opacity:0;pointer-events:none;color:inherit;text-decoration:none}",
   ".hrh-card-img{position:relative;overflow:hidden;background:#eee;border-radius:clamp(10px,1.4vw,18px);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 16px 30px -18px rgba(0,0,0,.6)}",
@@ -195,8 +211,10 @@ function prefersReduced() {
 export default function HelixRibbonHero({
   height = "100svh",
   screens = 5,
-  greeting = "Hey, I'm",
-  name = "Kedhar’",
+  greeting = "Harshad\nNimble",
+  name = "Selected\nWork",
+  eyebrow = "Portfolio · Harshad Nimble",
+  disciplines = "Motion · UI/UX · Branding",
   portrait = IMG + "portrait.webp",
   portraitAlt = "Portrait of Kedhareswer",
   projects = DEFAULT_PROJECTS,
@@ -221,8 +239,8 @@ export default function HelixRibbonHero({
   const viewRef = React.useRef(null as HTMLDivElement | null)
   const groupRef = React.useRef(null as HTMLDivElement | null)
   const screwRef = React.useRef(null as HTMLDivElement | null)
-  const l1Ref = React.useRef(null as HTMLDivElement | null)
-  const l2Ref = React.useRef(null as HTMLDivElement | null)
+  const l1Ref = React.useRef(null as HTMLSpanElement | null)
+  const l2Ref = React.useRef(null as HTMLSpanElement | null)
   const portRef = React.useRef(null as HTMLDivElement | null)
   const countRef = React.useRef(null as HTMLDivElement | null)
   const footRef = React.useRef(null as HTMLDivElement | null)
@@ -236,9 +254,12 @@ export default function HelixRibbonHero({
   // Lay out once the faces are in (or after 2.5 s without them), so the
   // headline is measured once and its intro plays once.
   React.useEffect(() => {
-    setReduced(prefersReduced())
     let live = true
-    const go = () => live && setReady(true)
+    const go = () => {
+      if (!live) return
+      setReduced(prefersReduced())
+      setReady(true)
+    }
     const fonts = typeof document !== "undefined" ? document.fonts : undefined
     const t = window.setTimeout(go, 2500)
     // custom font overrides are plain CSS (e.g. a var()), not a loadable
@@ -247,12 +268,14 @@ export default function HelixRibbonHero({
       Promise.all([fonts.load("400 100px Anton"), fonts.load("700 13px 'Inter Tight'")])
         .catch(() => undefined)
         .then(go)
-    } else go()
+    } else {
+      Promise.resolve().then(go)
+    }
     return () => {
       live = false
       window.clearTimeout(t)
     }
-  }, [])
+  }, [fontDisplay, fontSans])
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -274,8 +297,8 @@ export default function HelixRibbonHero({
 
     // ---- layout, redone on resize and when the fonts land ----
     const L = {
-      W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
-      l1x: 0, l2x: 0, cols: 3, slot: [] as { x: number; y: number }[], tw: 0, th: 0, gridH: 0, top: 0, g: 0,
+      W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0,
+      cols: 3, slot: [] as { x: number; y: number }[], tw: 0, th: 0, gridH: 0, top: 0, g: 0,
     }
     const layout = () => {
       const W = stage.clientWidth
@@ -325,56 +348,6 @@ export default function HelixRibbonHero({
           "rotateY(" + ((a * 180) / Math.PI).toFixed(3) + "deg) translate3d(" + px(-sw / 2 - 1) + "," + px(y - L.ch / 2 + dy / 2) + "," + px(L.R) + ") skewY(" + (-skew).toFixed(3) + "deg)" + (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "")
       }
 
-      // headline: measured at 100px, then fitted. It sits a little behind the
-      // ribbon's front so the near cards pass in front of it; its layout is
-      // enlarged by exactly what the perspective takes away, so it renders 1:1.
-      L.zHead = -L.R * 0.45
-      const s = L.persp / (L.persp - L.zHead)
-      l1.style.fontSize = "100px"
-      l2.style.fontSize = "100px"
-      const w1 = l1.offsetWidth
-      const w2 = l2.offsetWidth
-      // Anton's cap height and its baseline in a line-height: 1 box, as
-      // fractions of the font size (measured from rendered ink).
-      const cap = 0.86
-      const base = 0.925
-      const lead1 = l1.querySelector("[data-lead]") as HTMLElement | null
-      const o2 = lead1 ? lead1.offsetWidth / 100 : 0.5
-      const pw = cap * 0.8
-      const gap = 0.06
-      const lg = cap * 0.1
-      const greetingWidth = w1 / 100 + gap + pw
-      const bw = Math.max(greetingWidth, o2 + w2 / 100)
-      const bh = cap * 2 + lg
-      const f = Math.min((mobile ? 0.9 : 0.8) * W / bw, (mobile ? 0.36 : 0.47) * H / bh)
-      const capH = cap * f
-      const left = -(bw * f) / 2 + (mobile ? 0 : W * 0.015)
-      const greetingX = left + (bw - greetingWidth) * f
-      const topY = H * (mobile ? -0.08 : -0.06) - (bh * f) / 2
-      const place = (el: HTMLElement, x: number, capTop: number) => {
-        el.style.fontSize = px(f / s)
-        el.dataset.x = String(x / s)
-        el.dataset.y = String((capTop - base * f + capH) / s)
-      }
-      place(l1, greetingX, topY)
-      place(l2, left, topY + capH + lg * f)
-      L.l1x = greetingX
-      L.l2x = left
-      port.style.width = px((pw * f) / s)
-      port.style.height = px(capH / s)
-      port.dataset.x = String((greetingX + (w1 / 100 + gap) * f) / s)
-      port.dataset.y = String(topY / s)
-      // the count sits on the second line's baseline, left of it (under it on phones)
-      const ch = countEl.offsetHeight
-      const baseline2 = topY + capH * 2 + lg * f
-      if (mobile) {
-        countEl.style.left = px(W / 2 + left)
-        countEl.style.top = px(H / 2 + baseline2 + 22)
-      } else {
-        countEl.style.left = px(W / 2 + left)
-        countEl.style.top = px(H / 2 + baseline2 - ch)
-      }
-
       // grid
       const cols = mobile ? (tiles.length > 8 ? 3 : 2) : tiles.length > 6 ? 4 : 3
       const gx = mobile ? 12 : Math.round(g * 0.9)
@@ -410,24 +383,20 @@ export default function HelixRibbonHero({
       // headline + chrome
       const hd = headline(p)
       const out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1
-      const shift = W * 0.95
-      const z = L.zHead
-      const s = L.persp / (L.persp - z)
-      const setHead = (el: HTMLElement, dx: number) => {
-        const x = Number(el.dataset.x) + dx / s
-        const y = Number(el.dataset.y)
-        el.style.transform = "translate3d(" + px(x) + "," + px(y) + "," + px(z) + ")"
-        el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
-      }
-      setHead(l1, calm ? 0 : hd.l1 * shift)
-      setHead(port, calm ? 0 : hd.l1 * shift)
-      setHead(l2, calm ? 0 : hd.l2 * shift)
+      const heroOp = calm ? out : hd.gone ? 0 : Math.max(0, 1 - seg(p, PHASE.split[0], PHASE.split[1]) * 1.15)
+      const shift = W * 0.65
+      l1.style.transform = "translate3d(" + px(calm ? 0 : hd.l1 * shift) + ",0,0)"
+      l1.style.opacity = String(heroOp)
+      l2.style.transform = "translate3d(" + px(calm ? 0 : hd.l2 * shift) + ",0,0)"
+      l2.style.opacity = String(heroOp)
+      port.style.transform = "translate3d(" + px(calm ? 0 : hd.l1 * shift) + ",0,0)"
+      port.style.opacity = String(heroOp)
       const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1])
       foot.style.opacity = String(1 - bioT)
       foot.style.transform = "translateY(" + px(bioT * 40) + ")"
-      const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.08)
+      const cT = calm ? 1 - out : seg(p, PHASE.split[0], PHASE.split[0] + 0.14)
       countEl.style.opacity = String(1 - cT)
-      countEl.style.transform = "translateX(" + px(-cT * 30) + ")"
+      countEl.style.transform = "translateY(" + px(cT * 14) + ")"
 
       // helix
       const hx = helix(p)
@@ -589,12 +558,12 @@ export default function HelixRibbonHero({
 
   const letters = (text: string, delay0: number) =>
     Array.from(text).map((c, i) => (
-      <span key={i} className="hrh-ch" style={{ animationDelay: delay0 + i * 0.045 + "s" }}>
-        {c === " " ? <span style={{ display: "inline-block", width: "0.12em" }} /> : c}
+      <span key={i} className="hrh-ch" style={{ animationDelay: delay0 + i * 0.035 + "s" }}>
+        {c === " " ? <span style={{ display: "inline-block", width: "0.18em" }} /> : c}
       </span>
     ))
-  const firstWord = greeting.split(" ")[0]
-  const restWords = greeting.slice(firstWord.length)
+  const topLines = greeting.split("\n").filter(Boolean)
+  const bottomLines = name.split("\n").filter(Boolean)
 
   return (
     <section
@@ -607,25 +576,136 @@ export default function HelixRibbonHero({
         ...(fontSans ? { ["--hrh-font-sans" as string]: fontSans } : null),
         ...(fontDisplay ? { ["--hrh-font-display" as string]: fontDisplay } : null),
       }}
-      aria-label={greeting + " " + name}
+      aria-label={(greeting + " " + name).replace(/\n/g, " ")}
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
       <style>{CSS}</style>
       <div ref={stageRef} className="hrh-stage" style={{ height, width: "100%" }}>
+        {/* 2-Column Executive Hero Overlay */}
+        <div className="hrh-hero">
+          <div className="hrh-hero-grid">
+            <div>
+              {eyebrow && (
+                <div className="hrh-badge hrh-fade">
+                  <span className="hrh-badge-dot" aria-hidden="true" />
+                  <span>{eyebrow}</span>
+                </div>
+              )}
+
+              <h1 className="hrh-stack" style={{ margin: 0 }} aria-label={(greeting + " " + name).replace(/\n/g, " ")}>
+                <span ref={l1Ref} className="hrh-line" style={{ display: "block" }}>
+                  {topLines.map((line, idx) => (
+                    <span key={line} className="hrh-stack-line" style={{ display: "block" }}>
+                      {letters(line, 0.06 + idx * 0.14)}
+                    </span>
+                  ))}
+                </span>
+                <span ref={l2Ref} className="hrh-line" style={{ display: "block" }}>
+                  {bottomLines.map((line, idx) => {
+                    const isLast = idx === bottomLines.length - 1
+                    return (
+                      <span
+                        key={line}
+                        className={"hrh-stack-line" + (isLast ? " hrh-stack-lime" : "")}
+                        style={{ display: "block" }}
+                      >
+                        {letters(line, 0.34 + idx * 0.14)}
+                      </span>
+                    )
+                  })}
+                </span>
+              </h1>
+
+              <div ref={countRef} className="hrh-meta hrh-fade">
+                <span className="hrh-count-pill">{count}</span>
+                {disciplines && <span className="hrh-disc">· {disciplines}</span>}
+              </div>
+            </div>
+
+            <div className="hrh-card-wrap">
+              <div ref={portRef} className="hrh-hud">
+                {/* Diagonal orbital lime accent behind the circular portrait */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 320 320"
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+                  fill="none"
+                >
+                  <line x1="34" y1="286" x2="286" y2="34" stroke="#C2F22E" strokeOpacity="0.48" strokeWidth="1.2" />
+                  <circle cx="52" cy="268" r="3" fill="#C2F22E" />
+                  <circle cx="268" cy="52" r="3" fill="#C2F22E" />
+                  {/* Top-right target reticle */}
+                  <circle cx="284" cy="36" r="7" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1" />
+                  <line x1="284" y1="25" x2="284" y2="47" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1" />
+                  <line x1="273" y1="36" x2="295" y2="36" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1" />
+                  {/* Bottom-left target reticle */}
+                  <circle cx="36" cy="284" r="6" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1" />
+                  <line x1="36" y1="274" x2="36" y2="294" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1" />
+                  <line x1="26" y1="284" x2="46" y2="284" stroke="#FFFFFF" strokeOpacity="0.32" strokeWidth="1" />
+                </svg>
+
+                {/* Top-left role readout */}
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 20,
+                    top: 18,
+                    fontSize: 9,
+                    fontWeight: 600,
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    lineHeight: 1.35,
+                    color: "rgba(255,255,255,0.58)",
+                  }}
+                >
+                  Creative Director ·
+                  <br />
+                  Motion Designer
+                </span>
+
+                {/* Glowing Circular Portrait */}
+                <div className="hrh-hud-ring">
+                  <img src={portrait} alt={portraitAlt} width={480} height={600} draggable={false} />
+                </div>
+
+                {/* Bottom-right equalizer bars */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 68 24"
+                  style={{ position: "absolute", right: 20, bottom: 16, width: 64, height: 22 }}
+                  fill="none"
+                >
+                  {[
+                    { x: 2, h: 6, lime: true },
+                    { x: 8, h: 14, lime: true },
+                    { x: 14, h: 20, lime: true },
+                    { x: 20, h: 11, lime: true },
+                    { x: 26, h: 16, lime: true },
+                    { x: 32, h: 8, lime: false },
+                    { x: 38, h: 13, lime: false },
+                    { x: 44, h: 18, lime: false },
+                    { x: 50, h: 10, lime: false },
+                    { x: 56, h: 15, lime: false },
+                    { x: 62, h: 7, lime: false },
+                  ].map((bar) => (
+                    <rect
+                      key={bar.x}
+                      x={bar.x}
+                      y={(24 - bar.h) / 2}
+                      width="2.5"
+                      height={bar.h}
+                      rx="1.25"
+                      fill={bar.lime ? "#C2F22E" : "rgba(255,255,255,0.45)"}
+                    />
+                  ))}
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div ref={viewRef} className="hrh-view">
           <div className="hrh-scene">
-            <h1 ref={l1Ref} className="hrh-line" style={{ margin: 0 }} aria-label={greeting + " " + name}>
-              <span data-lead="" style={{ display: "inline-block" }}>
-                {letters(firstWord + " ", 0.08)}
-              </span>
-              {letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}
-            </h1>
-            <div ref={portRef} className="hrh-port">
-              <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />
-            </div>
-            <div ref={l2Ref} className="hrh-line" aria-hidden="true">
-              {letters(name, 0.3)}
-            </div>
             <div ref={groupRef} className="hrh-group" aria-hidden="true" style={{ visibility: "hidden" }}>
               <div ref={screwRef} className="hrh-screw">
                 {ribbon.flatMap((pr, i) =>
@@ -636,12 +716,6 @@ export default function HelixRibbonHero({
               </div>
             </div>
           </div>
-        </div>
-
-        <div ref={countRef} className="hrh-count">
-          <span className="hrh-fade" style={{ display: "block" }}>
-            {count}
-          </span>
         </div>
 
         <div ref={gridRef} className="hrh-grid">

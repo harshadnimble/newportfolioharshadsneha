@@ -308,23 +308,7 @@ export default function KineticGrid({
     [getWarpedPoint, globalColor],
   );
 
-  // ── Animation loop ──────────────────────────────────────────────────────────
-
-  const animate = useCallback(
-    (now: number) => {
-      const m = mouseRef.current;
-      const t = targetMouseRef.current;
-
-      m.x = lerpN(m.x, t.x, LERP_SPEED);
-      m.y = lerpN(m.y, t.y, LERP_SPEED);
-
-      draw(now);
-      rafRef.current = requestAnimationFrame(animate);
-    },
-    [draw],
-  );
-
-  // ── Setup ───────────────────────────────────────────────────────────────────
+  // ── Setup & Animation loop ──────────────────────────────────────────────────
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -359,9 +343,20 @@ export default function KineticGrid({
       });
     };
 
+    const tick = (now: number) => {
+      const m = mouseRef.current;
+      const t = targetMouseRef.current;
+
+      m.x = lerpN(m.x, t.x, LERP_SPEED);
+      m.y = lerpN(m.y, t.y, LERP_SPEED);
+
+      draw(now);
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("click", onClick);
-    rafRef.current = requestAnimationFrame(animate);
+    rafRef.current = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener("resize", setSize);
@@ -371,7 +366,7 @@ export default function KineticGrid({
         cancelAnimationFrame(rafRef.current);
       }
     };
-  }, [animate]);
+  }, [draw]);
 
   // ── Render ──────────────────────────────────────────────────────────────────
 
@@ -379,12 +374,23 @@ export default function KineticGrid({
     <div
       className={cn(
         "relative isolate w-full min-h-screen",
-        globalColor === "monochrome"
-          ? "bg-[#000000] [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.01)_0%,rgba(217,217,217,0)_100%)]"
-          : "bg-[#161618]",
+        globalColor === "monochrome" ? "bg-[#000000]" : "bg-[#161618]",
         className,
       )}
     >
+      {globalColor === "monochrome" && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            backgroundImage: [
+              "radial-gradient(ellipse 36% 44% at 96% 24%, rgba(194, 242, 46, 0.2) 0%, rgba(194, 242, 46, 0.07) 45%, transparent 78%)",
+              "radial-gradient(ellipse 36% 44% at 4% 82%, rgba(194, 242, 46, 0.18) 0%, rgba(194, 242, 46, 0.06) 45%, transparent 78%)",
+            ].join(", "),
+          }}
+        />
+      )}
+
       <canvas
         ref={canvasRef}
         className="fixed inset-0 w-full h-full z-0 pointer-events-none"

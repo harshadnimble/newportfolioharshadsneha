@@ -1,4 +1,5 @@
-import HelixRibbonHero, { type HelixProject } from "@/components/ui/helix-ribbon-hero";
+import PortfolioHero from "@/components/ui/portfolio-hero";
+import CaseStudiesBento from "@/components/ui/case-studies-bento";
 import Navbar from "../components/Navbar";
 import { Poppins } from "next/font/google";
 
@@ -8,7 +9,7 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-const projects: HelixProject[] = [
+const projects = [
   {
     src: "/projects/acelabs/radiant-ritual.jpg",
     title: "Acelabs — Skincare Campaign",
@@ -96,59 +97,19 @@ const projects: HelixProject[] = [
   },
 ];
 
-const ribbonProjects: HelixProject[] = projects.map((project, index) => ({
-  ...project,
-  ...([
-    { src: "/logos/acelabs.png", aspectRatio: 3.46 },
-    { src: "/logos/Auto%20Hangar.png", aspectRatio: 6.67 },
-    { src: "/logos/banzac.png", aspectRatio: 4.67 },
-    { src: "/logos/bharat%20vedica.png", aspectRatio: 2.8 },
-    { src: "/logos/Bharti%20Jewellers.png", aspectRatio: 0.8 },
-    { src: "/logos/biluma-logo.png", aspectRatio: 4.25 },
-    { src: "/logos/olivia.png", aspectRatio: 2.26 },
-    { src: "/logos/VIOPATCH.png", aspectRatio: 4.52 },
-    { src: "/logos/7%20ACES.png", aspectRatio: 1.05 },
-    { src: "/logos/Connplex%20Cinema.png", aspectRatio: 0.99 },
-    { src: "/logos/Earthy%20Staples.png", aspectRatio: 0.68 },
-    { src: "/logos/great%20white.png", aspectRatio: 5.11 },
-    { src: "/logos/Khelo%20Fantasy%20Live.png", aspectRatio: 2.45 },
-    { src: "/logos/Just%20In%20Time.png", aspectRatio: 5.1 },
-    { src: "/projects/amg/gallery/amgperformancecentermumbai_1660972921_2908774145010566318_11335775649.jpg", aspectRatio: 1.5 },
-    { src: "/projects/central-star/gallery/centralstargujarat_1707748110_3301152871813464327_44727697627.jpg", aspectRatio: 1.5 },
-    { src: "/projects/porta-finestra-design/gallery/044d57148907479.62de515d2e0d6.png", aspectRatio: 1.5 },
-  ][index] ?? { src: project.src }),
-}));
-
 export default function PortfolioPage() {
   return (
     <>
       <Navbar baseHref="/portfolio-2" />
       <main className={`w-full ${poppins.variable} font-[family-name:var(--font-poppins)]`}>
-        <HelixRibbonHero
-          greeting="Selected"
-          name="Work"
-          portrait="/harshad.png"
+        <PortfolioHero
+          eyebrow="Portfolio · Harshad Nimble"
+          countLabel={`( ${projects.length} selected projects )`}
+          disciplines="Motion · UI/UX · Branding"
+          portraitSrc="/harshad.png"
           portraitAlt="Harshad Nimble, visual designer"
-          projects={projects}
-          ribbonProjects={ribbonProjects}
-          brand="Harshad Nimble"
-          links={[
-            { label: "Home", href: "/" },
-            { label: "Work", href: "/#work" },
-            { label: "About", href: "/#about" },
-            { label: "Contact", href: "/#connect" },
-          ]}
-          cta={{ label: "Let’s talk", href: "/#connect" }}
-          count={`( ${projects.length} selected projects )`}
-          bio="Brand and campaign work across beauty, automotive, food, sport, healthcare, entertainment, jewellery, and design."
-          scrollHint="Scroll to explore"
-          background="radial-gradient(50% 50% at 50% 50%, rgba(194, 242, 46, 0.36) 0%, rgba(217, 217, 217, 0) 100%), rgba(17,18,16,0.15)"
-          foreground="#f6f6ef"
-          fontHref={null}
-          fontSans="var(--font-poppins)"
-          fontDisplay="var(--font-poppins)"
-          showNav={false}
         />
+        <CaseStudiesBento allProjects={projects} />
       </main>
     </>
   );

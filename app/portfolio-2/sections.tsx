@@ -14,8 +14,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight, Award, ChevronLeft, ChevronRight, Rocket, Sparkles, Zap } from "lucide-react";
-import { FanGallery, type FanCard } from "@/components/ui/fan-gallery";
+import { ArrowUpRight, Award, Check, ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
 import LogoCloudSwap from "@/components/ui/logo-clouds";
 import { BannerSlider, type BannerSlideItem } from "@/components/ui/banner-slider";
 
@@ -28,6 +27,7 @@ type ExperienceRole = {
   location: string;
   period: string;
   description: string;
+  tags: string;
   href?: string;
 };
 
@@ -38,6 +38,7 @@ const experience: ExperienceRole[] = [
     title: "Lead Motion Graphic Designer",
     location: "Andheri",
     period: "2026 – Present",
+    tags: "Motion Design · Product UI Animation · 2D Explainer · Visual Systems",
     description:
       "Led motion graphics, promotional videos, and digital creatives at SharpSell, ensuring brand consistency and delivering impactful visual content for AI-powered sales solutions.",
   },
@@ -46,6 +47,7 @@ const experience: ExperienceRole[] = [
     title: "Senior Motion Graphic Designer",
     location: "Lower Parel",
     period: "2025 – 2026",
+    tags: "Social Motion · Ad Creatives · Product Launches · Brand Reels",
     description:
       "Designed engaging motion visuals for social media, ads, and product launches, increasing audience engagement and brand visibility.",
   },
@@ -54,6 +56,7 @@ const experience: ExperienceRole[] = [
     title: "Senior Motion Graphic Designer",
     location: "Andheri",
     period: "2022 – 2023 / 2024 – 2025",
+    tags: "Visual Narratives · Kinetic Type · Advanced Motion · Digital Ads",
     description:
       "Adept at translating concepts into captivating visual narratives through advanced animation and design techniques.",
   },
@@ -62,6 +65,7 @@ const experience: ExperienceRole[] = [
     title: "Senior Motion Graphic Designer",
     location: "Andheri",
     period: "2023 – 2024",
+    tags: "Logo Animation · Dynamic Illustrations · Video Storytelling",
     description:
       "Creating visually compelling and dynamic animated elements, such as logos, text, and illustrations, to enhance storytelling and convey information in videos.",
   },
@@ -70,6 +74,7 @@ const experience: ExperienceRole[] = [
     title: "Senior Graphic Designer",
     location: "Malad",
     period: "2021 – 2022",
+    tags: "Brand Identity · Campaign Graphics · Team Collaboration",
     description:
       "Proficient in design software, adept at collaborating with teams, and dedicated to delivering impactful designs that align with brand identity.",
   },
@@ -78,6 +83,7 @@ const experience: ExperienceRole[] = [
     title: "Associate Graphic Designer",
     location: "Malad",
     period: "2020 – 2021",
+    tags: "Visual Communication · Layout Systems · Social Creatives",
     description:
       "Entry-level Associate Graphic Designer with a passion for visual communication and a foundation in design principles.",
   },
@@ -86,6 +92,7 @@ const experience: ExperienceRole[] = [
     title: "Graphic Designer",
     location: "Mira Road",
     period: "2018 – 2020",
+    tags: "Graphic Design · Print & Digital Collateral · Brand Assets",
     description:
       "Versatile Graphic Designer with a strong aesthetic sense and proficiency in industry-standard design tools.",
   },
@@ -101,21 +108,40 @@ const ROLE_COLORS = [
   "from-[#4a1942] via-[#8c3f7c] to-[#d9a9d0]",
 ];
 
-const whyWorkWithMe = [
-  { icon: Rocket, title: "Rapid Project Delivery", detail: "Clear scoping and a focused process get new work moving fast, from first sketch to final files." },
-  { icon: Sparkles, title: "Precision & Aesthetics", detail: "Meticulous design craftsmanship with full control over layouts, typography, and every interactive detail." },
-  { icon: Zap, title: "Future-Proofed Designs", detail: "An approach that stays current with the latest tools and trends in interactive design and user experience." },
-];
+type WhyWorkItem = {
+  num: string;
+  badge: string;
+  id: "speed" | "craft" | "nextgen";
+  title: string;
+  detail: string;
+  highlights: [string, string];
+};
 
-const fanCards: FanCard[] = [
-  { src: "/projects/acelabs/radiant-ritual.jpg", label: "Acelabs", tags: ["Beauty", "Campaign"] },
-  { src: "/projects/autohangar/gallery/media-01.jpg", label: "AutoHangar", tags: ["Automotive", "Digital"] },
-  { src: "/projects/bharat-vedica/gallery/image-02.jpg", label: "Bharat Vedica", tags: ["Food", "Branding"] },
-  { src: "/projects/bharti-jewellers/gallery/image-02.jpg", label: "Bharti Jewellers", tags: ["Jewellery", "Campaign"] },
-  { src: "/projects/olivia/gallery/image-01.jpg", label: "Olivia", tags: ["Beauty", "Social"] },
-  { src: "/projects/viopatch/gallery/image-09.jpg", label: "Viopatch", tags: ["Healthcare", "Campaign"] },
-  { src: "/projects/7-aces/gallery/image-01.jpg", label: "7 Aces", tags: ["Sports", "Branding"] },
-  { src: "/projects/porta-finestra-design/gallery/044d57148907479.62de515d2e0d6.png", label: "Porta Finestra Design", tags: ["Design", "Visual"] },
+const whyWorkWithMe: WhyWorkItem[] = [
+  {
+    num: "01",
+    badge: "High Speed",
+    id: "speed",
+    title: "Rapid Project Delivery",
+    detail: "Clear scoping and a focused process get new work moving fast, from first sketch to final files.",
+    highlights: ["Agile Process", "Quick Turnaround"],
+  },
+  {
+    num: "02",
+    badge: "Craftsmanship",
+    id: "craft",
+    title: "Precision & Aesthetics",
+    detail: "Meticulous design craftsmanship with full control over layouts, typography, and every interactive detail.",
+    highlights: ["Pixel-Perfect", "Visual Excellence"],
+  },
+  {
+    num: "03",
+    badge: "Next-Gen",
+    id: "nextgen",
+    title: "Future-Proofed Designs",
+    detail: "An approach that stays current with the latest tools and trends in interactive design and user experience.",
+    highlights: ["Modern Tools", "Scalable Systems"],
+  },
 ];
 
 const bannerSliderItems: BannerSlideItem[] = [
@@ -129,12 +155,44 @@ const bannerSliderItems: BannerSlideItem[] = [
   { src: "/img-sliders/karishma.jpg", title: "Karishma Sarees & Suits", category: "Fashion Campaign" },
 ];
 
-const services = [
-  { title: "Brand Identity", bullets: ["Visual Systems", "Logo & Mark", "Style Guides", "Art Direction"] },
-  { title: "UI/UX Design", bullets: ["Wireframing", "Prototyping", "User Research", "Design Systems"] },
-  { title: "Web Design", bullets: ["Responsive Layouts", "Landing Pages", "Design Handoff", "CMS-ready Builds"] },
-  { title: "Motion & Video", bullets: ["Micro-interactions", "Motion Graphics", "Scroll Effects", "Reels & Edits"] },
-  { title: "Brand Strategy", bullets: ["Market Research", "Positioning", "Naming", "Brand Guidelines"] },
+type ServiceItem = {
+  num: string;
+  id: "brand" | "uiux" | "web" | "motion" | "strategy";
+  title: string;
+  bullets: string[];
+};
+
+const services: ServiceItem[] = [
+  {
+    num: "01",
+    id: "brand",
+    title: "Brand Identity",
+    bullets: ["Brand Systems", "Brand Framework", "Brand Guidelines", "Visual Identity"],
+  },
+  {
+    num: "02",
+    id: "uiux",
+    title: "UI/UX Design",
+    bullets: ["Wireframing", "Prototyping", "User Research", "Design Systems"],
+  },
+  {
+    num: "03",
+    id: "web",
+    title: "Web Design",
+    bullets: ["Responsive Layouts", "Landing Pages", "Design Handoff", "CMS-ready Builds"],
+  },
+  {
+    num: "04",
+    id: "motion",
+    title: "Motion & Video",
+    bullets: ["Micro-interactions", "Motion Graphics", "Explainer Video", "Reels & Edits"],
+  },
+  {
+    num: "05",
+    id: "strategy",
+    title: "Brand Strategy",
+    bullets: ["Market Research", "Positioning", "Naming", "Brand Guidelines"],
+  },
 ];
 
 type CertificationItem = {
@@ -248,14 +306,147 @@ function GradientCircleFill({ open }: { open?: boolean }) {
 
 function ArrowBadge() {
   return (
-    <span className="relative z-10 flex h-[3vw] w-[3vw] max-[1025px]:h-[7vw] max-[1025px]:w-[7vw] max-md:h-[9vw] max-md:w-[9vw] shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/30">
+    <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#C2F22E]/40 bg-[#C2F22E]/8 text-white transition-colors duration-300 group-hover:border-[#C2F22E] group-hover:bg-[#C2F22E]/20">
       <span className="transition-transform duration-300 ease-out group-hover:translate-x-[150%] group-hover:-translate-y-[150%]">
-        <ArrowUpRight className="h-4 w-4 text-white" />
+        <ArrowUpRight className="h-4 w-4 text-white/90" />
       </span>
       <span className="absolute -translate-x-[150%] translate-y-[150%] transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
-        <ArrowUpRight className="h-4 w-4 text-white" />
+        <ArrowUpRight className="h-4 w-4 text-[#C2F22E]" />
       </span>
     </span>
+  );
+}
+
+function ServiceIllustration({ id }: { id: ServiceItem["id"] }) {
+  if (id === "brand") {
+    return (
+      <svg viewBox="0 0 120 96" className="h-36 w-full max-w-[184px] drop-shadow-[0_0_20px_rgba(194,242,46,0.32)] sm:h-40" fill="none" aria-hidden="true">
+        {/* Isometric cubes */}
+        <polygon points="36,52 50,44 64,52 50,60" fill="#C2F22E" fillOpacity="0.24" stroke="#C2F22E" strokeWidth="1.3" />
+        <polygon points="36,52 50,60 50,76 36,68" fill="#C2F22E" fillOpacity="0.4" stroke="#C2F22E" strokeWidth="1.3" />
+        <polygon points="64,52 50,60 50,76 64,68" fill="#C2F22E" fillOpacity="0.16" stroke="#C2F22E" strokeWidth="1.3" />
+        <polygon points="62,58 76,50 90,58 76,66" fill="#FFFFFF" fillOpacity="0.12" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.2" />
+        <polygon points="62,58 76,66 76,82 62,74" fill="#FFFFFF" fillOpacity="0.08" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1.2" />
+        <polygon points="90,58 76,66 76,82 90,74" fill="#FFFFFF" fillOpacity="0.18" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.2" />
+        {/* Bezier arch & handles */}
+        <path d="M32 34 C44 16, 76 16, 88 34" stroke="#C2F22E" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="28" y1="20" x2="92" y2="20" stroke="#C2F22E" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="3 2" />
+        <circle cx="28" cy="20" r="2.5" fill="#C2F22E" />
+        <circle cx="92" cy="20" r="2.5" fill="#C2F22E" />
+        <rect x="57.5" y="17.5" width="5" height="5" rx="1" fill="#C2F22E" />
+        {/* Pen nib */}
+        <path d="M60 24 L70 43 L64 49 L56 49 L50 43 Z" fill="#1E201B" stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1.3" />
+        <line x1="60" y1="24" x2="60" y2="39" stroke="#C2F22E" strokeWidth="1.3" />
+        <circle cx="60" cy="40" r="2.2" fill="#C2F22E" />
+      </svg>
+    );
+  }
+
+  if (id === "uiux") {
+    return (
+      <svg viewBox="0 0 120 96" className="h-36 w-full max-w-[184px] drop-shadow-[0_0_20px_rgba(194,242,46,0.32)] sm:h-40" fill="none" aria-hidden="true">
+        {/* Phone chassis */}
+        <rect x="42" y="12" width="36" height="72" rx="7" fill="#1B1D18" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="1.4" />
+        <rect x="46" y="18" width="28" height="60" rx="4" fill="#23261F" stroke="#C2F22E" strokeOpacity="0.45" strokeWidth="1" />
+        {/* Wireframe blocks inside */}
+        <rect x="49" y="22" width="22" height="14" rx="2.5" fill="#C2F22E" fillOpacity="0.16" stroke="#C2F22E" strokeWidth="1.1" />
+        <line x1="50" y1="23" x2="70" y2="35" stroke="#C2F22E" strokeOpacity="0.65" strokeWidth="0.9" />
+        <line x1="70" y1="23" x2="50" y2="35" stroke="#C2F22E" strokeOpacity="0.65" strokeWidth="0.9" />
+        <rect x="49" y="40" width="22" height="3.5" rx="1.5" fill="#FFFFFF" fillOpacity="0.4" />
+        <rect x="49" y="47" width="15" height="3.5" rx="1.5" fill="#C2F22E" fillOpacity="0.6" />
+        <rect x="49" y="55" width="10" height="14" rx="2" fill="#FFFFFF" fillOpacity="0.14" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />
+        <rect x="61" y="55" width="10" height="14" rx="2" fill="#C2F22E" fillOpacity="0.16" stroke="#C2F22E" strokeOpacity="0.6" strokeWidth="1" />
+        {/* Floating UI cards */}
+        <rect x="20" y="44" width="28" height="20" rx="3.5" fill="#1C1E19" stroke="#C2F22E" strokeWidth="1.2" />
+        <rect x="24" y="49" width="7" height="7" rx="1.5" fill="#C2F22E" fillOpacity="0.7" />
+        <line x1="34" y1="51" x2="44" y2="51" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="1.3" strokeLinecap="round" />
+        <line x1="34" y1="56" x2="42" y2="56" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.3" strokeLinecap="round" />
+        <rect x="70" y="28" width="28" height="15" rx="3" fill="#1C1E19" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="1.2" />
+        <line x1="75" y1="33.5" x2="93" y2="33.5" stroke="#C2F22E" strokeWidth="1.4" strokeLinecap="round" />
+        <line x1="75" y1="38" x2="87" y2="38" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (id === "web") {
+    return (
+      <svg viewBox="0 0 120 96" className="h-36 w-full max-w-[184px] drop-shadow-[0_0_20px_rgba(194,242,46,0.32)] sm:h-40" fill="none" aria-hidden="true">
+        {/* Desktop browser */}
+        <rect x="18" y="18" width="72" height="54" rx="6" fill="#1B1D18" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="1.4" />
+        <line x1="18" y1="29" x2="90" y2="29" stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="1.1" />
+        <circle cx="25" cy="23.5" r="1.7" fill="#C2F22E" />
+        <circle cx="31" cy="23.5" r="1.7" fill="#FFFFFF" fillOpacity="0.45" />
+        <circle cx="37" cy="23.5" r="1.7" fill="#FFFFFF" fillOpacity="0.45" />
+        <rect x="24" y="34" width="38" height="16" rx="2.5" fill="#C2F22E" fillOpacity="0.2" stroke="#C2F22E" strokeOpacity="0.7" strokeWidth="1.1" />
+        <rect x="66" y="34" width="18" height="16" rx="2.5" fill="#FFFFFF" fillOpacity="0.1" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="1" />
+        <rect x="24" y="54" width="18" height="12" rx="2" fill="#C2F22E" fillOpacity="0.3" />
+        <rect x="46" y="54" width="16" height="12" rx="2" fill="#FFFFFF" fillOpacity="0.12" />
+        {/* Overlapping mobile screen */}
+        <rect x="74" y="42" width="26" height="42" rx="5" fill="#181A16" stroke="#C2F22E" strokeWidth="1.3" />
+        <rect x="78" y="48" width="18" height="10" rx="2" fill="#C2F22E" fillOpacity="0.28" />
+        <rect x="78" y="62" width="18" height="12" rx="2" fill="#FFFFFF" fillOpacity="0.12" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="0.9" />
+        <line x1="83" y1="79" x2="91" y2="79" stroke="#C2F22E" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (id === "motion") {
+    return (
+      <svg viewBox="0 0 120 96" className="h-36 w-full max-w-[184px] drop-shadow-[0_0_20px_rgba(194,242,46,0.32)] sm:h-40" fill="none" aria-hidden="true">
+        {/* Filmstrip */}
+        <rect x="18" y="24" width="66" height="44" rx="5" fill="#1B1D18" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="1.3" />
+        <line x1="18" y1="32" x2="84" y2="32" stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="1" />
+        <line x1="18" y1="60" x2="84" y2="60" stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="1" />
+        {[24, 34, 44, 54, 64, 74].map((x) => (
+          <g key={x}>
+            <rect x={x} y="26.5" width="4" height="3" rx="0.8" fill="#FFFFFF" fillOpacity="0.4" />
+            <rect x={x} y="62.5" width="4" height="3" rx="0.8" fill="#FFFFFF" fillOpacity="0.4" />
+          </g>
+        ))}
+        <rect x="33" y="35" width="36" height="22" rx="3" fill="#C2F22E" fillOpacity="0.18" stroke="#C2F22E" strokeOpacity="0.7" strokeWidth="1.1" />
+        <polygon points="48,40 48,52 58,46" fill="#C2F22E" />
+        {/* Circular motion arrow */}
+        <path d="M58 14 A22 22 0 0 1 82 28" stroke="#C2F22E" strokeWidth="2" strokeLinecap="round" />
+        <polygon points="84,22 86,32 76,29" fill="#C2F22E" />
+        {/* Waveform badge */}
+        <rect x="54" y="54" width="44" height="26" rx="4.5" fill="#181A16" stroke="#C2F22E" strokeWidth="1.3" />
+        <polyline
+          points="61,67 66,67 69,60 73,74 77,61 81,71 84,67 91,67"
+          stroke="#C2F22E"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 120 96" className="h-36 w-full max-w-[184px] drop-shadow-[0_0_20px_rgba(194,242,46,0.32)] sm:h-40" fill="none" aria-hidden="true">
+      {/* Positioning compass / target */}
+      <circle cx="48" cy="46" r="27" fill="#1B1D18" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="1.3" />
+      <circle cx="48" cy="46" r="17" fill="#C2F22E" fillOpacity="0.1" stroke="#C2F22E" strokeOpacity="0.65" strokeWidth="1.1" strokeDasharray="3 2.5" />
+      <line x1="48" y1="15" x2="48" y2="77" stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="1" />
+      <line x1="17" y1="46" x2="79" y2="46" stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="1" />
+      {/* Compass diamond needle */}
+      <polygon points="48,29 53.5,46 48,43 42.5,46" fill="#C2F22E" />
+      <polygon points="48,63 53.5,46 48,49 42.5,46" fill="#FFFFFF" fillOpacity="0.35" />
+      <circle cx="48" cy="46" r="2.6" fill="#181A16" stroke="#C2F22E" strokeWidth="1.4" />
+      {/* Strategy trajectory card */}
+      <rect x="56" y="42" width="46" height="38" rx="5.5" fill="#181A16" stroke="#C2F22E" strokeWidth="1.3" />
+      <line x1="63" y1="71" x2="95" y2="71" stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="1" strokeLinecap="round" />
+      <polyline
+        points="64,66 73,59 81,62 93,49"
+        stroke="#C2F22E"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <polygon points="88,48.5 94.5,47.5 93.5,54" fill="#C2F22E" />
+      <circle cx="64" cy="66" r="2.1" fill="#C2F22E" />
+      <circle cx="73" cy="59" r="2.1" fill="#C2F22E" />
+      <circle cx="81" cy="62" r="2.1" fill="#C2F22E" />
+    </svg>
   );
 }
 
@@ -271,42 +462,163 @@ function RoleArtwork({ company, color }: { company: string; color: string }) {
 
   return (
     <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${color}`}>
+      {/* Flowing lime motion wave ribbon */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 800 320"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          d="M-20 210 C120 130, 240 270, 410 190 C560 120, 680 230, 820 155"
+          stroke="#C2F22E"
+          strokeWidth="2.5"
+          strokeOpacity="0.55"
+        />
+        <path
+          d="M-20 245 C140 165, 290 295, 460 220 C610 155, 700 245, 820 185"
+          stroke="#FFFFFF"
+          strokeWidth="1.2"
+          strokeOpacity="0.25"
+        />
+      </svg>
+
       {isSharpsell ? (
         <>
-          <div aria-hidden="true" className="absolute left-[8%] top-[13%] h-[70%] w-[42%] rotate-[-7deg] overflow-hidden rounded-[18px] border border-white/70 bg-white text-[#15251a] shadow-2xl">
-            <div className="flex h-[16%] items-center justify-between border-b border-black/10 px-[8%]">
-              <img src="/logos/Sharpsell.png" alt="" className="h-4 w-[38%] object-contain object-left" />
-              <span className="text-[6px] font-medium text-black/55">Platform　 Technology　 Industries</span>
+          {/* Tilted Desktop Tablet UI with Motion Timeline */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[7%] top-[10%] flex h-[78%] w-[56%] rotate-[-4deg] flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-[#fcfbf9] text-[#15251a] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
+          >
+            <div className="flex h-[13%] items-center justify-between border-b border-black/10 px-[5%]">
+              <img src="/logos/Sharpsell.png" alt="" className="h-3.5 w-[28%] object-contain object-left sm:h-4" />
+              <span className="hidden text-[7px] font-medium text-black/50 sm:inline">Platform · Technology · Solutions</span>
             </div>
-            <div className="px-[9%] pt-[9%]">
-              <p className="text-[6px] font-semibold uppercase tracking-[0.14em] text-emerald-700">The System of Execution for sales™</p>
-              <h3 className="mt-[4%] text-[12px] font-bold leading-[1.08] tracking-tight sm:text-[15px]">Give your frontline an AI team, not another CRM to update.</h3>
-              <p className="mt-[5%] max-w-[90%] text-[6px] leading-relaxed text-black/60 sm:text-[7px]">Capture every customer conversation, prepare sellers for what comes next, and do the work in between.</p>
-              <span className="mt-[7%] inline-flex rounded-full bg-[#c2f22e] px-3 py-1 text-[6px] font-bold text-[#17200a]">Request a demo ↗</span>
-              <div className="mt-[8%] flex gap-[5%] border-t border-black/10 pt-[6%] text-[6px] text-black/50"><span><b className="text-[9px] text-[#17200a]">2.2M+</b><br />users</span><span><b className="text-[9px] text-[#17200a]">100M+</b><br />touch points</span></div>
+
+            <div className="grid flex-1 grid-cols-[1.25fr_0.95fr] items-center gap-2 px-[5%] py-[4%]">
+              <div>
+                <p className="text-[5px] font-semibold uppercase tracking-[0.14em] text-emerald-700 sm:text-[6px]">
+                  The System of Execution for Sales™
+                </p>
+                <h4 className="mt-1 text-[10px] font-bold leading-[1.1] tracking-tight sm:text-[13px]">
+                  Give your frontline an AI team, not another CRM to update.
+                </h4>
+                <p className="mt-1.5 text-[5.5px] leading-relaxed text-black/60 sm:text-[6.5px]">
+                  Capture every customer conversation, prepare sellers for what comes next, and automate follow-ups.
+                </p>
+                <span className="mt-2 inline-flex rounded-full bg-[#C2F22E] px-2.5 py-0.5 text-[6px] font-bold text-[#17200a] sm:px-3 sm:py-1">
+                  Request a Demo ↗
+                </span>
+              </div>
+
+              {/* Embedded Analytics Preview */}
+              <div className="rounded-xl border border-black/8 bg-white p-2 shadow-sm">
+                <div className="flex items-center justify-between text-[5px] text-black/45">
+                  <span>Performance</span>
+                  <span className="font-semibold text-emerald-600">+38%</span>
+                </div>
+                <svg viewBox="0 0 100 44" className="mt-1 h-8 w-full sm:h-10" fill="none">
+                  <path d="M4 36 C22 30, 32 18, 48 22 C64 26, 74 10, 96 6" stroke="#C2F22E" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M4 38 C24 34, 40 28, 58 29 C74 30, 84 20, 96 18" stroke="#f97316" strokeWidth="1.5" strokeDasharray="2 2" />
+                </svg>
+                <div className="mt-1 flex justify-between border-t border-black/8 pt-1 text-[5px] text-black/55">
+                  <span><b className="text-[7px] text-[#17200a]">2.2M+</b> users</span>
+                  <span><b className="text-[7px] text-[#17200a]">120M+</b> actions</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Motion Editing Timeline Strip */}
+            <div className="border-t border-black/10 bg-[#f3f2ef] px-[5%] py-1.5">
+              <div className="flex items-center justify-between text-[5px] font-medium text-black/45">
+                <span>00:00</span>
+                <span className="rounded bg-black/85 px-1.5 py-0.5 text-white">Motion Editing</span>
+                <span>00:15</span>
+                <span>00:30</span>
+              </div>
+              <div className="mt-1 flex items-center gap-1">
+                <div className="h-2 w-[30%] rounded bg-[#a78bfa]/75" />
+                <div className="h-2 w-[36%] rounded bg-[#C2F22E]" />
+                <div className="h-2 w-[26%] rounded bg-amber-300" />
+              </div>
             </div>
           </div>
-          <div aria-hidden="true" className="absolute right-[8%] top-[19%] h-[65%] w-[34%] rotate-[6deg] overflow-hidden rounded-[18px] border border-white/70 bg-[#f8faf7] text-[#17231c] shadow-2xl">
-            <div className="flex h-[13%] items-center justify-between border-b border-black/10 px-[8%] text-[7px] font-bold"><span>Sharpsell</span><span className="text-emerald-700">● Online</span></div>
-            <div className="p-[8%]">
-              <p className="text-[6px] text-black/45">Good morning, Rajesh</p>
-              <h3 className="mt-1 text-[10px] font-bold leading-tight">Your sales day</h3>
-              <div className="mt-[8%] rounded-lg bg-white p-[8%] shadow-sm"><p className="text-[6px] text-black/45">TODAY&apos;S PRIORITY</p><p className="mt-1 text-[7px] font-semibold">Follow up with 8 warm leads</p><div className="mt-2 h-1.5 rounded-full bg-[#c2f22e]" /></div>
-              <div className="mt-[6%] grid grid-cols-2 gap-[5%]"><div className="rounded-lg bg-white p-[8%] shadow-sm"><p className="text-[6px] text-black/45">MEETINGS</p><p className="mt-1 text-[9px] font-bold">04</p></div><div className="rounded-lg bg-white p-[8%] shadow-sm"><p className="text-[6px] text-black/45">PIPELINE</p><p className="mt-1 text-[9px] font-bold">₹12L</p></div></div>
-              <div className="mt-[7%] rounded-lg bg-[#e8f2dc] p-[8%]"><p className="text-[6px] font-semibold text-emerald-800">AI MEETING BRIEF</p><p className="mt-1 text-[6px] leading-relaxed text-black/60">Product fit, customer history and next best action, ready before your call.</p></div>
+
+          {/* Tilted Mobile UI Card */}
+          <div
+            aria-hidden="true"
+            className="absolute right-[7%] top-[16%] h-[72%] w-[27%] rotate-[5deg] overflow-hidden rounded-[20px] border-[3px] border-white/85 bg-[#f8faf7] text-[#17231c] shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+          >
+            <div className="flex h-[12%] items-center justify-between border-b border-black/10 px-[10%] text-[6.5px] font-bold">
+              <span>Sharpsell</span>
+              <span className="text-emerald-700">● Live</span>
             </div>
+            <div className="p-[10%]">
+              <p className="text-[5px] text-black/45">Good morning, Team</p>
+              <h4 className="mt-0.5 text-[8.5px] font-bold leading-tight sm:text-[9.5px]">Your sales day</h4>
+              <div className="mt-2 rounded-lg bg-white p-1.5 shadow-sm">
+                <p className="text-[5px] text-black/45">PRIORITY</p>
+                <p className="mt-0.5 text-[6px] font-semibold">Follow up with 8 leads</p>
+                <div className="mt-1.5 h-1 rounded-full bg-[#C2F22E]" />
+              </div>
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                <div className="rounded-lg bg-white p-1.5 shadow-sm">
+                  <p className="text-[4.5px] text-black/45">MEETINGS</p>
+                  <p className="text-[8px] font-bold">04</p>
+                </div>
+                <div className="rounded-lg bg-white p-1.5 shadow-sm">
+                  <p className="text-[4.5px] text-black/45">DEALS</p>
+                  <p className="text-[8px] font-bold">775</p>
+                </div>
+              </div>
+              <div className="mt-2 rounded-lg bg-[#e9f5d5] p-1.5">
+                <p className="text-[5px] font-semibold text-emerald-800">Interactive Analytics</p>
+                <svg viewBox="0 0 80 24" className="mt-1 h-4 w-full" fill="none">
+                  <path d="M2 20 C18 18, 30 10, 44 13 C58 16, 68 6, 78 3" stroke="#65a30d" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating Play Badge */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-[16%] right-[13%] z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/75 bg-white/30 shadow-lg backdrop-blur-md sm:h-12 sm:w-12"
+          >
+            <svg viewBox="0 0 20 20" className="ml-0.5 h-4 w-4 fill-white sm:h-5 sm:w-5" aria-hidden="true">
+              <polygon points="5,3 17,10 5,17" />
+            </svg>
           </div>
         </>
       ) : (
         <>
-          <div aria-hidden="true" className="absolute left-[12%] top-[15%] h-[70%] w-[34%] rotate-[-8deg] rounded-[20px] border border-white/60 bg-white/30 shadow-xl backdrop-blur-sm" />
-          <div aria-hidden="true" className="absolute right-[12%] top-[20%] h-[64%] w-[34%] rotate-[7deg] rounded-[18px] border border-white/70 bg-white/55 shadow-xl backdrop-blur-sm">
-            <span className="absolute left-[12%] top-[16%] h-2 w-2 rounded-full bg-white/80" />
-            <span className="absolute left-[12%] top-[32%] h-[4px] w-[68%] rounded-full bg-black/15" />
-            <span className="absolute left-[12%] top-[42%] h-[4px] w-[52%] rounded-full bg-black/10" />
-            <span className="absolute bottom-[14%] left-[12%] right-[12%] h-[24%] rounded-lg bg-white/45" />
+          <div
+            aria-hidden="true"
+            className="absolute left-[10%] top-[14%] h-[72%] w-[46%] rotate-[-5deg] rounded-2xl border border-white/60 bg-white/25 p-4 shadow-xl backdrop-blur-md"
+          >
+            <div className="flex items-center justify-between">
+              <span className="h-2 w-2 rounded-full bg-[#C2F22E]" />
+              <span className="h-1.5 w-12 rounded-full bg-white/45" />
+            </div>
+            <div className="mt-5 space-y-2">
+              <div className="h-3 w-3/4 rounded bg-white/45" />
+              <div className="h-2 w-1/2 rounded bg-white/30" />
+            </div>
+            <div className="mt-6 h-16 rounded-xl border border-white/35 bg-white/20" />
           </div>
-          <span className="relative z-10 font-display text-4xl font-medium tracking-tight text-white drop-shadow sm:text-5xl">{initials}</span>
+          <div
+            aria-hidden="true"
+            className="absolute right-[10%] top-[20%] h-[64%] w-[34%] rotate-[6deg] rounded-2xl border border-white/70 bg-white/45 p-3 shadow-xl backdrop-blur-md"
+          >
+            <span className="inline-block h-2 w-2 rounded-full bg-white/90" />
+            <span className="mt-4 block h-[4px] w-[72%] rounded-full bg-black/20" />
+            <span className="mt-2 block h-[4px] w-[54%] rounded-full bg-black/15" />
+            <div className="mt-6 h-[32%] rounded-xl bg-white/55" />
+          </div>
+          <span className="relative z-10 font-display text-4xl font-bold tracking-tight text-white drop-shadow-lg sm:text-5xl">
+            {initials}
+          </span>
         </>
       )}
     </div>
@@ -314,27 +626,67 @@ function RoleArtwork({ company, color }: { company: string; color: string }) {
 }
 
 function RoleDetailCard({ role, index, parallax }: { role: ExperienceRole; index: number; parallax: MotionValue<number> }) {
+  const num = `0${index + 1}`;
+
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#C2F22E] text-white">
-      <m.div style={{ y: parallax, scale: 1.06 }} className="absolute inset-0">
-        <RoleArtwork company={role.company} color={ROLE_COLORS[index % ROLE_COLORS.length]} />
-      </m.div>
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
-      <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-white/20 px-4 py-3 text-[8px] font-semibold sm:px-6 sm:py-4 sm:text-[10px] md:px-8">
-        {role.href ? (
-          <a href={role.href} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-            {role.company}
-          </a>
-        ) : (
-          <span>{role.company}</span>
-        )}
-        <span className="rounded-full border border-white/50 px-3 py-1.5 uppercase tracking-wide">{role.period}</span>
+    <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#121411]/95 text-white shadow-2xl sm:rounded-3xl">
+      {/* Top Window Chrome Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#151813]/95 px-4 py-3 sm:px-6 sm:py-3.5">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#C2F22E] shadow-[0_0_10px_rgba(194,242,46,0.9)]" aria-hidden="true" />
+          {role.href ? (
+            <a
+              href={role.href}
+              target="_blank"
+              rel="noreferrer"
+              className="font-display text-sm font-semibold tracking-tight text-white underline-offset-4 hover:text-[#C2F22E] hover:underline sm:text-base"
+            >
+              {role.company}
+            </a>
+          ) : (
+            <span className="font-display text-sm font-semibold tracking-tight text-white sm:text-base">
+              {role.company}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75 sm:text-[10px]">
+            Role {num} · {role.title}
+          </span>
+          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/85 sm:text-[10px]">
+            {role.period}
+          </span>
+        </div>
       </div>
-      <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-8 sm:pb-8 md:px-10 md:pb-10">
-        <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.2em] text-white/75 sm:text-xs">Role · 0{index + 1}</p>
-        <h3 className="max-w-[19ch] font-display text-xl font-semibold uppercase leading-[1.12] tracking-[0.02em] sm:text-3xl md:text-4xl">{role.title}</h3>
-        <p className="mt-2 text-xs uppercase tracking-wide text-white/80 sm:text-sm">{role.location} / {role.period}</p>
-        <p className="mt-4 max-w-lg text-xs leading-relaxed text-white/85 sm:text-sm md:text-base">{role.description}</p>
+
+      {/* Middle Showcase Artwork */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden">
+        <m.div style={{ y: parallax, scale: 1.04 }} className="absolute inset-0">
+          <RoleArtwork company={role.company} color={ROLE_COLORS[index % ROLE_COLORS.length]} />
+        </m.div>
+      </div>
+
+      {/* Bottom Metadata Panel */}
+      <div className="flex flex-1 flex-col justify-between border-t border-white/10 bg-gradient-to-b from-[#161913] to-[#10120f] px-5 py-5 sm:px-7 sm:py-6">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]/85 sm:text-[11px]">
+            Role — {num}
+          </p>
+          <h3 className="mt-1.5 font-display text-lg font-bold uppercase tracking-tight text-white sm:text-2xl">
+            {role.title}
+          </h3>
+          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/65 sm:text-sm">
+            {role.description}
+          </p>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-[10px] sm:text-[11px]">
+          <span className="font-medium uppercase tracking-wider text-white/60">
+            {role.location} / {role.period}
+          </span>
+          <span className="text-white/55">{role.tags}</span>
+        </div>
       </div>
     </div>
   );
@@ -345,152 +697,340 @@ function SelectedWork() {
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const previewParallax = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  const previewParallax = useTransform(scrollYProgress, [0, 1], [-10, 10]);
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
     const next = Math.min(experience.length - 1, Math.floor(progress * experience.length));
     setActive((current) => (current === next ? current : next));
   });
 
   return (
-    <section ref={sectionRef} id="selected-work" className="relative min-h-[100svh] w-full">
-      <div className="flex min-h-[100svh] items-stretch overflow-hidden px-0 py-0 text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-black/12 [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
-        />
-        <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-stretch md:grid-cols-[0.5fr_1fr]">
-          <div className="flex flex-col justify-center px-6 py-12 sm:px-10 md:px-[5vw] md:py-10">
-            <h2 className="mb-8 font-display text-4xl font-bold tracking-tight sm:mb-10 sm:text-5xl">
-              My <span className="text-[#C2F22E]">Work Experience</span>
-            </h2>
-            <ul className="relative flex flex-col gap-6 border-l border-white/40 pl-6 sm:gap-8 sm:pl-8 md:gap-9">
-              {experience.map((role, index) => (
+    <section ref={sectionRef} id="selected-work" className="relative w-full px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-12">
+        {/* Left Timeline Column */}
+        <div>
+          <span className="inline-flex items-center rounded-full bg-[#C2F22E] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#111111] shadow-[0_0_24px_rgba(194,242,46,0.42)]">
+            Career Timeline
+          </span>
+          <h2 className="mt-5 font-display text-3xl font-bold leading-[1.06] tracking-tight text-white sm:text-4xl lg:text-5xl">
+            My Work
+            <br />
+            <span className="text-[#C2F22E]">Experience</span>
+          </h2>
+
+          <ul className="relative mt-8 flex flex-col gap-5 border-l border-white/18 pl-6 sm:mt-10 sm:gap-6 sm:pl-7">
+            {experience.map((role, index) => {
+              const isActive = active === index;
+              return (
                 <li
                   key={`${role.company}-${index}`}
                   onMouseEnter={() => setActive(index)}
-                  aria-current={active === index ? "step" : undefined}
-                  className={`relative cursor-default transition-opacity duration-300 ${active === index ? "opacity-100" : "opacity-60"}`}
+                  onClick={() => setActive(index)}
+                  aria-current={isActive ? "step" : undefined}
+                  className="relative cursor-pointer transition-opacity duration-200"
                 >
                   <span
-                    className={`absolute -left-[calc(1.5rem+5px)] top-2 h-3 w-3 rounded-full border border-white transition-colors duration-300 sm:-left-[calc(2rem+5px)] ${
-                      active === index ? "bg-white" : "bg-transparent"
+                    className={`absolute -left-[calc(1.5rem+5.5px)] top-1.5 h-2.5 w-2.5 rounded-full transition-all duration-300 sm:-left-[calc(1.75rem+5.5px)] ${
+                      isActive
+                        ? "bg-[#C2F22E] shadow-[0_0_12px_rgba(194,242,46,0.95)] ring-4 ring-[#C2F22E]/25"
+                        : "border border-white/35 bg-[#0e100d]"
                     }`}
                   />
-                  <h3 className={`font-display leading-tight transition-[font-size,font-weight] duration-300 ${active === index ? "text-[clamp(1.25rem,8vw,2.375rem)] font-bold md:text-[38px]" : "text-base font-normal sm:text-xl md:text-[1.4rem]"}`}>
-                    {role.href ? (
-                      <a href={role.href} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-                        {role.company}
-                      </a>
-                    ) : (
-                      role.company
-                    )}
-                  </h3>
-                  <p className="mt-1 text-xs text-white/85 sm:text-sm md:text-base">{role.title}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          <div aria-live="polite" className="relative min-h-[62svh] overflow-hidden rounded-tl-2xl rounded-bl-2xl shadow-2xl md:min-h-[100svh] md:rounded-l-2xl md:rounded-r-none">
-            <AnimatePresence mode="wait">
-              <m.div
-                key={active}
-                className="absolute inset-0"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-              >
-                <RoleDetailCard role={experience[active]} index={active} parallax={previewParallax} />
-              </m.div>
-            </AnimatePresence>
-          </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3
+                      className={`font-display leading-tight transition-colors duration-200 ${
+                        isActive
+                          ? "text-xl font-bold text-white sm:text-2xl"
+                          : "text-base font-medium text-white/60 hover:text-white/90 sm:text-lg"
+                      }`}
+                    >
+                      {role.href ? (
+                        <a
+                          href={role.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {role.company}
+                        </a>
+                      ) : (
+                        role.company
+                      )}
+                    </h3>
+                    {isActive && (
+                      <span className="rounded-full border border-[#C2F22E]/40 bg-[#C2F22E]/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#C2F22E]">
+                        Active
+                      </span>
+                    )}
+                  </div>
+
+                  <p className={`mt-1 text-xs sm:text-sm ${isActive ? "text-white/80" : "text-white/45"}`}>
+                    {role.title}
+                  </p>
+                  {isActive && (
+                    <p className="mt-1 text-[11px] font-medium text-[#C2F22E]/85">
+                      {role.period} · {role.location}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* Right Showcase Frame */}
+        <div aria-live="polite" className="relative w-full">
+          <AnimatePresence mode="wait">
+            <m.div
+              key={active}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35, ease: EASE }}
+            >
+              <RoleDetailCard role={experience[active]} index={active} parallax={previewParallax} />
+            </m.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
+  );
+}
+
+function WhyWorkIllustration({ id }: { id: WhyWorkItem["id"] }) {
+  if (id === "speed") {
+    return (
+      <svg
+        viewBox="0 0 180 120"
+        className="h-28 w-44 drop-shadow-[0_0_22px_rgba(194,242,46,0.3)] sm:h-32 sm:w-48"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="rocketBody" x1="60" y1="22" x2="116" y2="82" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="48%" stopColor="#D4DCD2" />
+            <stop offset="100%" stopColor="#5C665A" />
+          </linearGradient>
+          <linearGradient id="rocketFlame" x1="56" y1="88" x2="72" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#C2F22E" stopOpacity="0.1" />
+            <stop offset="50%" stopColor="#C2F22E" />
+            <stop offset="100%" stopColor="#F7FEE7" />
+          </linearGradient>
+        </defs>
+        {/* Dynamic speed arcs */}
+        <path d="M52 54 A40 40 0 0 1 88 18" stroke="#C2F22E" strokeOpacity="0.7" strokeWidth="1.8" strokeLinecap="round" />
+        <polygon points="86,14 93,18 87,23" fill="#C2F22E" />
+        <path d="M96 96 A38 38 0 0 0 126 60" stroke="#C2F22E" strokeOpacity="0.85" strokeWidth="2" strokeLinecap="round" />
+        <polygon points="121,63 126,54 131,64" fill="#C2F22E" />
+        {/* Rocket tilted 45 deg up-right */}
+        <g transform="translate(90 58) rotate(45)">
+          {/* Flame */}
+          <path d="M-7 22 C-9 34, -2 44, 0 48 C2 44, 9 34, 7 22 Z" fill="url(#rocketFlame)" />
+          {/* Left & right fins */}
+          <path d="M-12 6 L-22 22 L-10 19 Z" fill="#84CC16" stroke="#C2F22E" strokeWidth="1" />
+          <path d="M12 6 L22 22 L10 19 Z" fill="#84CC16" stroke="#C2F22E" strokeWidth="1" />
+          {/* Exhaust nozzle */}
+          <rect x="-7" y="18" width="14" height="5" rx="1.5" fill="#3F473E" />
+          {/* Hull */}
+          <path d="M0 -34 C13 -18, 14 4, 11 19 L-11 19 C-14 4, -13 -18, 0 -34 Z" fill="url(#rocketBody)" />
+          {/* Lime nose cone */}
+          <path d="M0 -34 C6.5 -26, 9.5 -17, 10.5 -11 L-10.5 -11 C-9.5 -17, -6.5 -26, 0 -34 Z" fill="#C2F22E" />
+          {/* Viewport */}
+          <circle cx="0" cy="0" r="6.5" fill="#182019" stroke="#C2F22E" strokeWidth="1.5" />
+          <circle cx="-1.8" cy="-1.8" r="2" fill="#FFFFFF" fillOpacity="0.7" />
+        </g>
+        {/* Speed sparks */}
+        <circle cx="48" cy="84" r="2" fill="#C2F22E" fillOpacity="0.7" />
+        <circle cx="132" cy="30" r="1.6" fill="#C2F22E" fillOpacity="0.8" />
+      </svg>
+    );
+  }
+
+  if (id === "craft") {
+    return (
+      <svg
+        viewBox="0 0 180 120"
+        className="h-28 w-44 drop-shadow-[0_0_22px_rgba(194,242,46,0.3)] sm:h-32 sm:w-48"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="prismFace" x1="66" y1="30" x2="114" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F7FEE7" />
+            <stop offset="45%" stopColor="#C2F22E" />
+            <stop offset="100%" stopColor="#4D7C0F" />
+          </linearGradient>
+        </defs>
+        {/* Vector bounding frame with anchor handles */}
+        <rect x="54" y="24" width="72" height="72" stroke="#C2F22E" strokeOpacity="0.48" strokeWidth="1.1" />
+        <rect x="51" y="21" width="6" height="6" rx="1" fill="#C2F22E" />
+        <rect x="123" y="21" width="6" height="6" rx="1" fill="#C2F22E" />
+        <rect x="51" y="93" width="6" height="6" rx="1" fill="#C2F22E" />
+        <rect x="123" y="93" width="6" height="6" rx="1" fill="#C2F22E" />
+        {/* Bezier curve with control handles */}
+        <path d="M40 60 C40 30, 74 16, 108 26" stroke="#C2F22E" strokeOpacity="0.85" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M140 60 C140 90, 106 104, 72 94" stroke="#C2F22E" strokeOpacity="0.65" strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx="40" cy="60" r="3" fill="#141713" stroke="#C2F22E" strokeWidth="1.5" />
+        <circle cx="140" cy="60" r="3" fill="#141713" stroke="#C2F22E" strokeWidth="1.5" />
+        {/* Precision faceted vector diamond centerpiece */}
+        <polygon points="90,32 114,56 90,88 66,56" fill="url(#prismFace)" stroke="#FFFFFF" strokeOpacity="0.65" strokeWidth="1.1" />
+        <polygon points="90,32 103,56 90,88 77,56" fill="#FFFFFF" fillOpacity="0.22" />
+        <line x1="66" y1="56" x2="114" y2="56" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="1" />
+        {/* Alignment ticks */}
+        <line x1="90" y1="12" x2="90" y2="21" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1" />
+        <line x1="90" y1="99" x2="90" y2="108" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 180 120"
+      className="h-28 w-44 drop-shadow-[0_0_22px_rgba(194,242,46,0.3)] sm:h-32 sm:w-48"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Left & Right circuit lines + chevrons */}
+      <path d="M24 44 L44 44 L54 54" stroke="#C2F22E" strokeOpacity="0.55" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M24 76 L44 76 L54 66" stroke="#C2F22E" strokeOpacity="0.55" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M156 44 L136 44 L126 54" stroke="#C2F22E" strokeOpacity="0.55" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M156 76 L136 76 L126 66" stroke="#C2F22E" strokeOpacity="0.55" strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="24" cy="44" r="2.2" fill="#C2F22E" />
+      <circle cx="24" cy="76" r="2.2" fill="#C2F22E" />
+      <circle cx="156" cy="44" r="2.2" fill="#C2F22E" />
+      <circle cx="156" cy="76" r="2.2" fill="#C2F22E" />
+      {/* Direction chevrons */}
+      <path d="M32 56 L36 60 L32 64 M39 56 L43 60 L39 64" stroke="#C2F22E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M137 56 L141 60 L137 64 M144 56 L148 60 L144 64" stroke="#C2F22E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Central wireframe energy orb */}
+      <circle cx="90" cy="60" r="30" fill="#182017" stroke="#C2F22E" strokeOpacity="0.7" strokeWidth="1.5" />
+      <ellipse cx="90" cy="60" rx="30" ry="12" stroke="#C2F22E" strokeOpacity="0.35" strokeWidth="1" transform="rotate(-22 90 60)" />
+      <ellipse cx="90" cy="60" rx="14" ry="30" stroke="#FFFFFF" strokeOpacity="0.25" strokeWidth="1" />
+      {/* Orbiting nodes */}
+      <circle cx="66" cy="42" r="2.6" fill="#C2F22E" />
+      <circle cx="116" cy="76" r="2.6" fill="#C2F22E" />
+      {/* Center lightning bolt */}
+      <polygon
+        points="93,40 80,62 90,62 86,80 100,57 90,57"
+        fill="#C2F22E"
+        stroke="#F7FEE7"
+        strokeWidth="0.9"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
 function WhyWorkWithMe() {
   return (
-    <section id="work-with-me" className="relative isolate min-h-screen overflow-hidden px-6 pb-16 text-white sm:px-10 md:pb-20">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-black/12 [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
-      />
-      <div className="relative mx-auto max-w-[1600px] pt-28 md:pt-40">
-        <Reveal className="text-center">
-          <h2 className="font-bold leading-[1.05] text-[clamp(1.8rem,8vw,3rem)] sm:text-5xl md:text-[clamp(4rem,5.8vw,7rem)]">
+    <section
+      id="work-with-me"
+      className="relative isolate px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12"
+    >
+      <div className="relative mx-auto max-w-[1400px]">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+            Why Work With Me
+          </span>
+          <h2 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
             Why <span className="text-[#C2F22E]">Work With Me?</span>
           </h2>
-          <p className="mt-8 text-base text-white/90 sm:text-lg md:text-2xl">Fast-track your Digital Projects</p>
+          <p className="mx-auto mt-4 max-w-xl text-sm text-white/60 sm:text-base">
+            Fast-track your digital projects with a streamlined, design-driven approach.
+          </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-12 sm:grid-cols-3 sm:gap-8 md:mt-[16vh] md:gap-[4.5vw]">
-          {whyWorkWithMe.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.title} delay={index * 0.08} className="flex flex-col">
-                <Icon className="h-11 w-11 text-[#C2F22E]" strokeWidth={1.5} />
-                <h3 className="mt-12 font-display text-2xl font-normal sm:text-3xl md:mt-14 md:text-[2rem]">{item.title}</h3>
-                <p className="mt-6 flex-1 text-base leading-relaxed text-white/85 md:mt-10 md:text-xl">{item.detail}</p>
-              </Reveal>
-            );
-          })}
-        </div>
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:mt-14 md:grid-cols-3 lg:gap-6">
+          {whyWorkWithMe.map((item, index) => (
+            <Reveal key={item.title} delay={index * 0.08} className="h-full">
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#141713]/92 p-6 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C2F22E]/50 sm:p-7">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_50%_at_50%_38%,rgba(194,242,46,0.16)_0%,rgba(217,217,217,0)_100%)]"
+                />
 
+                {/* Top row: Lime number pill & category tag */}
+                <div className="relative flex items-center justify-between gap-2">
+                  <span className="inline-flex h-8 min-w-[2.25rem] items-center justify-center rounded-lg bg-[#C2F22E] px-2 text-xs font-extrabold text-[#111111] shadow-[0_0_16px_rgba(194,242,46,0.35)]">
+                    {item.num}
+                  </span>
+                  <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/65">
+                    {item.badge}
+                  </span>
+                </div>
+
+                {/* Center vector illustration */}
+                <div className="relative my-6 flex items-center justify-center sm:my-7">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-28 w-28 rounded-full bg-[#C2F22E]/15 blur-2xl"
+                  />
+                  <WhyWorkIllustration id={item.id} />
+                </div>
+
+                {/* Text & checklist footer */}
+                <div className="relative">
+                  <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-xs leading-relaxed text-white/65 sm:text-sm">
+                    {item.detail}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-4 text-xs text-white/75">
+                    {item.highlights.map((tag) => (
+                      <span key={tag} className="inline-flex items-center gap-1.5">
+                        <Check className="h-3.5 w-3.5 text-[#C2F22E]" strokeWidth={2.5} aria-hidden="true" />
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
-      <FanGallery
-        title={<>Selected <span className="text-[#C2F22E]">Projects</span></>}
-        cards={fanCards}
-        className="relative z-10 min-h-0 px-0 py-16"
-      >
-        <BannerSlider items={bannerSliderItems} className="mt-10 mb-8" />
-      </FanGallery>
-      <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-4" />
+      <div className="relative z-10 mx-auto max-w-[1400px] pt-14 sm:pt-20">
+        <BannerSlider items={bannerSliderItems} />
+      </div>
+      <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-14 sm:pt-20" />
     </section>
   );
 }
 
 function Services() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], ["80vw", "-90%"]);
-
   return (
-    <section ref={sectionRef} id="services" aria-labelledby="audience-heading" className="relative min-h-[260vh] text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
-      />
-      <div className="px-6 pt-[8vw] sm:px-10 md:pt-[7vw] lg:px-[5.3vw]">
-        <div className="mx-auto grid w-full max-w-[1600px] items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+    <section id="services" aria-labelledby="audience-heading" className="relative text-white">
+      <div className="px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-12">
+        <div className="mx-auto grid w-full max-w-[1400px] items-center gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:gap-12">
           <Reveal>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#C2F22E] sm:text-sm">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C2F22E] sm:mb-4 sm:text-sm">
               Product &amp; Brand Designer
             </p>
             <h2
               id="audience-heading"
-              className="max-w-[780px] font-display text-[clamp(2.8rem,6.8vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.045em]"
+              className="max-w-[780px] font-display text-[clamp(2.4rem,6.8vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.045em]"
             >
               <span className="block">Design That</span>
               <span className="block">Speaks</span>
               <span className="block text-[#C2F22E]">to Your Audience</span>
             </h2>
-            <p className="mt-7 max-w-[540px] text-base leading-relaxed text-white/70 sm:text-lg sm:leading-[1.65]">
+            <p className="mt-5 max-w-[540px] text-sm leading-relaxed text-white/70 sm:mt-7 sm:text-lg sm:leading-[1.65]">
               I create brand identities, motion graphics, and digital experiences that help brands connect with the people they want to reach.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
               <a
                 href="#work-with-me"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#C2F22E] px-6 py-3.5 text-sm font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:px-7 sm:text-base"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C2F22E] px-5 py-3 text-sm font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 View Selected Work <span aria-hidden="true">→</span>
               </a>
               <a
                 href="#portfolio-contact"
-                className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-6 py-3.5 text-sm font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:text-base"
+                className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Let&apos;s Collaborate
               </a>
@@ -498,17 +1038,17 @@ function Services() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="relative mx-auto h-[320px] w-full max-w-[560px] sm:h-[400px] lg:h-[430px]">
+            <div className="relative mx-auto h-[340px] w-full max-w-[760px] sm:h-[480px] lg:h-[540px] xl:h-[600px]">
               <Link
                 href="/portfolio/khelo-fantasy"
                 aria-label="View Khelo Fantasy Live project"
-                className="group absolute left-0 top-0 z-10 aspect-square w-[50%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
+                className="group absolute left-0 top-0 z-10 aspect-square w-[55%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
               >
                 <Image
                   src="/projects/khelo-fantasy/gallery/image-01.jpg"
                   alt="Khelo Fantasy Live campaign visual"
                   fill
-                  sizes="(max-width: 1024px) 55vw, 320px"
+                  sizes="(max-width: 1024px) 60vw, 440px"
                   className="object-cover"
                 />
               </Link>
@@ -516,13 +1056,13 @@ function Services() {
               <Link
                 href="/portfolio/amg"
                 aria-label="View Mercedes-AMG project"
-                className="group absolute right-0 top-[10%] z-0 aspect-[1.05/1] w-[56%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
+                className="group absolute right-0 top-[9%] z-0 aspect-[1.05/1] w-[60%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
               >
                 <Image
                   src="/projects/amg/gallery/amgperformancecentermumbai_1660972921_2908774145010566318_11335775649.jpg"
                   alt="Mercedes-AMG campaign visual"
                   fill
-                  sizes="(max-width: 1024px) 55vw, 320px"
+                  sizes="(max-width: 1024px) 64vw, 480px"
                   className="object-cover"
                 />
               </Link>
@@ -530,57 +1070,79 @@ function Services() {
               <Link
                 href="/portfolio/olivia"
                 aria-label="View Olivia Beauty project"
-                className="group absolute bottom-0 left-[34%] z-20 aspect-[16/10] w-[52%] overflow-hidden rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
+                className="group absolute bottom-0 left-[30%] z-20 aspect-[16/10] w-[57%] overflow-hidden rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
               >
                 <Image
                   src="/projects/olivia/gallery/image-01.jpg"
                   alt="Olivia Beauty campaign visual"
                   fill
-                  sizes="(max-width: 1024px) 55vw, 320px"
+                  sizes="(max-width: 1024px) 62vw, 450px"
                   className="object-cover"
                 />
               </Link>
-
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="pointer-events-none absolute bottom-[3%] right-[3%] h-6 w-6 text-white/55 sm:h-7 sm:w-7"
-                fill="currentColor"
-              >
-                <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
-              </svg>
             </div>
           </Reveal>
         </div>
       </div>
 
-      <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
-        <div className="relative flex flex-1 items-center">
-          <m.div style={{ x }} className="flex gap-5 px-[10vw] will-change-transform">
-            {services.map((service) => (
+      {/* Core Capabilities & Expertise 5-card grid */}
+      <div className="relative mx-auto max-w-[1400px] px-5 pt-8 pb-14 sm:px-8 sm:pt-12 sm:pb-20 lg:px-12">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C2F22E]" aria-hidden="true" />
+            Services
+          </span>
+          <h3 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+            Core Capabilities <span className="text-[#C2F22E]">&amp; Expertise</span>
+          </h3>
+          <p className="mt-3 text-sm text-white/60 sm:text-base">
+            Crafting digital experiences across brand, strategy, product, web, and motion.
+          </p>
+        </Reveal>
+
+        <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-5">
+          {services.map((service, index) => (
+            <Reveal key={service.title} delay={index * 0.06} className="h-full">
               <a
-                key={service.title}
-                href="#"
-                className="group relative flex h-[60vh] min-h-[26rem] w-[82vw] max-w-[33rem] shrink-0 flex-col justify-between overflow-hidden rounded-[1rem] border border-white/20 bg-[#161616] p-7 sm:w-[60vw] sm:p-8 md:w-[42vw] md:p-9 xl:w-[27vw] xl:p-10"
+                href="#portfolio-contact"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#161714]/90 p-6 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C2F22E]/50 sm:p-7 xl:p-5 2xl:p-6"
               >
-                <div className="radial-mask-bg-fill absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]" />
-                <div className="relative flex justify-end">
+                <div
+                  aria-hidden="true"
+                  className="radial-mask-bg-fill pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_40%,rgba(194,242,46,0.22)_0%,rgba(217,217,217,0)_100%)]"
+                />
+
+                <div className="relative flex items-center justify-between">
+                  <span className="font-display text-sm font-semibold tracking-wider text-[#C2F22E]">
+                    {service.num}
+                  </span>
                   <ArrowBadge />
                 </div>
+
+                <div className="relative my-6 flex items-center justify-center sm:my-7">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-32 w-32 rounded-full bg-[#C2F22E]/18 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                  <ServiceIllustration id={service.id} />
+                </div>
+
                 <div className="relative">
-                  <h3 className="font-display text-[clamp(1.75rem,2.6vw,3rem)] font-bold">{service.title}</h3>
-                  <ul className="mt-5 space-y-4">
+                  <h4 className="font-display text-xl font-bold text-white sm:text-2xl">
+                    {service.title}
+                  </h4>
+                  <ul className="mt-4 space-y-2.5">
                     {service.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-center gap-3 text-[clamp(1rem,1.3vw,1.5rem)] text-white">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                      <li key={bullet} className="flex items-center gap-2.5 text-sm text-white/80">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2F22E]" />
                         {bullet}
                       </li>
                     ))}
                   </ul>
                 </div>
               </a>
-            ))}
-          </m.div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -590,44 +1152,44 @@ function Services() {
 function CertificatePreview({ item }: { item: CertificationItem }) {
   if (item.id === "linkedin") {
     return (
-      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#BBD6F2] bg-gradient-to-br from-[#EAF3FD] via-[#FFFFFF] to-[#D4E7FA] p-5 text-[#111827] shadow-inner">
+      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#BBD6F2] bg-gradient-to-br from-[#EAF3FD] via-[#FFFFFF] to-[#D4E7FA] p-3.5 text-[#111827] shadow-inner xl:p-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rotate-12 rounded-3xl bg-[#0A66C2]/15"
+          className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rotate-12 rounded-3xl bg-[#0A66C2]/15"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-10 -left-8 h-28 w-28 -rotate-12 rounded-full bg-[#0A66C2]/10"
+          className="pointer-events-none absolute -bottom-10 -left-8 h-24 w-24 -rotate-12 rounded-full bg-[#0A66C2]/10"
         />
-        <div className="relative flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-[#0A66C2] text-xs font-extrabold text-white">
+        <div className="relative flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#0A66C2] text-[10px] font-extrabold text-white">
               in
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A66C2]">
+            <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#0A66C2] xl:text-[10px]">
               Marketing Labs
             </span>
           </div>
-          <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
+          <span className="text-[8px] font-medium uppercase tracking-wider text-slate-500 xl:text-[9px]">
             Certificate
           </span>
         </div>
 
-        <div className="relative my-auto py-2 text-center">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <div className="relative my-auto py-1.5 text-center">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-500">
             Presented to
           </p>
-          <p className="mt-1 font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+          <p className="mt-0.5 font-display text-base font-bold tracking-tight text-slate-900 xl:text-lg">
             Harshad Nimble
           </p>
-          <p className="mx-auto mt-1.5 max-w-[28ch] text-xs font-medium leading-snug text-[#0A66C2]">
+          <p className="mx-auto mt-1 max-w-[24ch] text-[10px] font-medium leading-snug text-[#0A66C2] xl:text-[11px]">
             {item.name}
           </p>
         </div>
 
-        <div className="relative flex items-center justify-between border-t border-slate-200/80 pt-2.5 text-[10px] text-slate-500">
-          <span>Issued {item.date}</span>
-          <span className="font-mono">ID: {item.credentialId}</span>
+        <div className="relative flex items-center justify-between gap-2 border-t border-slate-200/80 pt-2 text-[9px] text-slate-500">
+          <span>{item.date}</span>
+          <span className="truncate font-mono">ID: {item.credentialId}</span>
         </div>
       </div>
     );
@@ -635,38 +1197,38 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
 
   if (item.id === "hubspot") {
     return (
-      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-5 text-[#2D3E50] shadow-inner">
+      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-3.5 text-[#2D3E50] shadow-inner xl:p-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 rounded-lg border border-[#FF7A59]/30"
+          className="pointer-events-none absolute inset-2 rounded-lg border border-[#FF7A59]/30"
         />
-        <div className="relative flex items-center justify-between px-1.5 pt-0.5">
-          <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF7A59] text-white">
-              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="relative flex items-center justify-between gap-1.5 px-1 pt-0.5">
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF7A59] text-white">
+              <Award className="h-3 w-3" aria-hidden="true" />
             </span>
-            <span className="text-[11px] font-bold tracking-wide text-[#2D3E50]">
+            <span className="text-[9px] font-bold tracking-wide text-[#2D3E50] xl:text-[10px]">
               HubSpot Academy
             </span>
           </div>
-          <span className="rounded-full bg-[#FF7A59]/12 px-2 py-0.5 text-[10px] font-semibold text-[#FF5C35]">
+          <span className="rounded-full bg-[#FF7A59]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#FF5C35]">
             Certified
           </span>
         </div>
 
-        <div className="relative my-auto px-2 py-2 text-center">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+        <div className="relative my-auto px-1.5 py-1.5 text-center">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
             This certifies that
           </p>
-          <p className="mt-1 font-display text-lg font-bold tracking-tight text-[#2D3E50] sm:text-xl">
+          <p className="mt-0.5 font-display text-base font-bold tracking-tight text-[#2D3E50] xl:text-lg">
             Harshad Nimble
           </p>
-          <p className="mt-1.5 text-xs font-semibold text-[#FF5C35]">{item.name}</p>
+          <p className="mt-1 text-[10px] font-semibold text-[#FF5C35] xl:text-[11px]">{item.name}</p>
         </div>
 
-        <div className="relative flex items-center justify-between px-1.5 pb-0.5 text-[10px] text-slate-500">
-          <span>Issued {item.date}</span>
-          <span className="font-mono">ID: {item.credentialId}</span>
+        <div className="relative flex items-center justify-between gap-2 px-1 pb-0.5 text-[9px] text-slate-500">
+          <span>{item.date}</span>
+          <span className="truncate font-mono">ID: {item.credentialId}</span>
         </div>
       </div>
     );
@@ -674,41 +1236,41 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
 
   if (item.id === "apple") {
     return (
-      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-gradient-to-b from-[#FFFFFF] to-[#F4F4F5] p-5 text-zinc-900 shadow-inner">
-        <div className="relative flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-zinc-900" aria-hidden="true">
+      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-gradient-to-b from-[#FFFFFF] to-[#F4F4F5] p-3.5 text-zinc-900 shadow-inner xl:p-4">
+        <div className="relative flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-zinc-900" aria-hidden="true">
               <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
             </svg>
-            <span className="text-[11px] font-semibold tracking-tight text-zinc-900">
+            <span className="text-[10px] font-semibold tracking-tight text-zinc-900">
               Apple Ads
             </span>
           </div>
-          <span className="text-[10px] font-medium uppercase tracking-widest text-zinc-400">
-            Official Credential
+          <span className="text-[8px] font-medium uppercase tracking-wider text-zinc-400 xl:text-[9px]">
+            Credential
           </span>
         </div>
 
-        <div className="relative my-auto py-2 text-center">
-          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-400">
+        <div className="relative my-auto py-1.5 text-center">
+          <p className="text-[8px] font-medium uppercase tracking-[0.18em] text-zinc-400 xl:text-[9px]">
             Certificate of Achievement
           </p>
-          <p className="mt-1 font-display text-lg font-bold tracking-tight text-zinc-950 sm:text-xl">
+          <p className="mt-0.5 font-display text-base font-bold tracking-tight text-zinc-950 xl:text-lg">
             Harshad Nimble
           </p>
-          <p className="mt-1.5 text-xs font-medium text-zinc-600">{item.name}</p>
+          <p className="mt-1 text-[10px] font-medium text-zinc-600 xl:text-[11px]">{item.name}</p>
         </div>
 
-        <div className="relative flex items-center justify-between border-t border-zinc-200 pt-2.5 text-[10px] text-zinc-500">
-          <span>Issued {item.date}</span>
-          <span className="font-mono">ID: {item.credentialId}</span>
+        <div className="relative flex items-center justify-between gap-2 border-t border-zinc-200 pt-2 text-[9px] text-zinc-500">
+          <span>{item.date}</span>
+          <span className="truncate font-mono">ID: {item.credentialId}</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-inner">
+    <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white p-3.5 text-slate-900 shadow-inner xl:p-4">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 flex h-1.5"
@@ -718,34 +1280,166 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
         <span className="flex-1 bg-[#FBBC05]" />
         <span className="flex-1 bg-[#34A853]" />
       </div>
-      <div className="relative flex items-center justify-between pt-1">
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#34A853]/12 text-xs font-extrabold text-[#34A853]">
+      <div className="relative flex items-center justify-between gap-1.5 pt-1">
+        <div className="flex items-center gap-1.5">
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#34A853]/12 text-[10px] font-extrabold text-[#34A853]">
             G
           </span>
-          <span className="text-[11px] font-semibold tracking-wide text-slate-700">
+          <span className="text-[9px] font-semibold tracking-wide text-slate-700 xl:text-[10px]">
             Google Digital Garage
           </span>
         </div>
-        <span className="rounded-full bg-[#34A853]/12 px-2 py-0.5 text-[10px] font-semibold text-[#188038]">
+        <span className="rounded-full bg-[#34A853]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#188038]">
           Verified
         </span>
       </div>
 
-      <div className="relative my-auto py-2 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+      <div className="relative my-auto py-1.5 text-center">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
           Awarded to
         </p>
-        <p className="mt-1 font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+        <p className="mt-0.5 font-display text-base font-bold tracking-tight text-slate-900 xl:text-lg">
           Harshad Nimble
         </p>
-        <p className="mt-1.5 text-xs font-medium text-slate-600">{item.name}</p>
+        <p className="mt-1 text-[10px] font-medium text-slate-600 xl:text-[11px]">{item.name}</p>
       </div>
 
-      <div className="relative flex items-center justify-between border-t border-slate-200 pt-2.5 text-[10px] text-slate-500">
-        <span>Issued {item.date}</span>
-        <span className="font-mono">ID: {item.credentialId}</span>
+      <div className="relative flex items-center justify-between gap-2 border-t border-slate-200 pt-2 text-[9px] text-slate-500">
+        <span>{item.date}</span>
+        <span className="truncate font-mono">ID: {item.credentialId}</span>
       </div>
+    </div>
+  );
+}
+
+function AwardsTrophy() {
+  return (
+    <div className="relative mx-auto flex h-36 w-36 shrink-0 items-center justify-center sm:h-44 sm:w-44 md:mx-0">
+      {/* Ambient gold & lime halo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.34)_0%,rgba(194,242,46,0.14)_44%,transparent_72%)] blur-xl"
+      />
+      <svg
+        viewBox="0 0 180 180"
+        className="relative h-full w-full drop-shadow-[0_14px_28px_rgba(245,180,35,0.28)]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="trophyGoldMain" x1="48" y1="22" x2="132" y2="112" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFF4B8" />
+            <stop offset="28%" stopColor="#F8D24A" />
+            <stop offset="62%" stopColor="#D4951A" />
+            <stop offset="100%" stopColor="#8B5804" />
+          </linearGradient>
+          <linearGradient id="trophyGoldSheen" x1="64" y1="28" x2="96" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
+            <stop offset="45%" stopColor="#FFF3B0" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="trophyGoldRim" x1="50" y1="26" x2="130" y2="26" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#B47608" />
+            <stop offset="35%" stopColor="#FFF7CC" />
+            <stop offset="65%" stopColor="#F5C836" />
+            <stop offset="100%" stopColor="#9A6105" />
+          </linearGradient>
+          <linearGradient id="trophyBowlInner" x1="90" y1="20" x2="90" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#6D4102" />
+            <stop offset="100%" stopColor="#B87D0E" />
+          </linearGradient>
+          <linearGradient id="crystalTop" x1="90" y1="120" x2="90" y2="136" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFF7D6" stopOpacity="0.92" />
+            <stop offset="100%" stopColor="#CBD5E1" stopOpacity="0.72" />
+          </linearGradient>
+          <linearGradient id="crystalLeft" x1="56" y1="130" x2="90" y2="162" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#E2E8F0" stopOpacity="0.88" />
+            <stop offset="55%" stopColor="#94A3B8" stopOpacity="0.58" />
+            <stop offset="100%" stopColor="#FDE68A" stopOpacity="0.5" />
+          </linearGradient>
+          <linearGradient id="crystalRight" x1="90" y1="130" x2="124" y2="162" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
+            <stop offset="50%" stopColor="#CBD5E1" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.35" />
+          </linearGradient>
+          <radialGradient id="pedestalGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stopColor="#FACC15" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#FACC15" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Ground glow */}
+        <ellipse cx="90" cy="161" rx="44" ry="8" fill="url(#pedestalGlow)" />
+
+        {/* Faceted crystal pedestal */}
+        <polygon points="62,126 118,126 126,154 90,162 54,154" fill="url(#crystalLeft)" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="0.9" />
+        <polygon points="62,126 118,126 108,136 72,136" fill="url(#crystalTop)" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="0.8" />
+        <polygon points="72,136 108,136 90,162" fill="#FFFFFF" fillOpacity="0.34" />
+        <polygon points="54,154 72,136 90,162" fill="#94A3B8" fillOpacity="0.42" />
+        <polygon points="108,136 126,154 90,162" fill="url(#crystalRight)" />
+        <line x1="62" y1="126" x2="72" y2="136" stroke="#FFFFFF" strokeOpacity="0.85" strokeWidth="0.9" />
+        <line x1="118" y1="126" x2="108" y2="136" stroke="#FFFFFF" strokeOpacity="0.85" strokeWidth="0.9" />
+        <line x1="72" y1="136" x2="108" y2="136" stroke="#FFFFFF" strokeOpacity="0.75" strokeWidth="0.9" />
+
+        {/* Gold collar base on crystal */}
+        <ellipse cx="90" cy="127" rx="19" ry="4.5" fill="url(#trophyGoldRim)" />
+        <path d="M74 123 C74 126.5, 106 126.5, 106 123 L102 117 C102 119.5, 78 119.5, 78 117 Z" fill="url(#trophyGoldMain)" />
+
+        {/* Stem */}
+        <path d="M84 96 L96 96 L99 118 C99 120.5, 81 120.5, 81 118 Z" fill="url(#trophyGoldMain)" />
+        <ellipse cx="90" cy="99" rx="9" ry="3.2" fill="url(#trophyGoldRim)" />
+
+        {/* Left & Right handles */}
+        <path
+          d="M57 38 C37 36, 35 68, 56 79 C61 81.5, 65 81, 69 78"
+          stroke="url(#trophyGoldMain)"
+          strokeWidth="5.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M56 41 C41 40, 40 66, 57 76"
+          stroke="#FFF7CC"
+          strokeOpacity="0.65"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+        <path
+          d="M123 38 C143 36, 145 68, 124 79 C119 81.5, 115 81, 111 78"
+          stroke="url(#trophyGoldMain)"
+          strokeWidth="5.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M124 41 C139 40, 140 66, 123 76"
+          stroke="#FFF7CC"
+          strokeOpacity="0.55"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+
+        {/* Cup body */}
+        <path
+          d="M54 30 L126 30 C125 68, 111 94, 90 98 C69 94, 55 68, 54 30 Z"
+          fill="url(#trophyGoldMain)"
+        />
+        {/* Cup inner depth & top rim */}
+        <ellipse cx="90" cy="30" rx="36" ry="7.2" fill="url(#trophyGoldRim)" />
+        <ellipse cx="90" cy="30.5" rx="31.5" ry="4.8" fill="url(#trophyBowlInner)" />
+        {/* Specular highlight band on left side of cup */}
+        <path
+          d="M62 37 C63 62, 71 84, 83 92 C77 82, 73 61, 72 37 Z"
+          fill="url(#trophyGoldSheen)"
+        />
+
+        {/* Sparkle stars & particles */}
+        <path d="M40 24 L41.5 28.5 L46 30 L41.5 31.5 L40 36 L38.5 31.5 L34 30 L38.5 28.5 Z" fill="#FDE68A" />
+        <path d="M138 30 L139.2 33.5 L142.8 34.8 L139.2 36 L138 39.5 L136.8 36 L133.2 34.8 L136.8 33.5 Z" fill="#FDE68A" />
+        <path d="M36 92 L37 95 L40 96 L37 97 L36 100 L35 97 L32 96 L35 95 Z" fill="#C2F22E" fillOpacity="0.85" />
+        <path d="M144 96 L145 99 L148 100 L145 101 L144 104 L143 101 L140 100 L143 99 Z" fill="#FDE68A" fillOpacity="0.85" />
+        <circle cx="52" cy="112" r="1.5" fill="#FDE68A" fillOpacity="0.7" />
+        <circle cx="131" cy="64" r="1.4" fill="#FFF7CC" fillOpacity="0.75" />
+        <circle cx="127" cy="115" r="1.8" fill="#C2F22E" fillOpacity="0.65" />
+      </svg>
     </div>
   );
 }
@@ -754,20 +1448,31 @@ function Awards() {
   return (
     <section
       id="awards"
-      className="relative px-6 py-24 text-white sm:px-10 md:py-28"
+      className="relative px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-black/12" />
-      <div className="mx-auto max-w-[1800px]">
+      <div className="mx-auto max-w-[1400px]">
         <Reveal>
-          <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-bold leading-[1.05]">
-            Awards and Industry<br /><span className="text-[#C2F22E]">Recognition</span>
-          </h2>
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+                Honors &amp; Certifications
+              </span>
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Awards and<br />Industry <span className="text-[#C2F22E]">Recognition</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm text-white/60 sm:text-base">
+                Recognized by industry leaders for excellence in design, strategy, and digital innovation.
+              </p>
+            </div>
+
+            <AwardsTrophy />
+          </div>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:mt-20 md:grid-cols-2 lg:gap-8">
+        <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 xl:gap-6">
           {certifications.map((item, index) => (
             <Reveal key={item.name} delay={index * 0.08} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#161616]/90 p-5 shadow-2xl backdrop-blur-sm transition-colors duration-300 hover:border-[#C2F22E]/50 sm:p-6">
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#C2F22E]/28 bg-[#141712]/92 p-4 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C2F22E]/60 xl:p-5">
                 <div
                   aria-hidden="true"
                   className="radial-mask-bg-fill pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.22)_0%,rgba(217,217,217,0)_100%)]"
@@ -777,26 +1482,33 @@ function Awards() {
                   <CertificatePreview item={item} />
                 </div>
 
-                <div className="relative mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="relative mt-4 flex flex-1 flex-col justify-between gap-4">
                   <div>
-                    <h3 className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+                    <h3 className="font-display text-base font-semibold leading-snug text-white xl:text-lg">
                       {item.name}
                     </h3>
-                    <p className="mt-1.5 text-sm font-medium text-[#C2F22E]">
-                      {item.issuer} · {item.date}
-                    </p>
                   </div>
 
-                  {item.verifyUrl && (
-                    <a
-                      href={item.verifyUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#C2F22E] hover:text-[#C2F22E]"
-                    >
-                      Verify <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <p className="text-xs font-medium text-[#C2F22E] xl:text-sm">
+                      {item.issuer} · {item.date}
+                    </p>
+
+                    {item.verifyUrl ? (
+                      <a
+                        href={item.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/10 px-3 py-1.5 text-xs font-semibold text-[#C2F22E] transition-colors hover:bg-[#C2F22E] hover:text-black"
+                      >
+                        Verify <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/8 px-3 py-1.5 text-xs font-semibold text-[#C2F22E]">
+                        Verified
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -1009,67 +1721,151 @@ function FAQ() {
 function ContactFooter() {
   const year = new Date().getFullYear();
   const socials = [
-    { label: "Behance", href: "https://www.behance.net/harshadnimble" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/harshad-nimble-43378a197/" },
+    {
+      label: "Behance",
+      href: "https://www.behance.net/harshadnimble",
+      badge: "Bē",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/harshad-nimble-43378a197/",
+      badge: "in",
+    },
   ];
 
   return (
-    <footer id="portfolio-contact" className="relative overflow-hidden px-6 pb-16 pt-24 text-white sm:px-10 md:pt-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-black/12" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
-      />
-      <div className="relative mx-auto max-w-5xl">
+    <footer
+      id="portfolio-contact"
+      className="relative px-5 pt-14 pb-12 text-white sm:px-8 sm:pt-20 sm:pb-14 lg:px-12"
+    >
+      <div className="relative mx-auto max-w-[1400px]">
         <Reveal>
-          <div className="flex flex-col gap-10 rounded-[2.5rem] border border-white/30 bg-black/5 px-8 py-12 backdrop-blur-2xl sm:px-12 sm:py-16">
-            <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
-              <p className="font-display text-lg font-medium sm:text-xl">Harshad Nimble</p>
-              <div className="flex flex-col items-start gap-6 sm:items-end">
-                <p className="text-left text-[7.5vw] font-normal leading-[1.15] sm:max-w-sm sm:text-right sm:text-[3.4vw] md:text-[2.6vw]">
-                  Ready to Bring Your Vision to Life?
-                </p>
-                <a
-                  href="mailto:harshadnimble@gmail.com"
-                  className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-medium text-[#111111] transition-transform hover:scale-[1.03]"
-                >
-                  Get in Touch <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
+          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#121411]/95 px-6 py-9 shadow-2xl backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+            {/* Subtle lime hairline accents along top & bottom */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C2F22E]/70 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#C2F22E]/70 to-transparent"
+            />
+            {/* Ambient card glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#C2F22E]/12 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#C2F22E]/10 blur-3xl"
+            />
 
-            <div className="flex flex-col justify-between gap-8 border-t border-white/15 pt-10 sm:flex-row sm:items-end">
-              <div>
-                <h6 className="text-xs font-semibold uppercase tracking-[0.22em] text-white/80">Reach out</h6>
-                <a
-                  href="mailto:harshadnimble@gmail.com"
-                  className="under-multi-parent mt-3 inline-block text-lg text-white"
-                >
-                  <span className="under-multi break-all text-base sm:text-lg">harshadnimble@gmail.com</span>
-                </a>
+            <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+              {/* Left Column: CTA */}
+              <div className="lg:col-span-6">
+                <span className="inline-flex items-center rounded-full bg-[#C2F22E] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#111111] shadow-[0_0_24px_rgba(194,242,46,0.45)]">
+                  Let&apos;s Work Together
+                </span>
+
+                <h2 className="mt-6 font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                  Ready to Bring Your
+                  <br />
+                  <span className="text-[#C2F22E]">Vision to Life?</span>
+                </h2>
+
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">
+                  Available for freelance, contract work, and creative collaborations worldwide. Let&apos;s create something extraordinary.
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <a
+                    href="https://wa.me/918830695460?text=Hi%20Harshad%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[#C2F22E] px-6 py-3.5 text-sm font-semibold text-[#111111] shadow-[0_0_28px_rgba(194,242,46,0.38)] transition-transform hover:scale-[1.03] hover:bg-[#b8e632]"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.76 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z" />
+                    </svg>
+                    WhatsApp Chat
+                  </a>
+                  <a
+                    href="mailto:harshadnimble@gmail.com"
+                    className="inline-flex w-fit items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#111111] shadow-[0_0_24px_rgba(255,255,255,0.25)] transition-transform hover:scale-[1.03]"
+                  >
+                    Get in Touch <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
               </div>
-              <ul className="flex gap-4">
-                {socials.map((social) => (
-                  <li key={social.label} className="group">
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="relative block overflow-hidden rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm transition-transform duration-300 group-hover:scale-95"
-                    >
-                      <span className="relative z-10 transition-colors duration-300 group-hover:text-[#070707]">{social.label}</span>
-                      <span className="absolute inset-0 z-0 origin-center scale-0 rounded-full bg-white transition-transform duration-300 ease-in-out group-hover:scale-100" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+
+              {/* Right Column: Identity, Contact Details & Socials */}
+              <div className="flex flex-col justify-between gap-10 lg:col-span-6 lg:pl-8">
+                <div className="flex items-center gap-3.5 lg:self-end">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-display text-sm font-extrabold tracking-tight text-white">
+                    HN
+                  </span>
+                  <div>
+                    <p className="font-display text-base font-semibold leading-tight text-white">
+                      Harshad Nimble
+                    </p>
+                    <p className="mt-0.5 text-xs text-white/55">
+                      Visual Designer &amp; Art Director
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-start gap-4">
+                  <h6 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
+                    <span className="h-2 w-2 rounded-full bg-[#C2F22E]" aria-hidden="true" />
+                    Reach out
+                  </h6>
+
+                  <a
+                    href="mailto:harshadnimble@gmail.com"
+                    className="group inline-flex items-center gap-3 text-base font-medium text-white transition-colors hover:text-[#C2F22E] sm:text-xl"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-white/55 transition-colors group-hover:text-[#C2F22E] sm:h-5 sm:w-5" aria-hidden="true" />
+                    <span className="break-all">harshadnimble@gmail.com</span>
+                  </a>
+
+                  <a
+                    href="https://wa.me/918830695460"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-3 text-base font-medium text-white transition-colors hover:text-[#C2F22E] sm:text-xl"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-white/55 transition-colors group-hover:text-[#C2F22E] sm:h-5 sm:w-5" aria-hidden="true" />
+                    <span aria-hidden="true" className="text-base leading-none sm:text-lg">🇮🇳</span>
+                    <span>+91 88306 95460</span>
+                  </a>
+
+                  <ul className="mt-2 flex flex-wrap gap-3">
+                    {socials.map((social) => (
+                      <li key={social.label}>
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white/85 transition-all hover:border-[#C2F22E]/60 hover:bg-white/[0.08] hover:text-white sm:text-sm"
+                        >
+                          <span className="flex h-4 w-4 items-center justify-center rounded bg-white/15 text-[9px] font-extrabold text-white">
+                            {social.badge}
+                          </span>
+                          <span>{social.label}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-white/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C2F22E]" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </Reveal>
 
-        <div className="mt-8 flex flex-col justify-between gap-2 text-sm text-white/45 sm:flex-row">
-          <p>© {year} Harshad Nimble</p>
-          <p>Visual Designer · Art Director</p>
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 text-xs text-white/45 sm:flex-row sm:items-center sm:text-sm">
+          <p>© {year} Harshad Nimble · Portfolio</p>
+          <p>Visual Designer · Art Director · Motion Designer</p>
         </div>
       </div>
     </footer>

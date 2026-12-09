@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   animate,
   motion,
@@ -11,7 +12,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface BannerSlideItem {
@@ -22,6 +23,10 @@ export interface BannerSlideItem {
 
 export interface BannerSliderProps {
   items: BannerSlideItem[];
+  badge?: string;
+  title?: React.ReactNode;
+  subtitle?: string;
+  portfolioHref?: string;
   interval?: number;
   className?: string;
 }
@@ -35,86 +40,105 @@ function wrapDist(i: number, pos: number, n: number) {
   return d;
 }
 
-function ArcBannerCard({
+function CoverflowBannerCard({
   item,
   index,
   n,
   pos,
-  step,
-  radius,
+  stepX,
 }: {
   item: BannerSlideItem;
   index: number;
   n: number;
   pos: MotionValue<number>;
-  step: number;
-  radius: number;
+  stepX: number;
 }) {
-  const rotate = useTransform(pos, (p) => wrapDist(index, p, n) * step);
+  const x = useTransform(pos, (p) => {
+    const d = wrapDist(index, p, n);
+    return d * stepX - Math.sign(d) * Math.pow(Math.abs(d), 1.35) * 6;
+  });
+  const scale = useTransform(pos, (p) => Math.max(0.56, 1 - Math.abs(wrapDist(index, p, n)) * 0.105));
+  const rotateY = useTransform(pos, (p) => Math.max(-26, Math.min(26, -wrapDist(index, p, n) * 7.5)));
   const opacity = useTransform(pos, (p) => {
     const a = Math.abs(wrapDist(index, p, n));
-    return a <= 2 ? 1 : Math.max(0, 1 - (a - 2) * 2);
+    return a <= 3.6 ? 1 : Math.max(0, 1 - (a - 3.6) * 2.2);
   });
-  const zIndex = useTransform(pos, (p) => Math.round(20 - Math.abs(wrapDist(index, p, n)) * 4));
+  const dimOpacity = useTransform(pos, (p) => Math.min(0.42, Math.abs(wrapDist(index, p, n)) * 0.1));
+  const zIndex = useTransform(pos, (p) => Math.round(50 - Math.abs(wrapDist(index, p, n)) * 10));
 
   return (
     <motion.div
       data-banner-index={index}
       aria-label={item.title}
-      style={{ rotate, opacity, zIndex, transformOrigin: `50% ${radius}px` }}
-      className="absolute left-1/2 top-0 -ml-[calc(var(--bw)/2)] h-[var(--bh)] w-[var(--bw)] cursor-pointer overflow-hidden rounded-xl border border-white/15 bg-[#111210] shadow-2xl transition-colors hover:border-[#C2F22E]/70"
+      style={{ x, scale, rotateY, opacity, zIndex, transformStyle: "preserve-3d" }}
+      className="group absolute left-1/2 top-1/2 -ml-[calc(var(--bw)/2)] -mt-[calc(var(--bh)/2)] h-[var(--bh)] w-[var(--bw)] cursor-pointer overflow-hidden rounded-2xl border border-white/20 bg-[#121411] p-1 shadow-[0_24px_64px_rgba(0,0,0,0.75)] transition-colors hover:border-[#C2F22E]/70"
     >
-      <Image
-        src={item.src}
-        alt={item.title}
-        width={1400}
-        height={2939}
-        sizes="(max-width: 640px) 220px, 320px"
-        draggable={false}
-        className="pointer-events-none h-full w-full select-none object-cover object-top"
-      />
+      <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#0d0e0c]">
+        <Image
+          src={item.src}
+          alt={item.title}
+          width={1400}
+          height={2939}
+          sizes="(max-width: 640px) 220px, 280px"
+          draggable={false}
+          className="pointer-events-none h-full w-full select-none object-cover object-top"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: dimOpacity }}
+          className="pointer-events-none absolute inset-0 bg-black"
+        />
+      </div>
     </motion.div>
   );
 }
 
 export function BannerSlider({
   items,
+  badge = "Portfolio Highlights",
+  title = (
+    <>
+      Selected <span className="text-[#C2F22E]">Projects</span>
+    </>
+  ),
+  subtitle = "A curated showcase of branding, UI/UX, motion graphics, and digital campaigns.",
+  portfolioHref = "/portfolio",
   interval = 3600,
   className,
 }: BannerSliderProps) {
   const n = items.length;
-  const start = Math.floor(n / 2);
+  const start = 0;
   const pos = useMotionValue(start);
+  const [activeIndex, setActiveIndex] = React.useState(start);
   const [hold, setHold] = React.useState(false);
   const [tick, setTick] = React.useState(0);
   const [activeItem, setActiveItem] = React.useState<BannerSlideItem | null>(null);
   const dragging = React.useRef<{ x: number; p: number; moved: boolean } | null>(null);
   const ref = React.useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.3 });
+  const inView = useInView(ref, { amount: 0.25 });
   const reduce = useReducedMotion();
 
-  const [geo, setGeo] = React.useState({ bw: 280, bh: 588, step: 15, radius: 1460, h: 680 });
+  const [geo, setGeo] = React.useState({ bw: 248, bh: 470, stepX: 112, h: 500 });
   React.useEffect(() => {
     const fit = () => {
       const vw = window.innerWidth;
       if (vw < 640) {
-        const radius = 1050;
-        const bw = Math.round(Math.min(230, Math.max(185, vw * 0.52)));
-        const bh = Math.round((bw * 2939) / 1400);
-        setGeo({ bw, bh, step: 16, radius, h: Math.round(bh * 0.94 + 60) });
+        const bw = Math.round(Math.min(220, Math.max(185, vw * 0.54)));
+        const bh = Math.round(bw * 1.85);
+        setGeo({ bw, bh, stepX: Math.round(bw * 0.42), h: bh + 28 });
         return;
       }
-      const avail = Math.min(vw, 1600) - 32;
-      const bw = Math.round(Math.min(320, Math.max(220, avail * 0.21)));
-      const bh = Math.round((bw * 2939) / 1400);
-      const radius = Math.round(bw * 5.2);
-      setGeo({
-        bw,
-        bh,
-        step: 15,
-        radius,
-        h: Math.round(bh * 0.94 + bw * 0.42 + radius * 0.06 + 20),
-      });
+      if (vw < 1024) {
+        const bw = 215;
+        const bh = 410;
+        setGeo({ bw, bh, stepX: 84, h: bh + 32 });
+        return;
+      }
+      const avail = Math.min(vw, 1440);
+      const bw = Math.round(Math.min(260, Math.max(220, avail * 0.175)));
+      const bh = Math.round(bw * 1.9);
+      const stepX = Math.round(bw * 0.45);
+      setGeo({ bw, bh, stepX, h: bh + 36 });
     };
     fit();
     window.addEventListener("resize", fit);
@@ -125,10 +149,11 @@ export function BannerSlider({
   const goTo = React.useCallback(
     (to: number) => {
       target.current = to;
-      animate(pos, to, { duration: 0.9, ease });
+      setActiveIndex(((to % n) + n) % n);
+      animate(pos, to, { duration: 0.85, ease });
       setTick((t) => t + 1);
     },
-    [pos],
+    [pos, n],
   );
   const stepBy = (d: number) => goTo(target.current + d);
   const pick = (i: number) => goTo(target.current + Math.round(wrapDist(i, target.current, n)));
@@ -150,7 +175,7 @@ export function BannerSlider({
 
   if (!n) return null;
 
-  const pxPerCard = geo.radius * Math.sin((geo.step * Math.PI) / 180);
+  const pxPerCard = Math.max(60, geo.stepX);
 
   const onPointerDown = (e: React.PointerEvent) => {
     pos.stop();
@@ -197,24 +222,43 @@ export function BannerSlider({
     if (e.key === "ArrowLeft") stepBy(-1);
   };
 
-  const style = { "--bw": `${geo.bw}px`, "--bh": `${geo.bh}px`, height: geo.h } as React.CSSProperties;
+  const style = {
+    "--bw": `${geo.bw}px`,
+    "--bh": `${geo.bh}px`,
+    height: geo.h,
+    perspective: 1400,
+  } as React.CSSProperties;
 
   return (
-    <div ref={ref} className={cn("relative w-full overflow-hidden", className)}>
-      <div className="relative mx-auto w-full max-w-[1600px]">
+    <div ref={ref} className={cn("relative w-full overflow-x-clip", className)}>
+      <div className="mx-auto max-w-3xl text-center">
+        {badge && (
+          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+            {badge}
+          </span>
+        )}
+        <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          {title}
+        </h2>
+        {subtitle && (
+          <p className="mx-auto mt-3 max-w-lg text-sm text-white/60 sm:text-base">{subtitle}</p>
+        )}
+      </div>
+
+      <div className="relative mx-auto mt-8 w-full max-w-[1400px] sm:mt-10">
         <button
           type="button"
           onClick={() => stepBy(-1)}
-          aria-label="Previous banner"
-          className="absolute left-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md transition-colors hover:border-[#C2F22E] hover:text-[#C2F22E] sm:flex"
+          aria-label="Previous project"
+          className="absolute left-2 top-1/2 z-40 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C2F22E]/45 bg-[#121411]/85 text-[#C2F22E] backdrop-blur-md transition-colors hover:bg-[#C2F22E] hover:text-black sm:flex md:left-4"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
         <button
           type="button"
           onClick={() => stepBy(1)}
-          aria-label="Next banner"
-          className="absolute right-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-md transition-colors hover:border-[#C2F22E] hover:text-[#C2F22E] sm:flex"
+          aria-label="Next project"
+          className="absolute right-2 top-1/2 z-40 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C2F22E]/45 bg-[#121411]/85 text-[#C2F22E] backdrop-blur-md transition-colors hover:bg-[#C2F22E] hover:text-black sm:flex md:right-4"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -223,7 +267,7 @@ export function BannerSlider({
           tabIndex={0}
           role="region"
           aria-roledescription="carousel"
-          aria-label="Brand campaign banners"
+          aria-label="Selected project banners"
           onKeyDown={onKeyDown}
           onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)}
           onPointerLeave={() => setHold(false)}
@@ -231,21 +275,75 @@ export function BannerSlider({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="relative mx-auto mt-4 w-full max-w-[1600px] cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing"
+          className="relative mx-auto w-full cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing"
           style={style}
         >
           {items.map((item, i) => (
-            <ArcBannerCard
+            <CoverflowBannerCard
               key={item.src}
               item={item}
               index={i}
               n={n}
               pos={pos}
-              step={geo.step}
-              radius={geo.radius}
+              stepX={geo.stepX}
             />
           ))}
         </div>
+
+        {/* Pagination dots & mobile arrows */}
+        <div className="mt-4 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => stepBy(-1)}
+            aria-label="Previous project"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C2F22E]/45 bg-[#121411]/85 text-[#C2F22E] transition-colors hover:bg-[#C2F22E] hover:text-black sm:hidden"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div className="flex items-center justify-center gap-2" role="tablist" aria-label="Choose project slide">
+            {items.map((item, i) => {
+              const isCurrent = i === activeIndex;
+              return (
+                <button
+                  key={item.src}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  aria-label={`Show ${item.title}`}
+                  onClick={() => pick(i)}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-300",
+                    isCurrent
+                      ? "w-6 bg-[#C2F22E] shadow-[0_0_10px_rgba(194,242,46,0.75)]"
+                      : "w-1.5 bg-white/25 hover:bg-white/50",
+                  )}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => stepBy(1)}
+            aria-label="Next project"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C2F22E]/45 bg-[#121411]/85 text-[#C2F22E] transition-colors hover:bg-[#C2F22E] hover:text-black sm:hidden"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+
+        {portfolioHref && (
+          <div className="mt-6 flex justify-center sm:mt-7">
+            <Link
+              href={portfolioHref}
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#C2F22E] px-8 py-3.5 text-sm font-bold text-[#111210] shadow-[0_0_28px_rgba(194,242,46,0.4)] transition-transform hover:scale-[1.03] hover:bg-[#b8e632] sm:px-9 sm:py-4 sm:text-base"
+            >
+              View Portfolio
+              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
 
       {activeItem && (

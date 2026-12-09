@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Briefcase, Link2, MapPin } from "lucide-react";
 import { certifications, education, interests, profile, tools, type ToolItem } from "../lib/profile";
 
@@ -16,8 +17,20 @@ const ADOBE_STYLES: Partial<Record<ToolItem["id"], { label: string; bg: string; 
   xd: { label: "Xd", bg: "#470137", fg: "#FF61F6" },
 };
 
-function ToolLogo({ id }: { id: ToolItem["id"] }) {
-  const adobe = ADOBE_STYLES[id];
+function ToolLogo({ tool }: { tool: ToolItem }) {
+  if (tool.image) {
+    return (
+      <Image
+        src={tool.image}
+        alt=""
+        width={28}
+        height={28}
+        className="h-7 w-7 shrink-0 rounded-md object-contain"
+      />
+    );
+  }
+
+  const adobe = ADOBE_STYLES[tool.id];
   if (adobe) {
     return (
       <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
@@ -39,83 +52,22 @@ function ToolLogo({ id }: { id: ToolItem["id"] }) {
     );
   }
 
-  switch (id) {
-    case "figma":
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-          <rect width="32" height="32" rx="7" fill="#1E1E1E" />
-          <g transform="translate(9 5.5) scale(0.58)">
-            <path d="M12 12a6 6 0 1 1 0-12h6v12h-6Z" fill="#F24E1E" />
-            <path d="M18 0h6a6 6 0 1 1 0 12h-6V0Z" fill="#FF7262" />
-            <path d="M24 18a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" fill="#1ABCFE" />
-            <path d="M6 18a6 6 0 0 1 6-6h6v12h-6a6 6 0 0 1-6-6Z" fill="#A259FF" />
-            <path d="M6 30a6 6 0 0 1 6-6h6v6a6 6 0 1 1-12 0Z" fill="#0ACF83" />
-          </g>
-        </svg>
-      );
-
-    case "antigravity":
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-          <defs>
-            <linearGradient id="tool-ag-grad" x1="5" y1="25" x2="27" y2="7" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#3186FF" />
-              <stop offset="40%" stopColor="#00B95C" />
-              <stop offset="72%" stopColor="#FBBC04" />
-              <stop offset="100%" stopColor="#FC413D" />
-            </linearGradient>
-          </defs>
-          <rect width="32" height="32" rx="7" fill="#14161A" />
-          <path
-            d="M8.5 23.5C11.2 15.8 13.6 8.5 16 8.5C18.4 8.5 20.8 15.8 23.5 23.5C21.2 21.8 18.8 19.8 16 19.8C13.2 19.8 10.8 21.8 8.5 23.5Z"
-            fill="url(#tool-ag-grad)"
-          />
-        </svg>
-      );
-
-    case "stitch":
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-          <defs>
-            <linearGradient id="tool-stitch-grad" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#4285F4" />
-              <stop offset="55%" stopColor="#34A853" />
-              <stop offset="100%" stopColor="#A855F7" />
-            </linearGradient>
-          </defs>
-          <rect width="32" height="32" rx="7" fill="#141820" />
-          <path
-            d="M11.5 11.5L20.5 20.5M14.5 9L23 17.5C24.4 18.9 24.4 21.1 23 22.5C21.6 23.9 19.4 23.9 18 22.5L9.5 14C8.1 12.6 8.1 10.4 9.5 9C10.9 7.6 13.1 7.6 14.5 9Z"
-            stroke="url(#tool-stitch-grad)"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle cx="22.5" cy="9.5" r="2" fill="#4285F4" />
-          <circle cx="9.5" cy="22.5" r="2" fill="#34A853" />
-        </svg>
-      );
-
-    case "google-ai-studio":
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-          <defs>
-            <linearGradient id="tool-ais-top" x1="7" y1="9" x2="25" y2="14" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00B95C" />
-              <stop offset="100%" stopColor="#3186FF" />
-            </linearGradient>
-            <linearGradient id="tool-ais-bot" x1="7" y1="18" x2="25" y2="23" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#3186FF" />
-              <stop offset="55%" stopColor="#FBBC05" />
-              <stop offset="100%" stopColor="#FC413D" />
-            </linearGradient>
-          </defs>
-          <rect width="32" height="32" rx="7" fill="#15171C" />
-          <rect x="8" y="9" width="16" height="5.2" rx="2.6" transform="rotate(-14 16 11.6)" fill="url(#tool-ais-top)" />
-          <rect x="8" y="17.8" width="16" height="5.2" rx="2.6" transform="rotate(-14 16 20.4)" fill="url(#tool-ais-bot)" />
-        </svg>
-      );
+  if (tool.id === "figma") {
+    return (
+      <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#1E1E1E" />
+        <g transform="translate(9 5.5) scale(0.58)">
+          <path d="M12 12a6 6 0 1 1 0-12h6v12h-6Z" fill="#F24E1E" />
+          <path d="M18 0h6a6 6 0 1 1 0 12h-6V0Z" fill="#FF7262" />
+          <path d="M24 18a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" fill="#1ABCFE" />
+          <path d="M6 18a6 6 0 0 1 6-6h6v12h-6a6 6 0 0 1-6-6Z" fill="#A259FF" />
+          <path d="M6 30a6 6 0 0 1 6-6h6v6a6 6 0 1 1-12 0Z" fill="#0ACF83" />
+        </g>
+      </svg>
+    );
   }
+
+  return null;
 }
 
 export default function Profile() {
@@ -123,18 +75,18 @@ export default function Profile() {
     <section
       id="profile"
       aria-labelledby="profile-heading"
-      className="relative px-5 pt-10 pb-0 text-white sm:px-8 md:px-10 md:pt-16"
+      className="relative px-5 pt-10 pb-4 text-white sm:px-8 sm:pt-14 sm:pb-6 lg:px-12"
     >
-      <div className="mx-auto max-w-6xl rounded-2xl border border-white/25 bg-[#191919] p-5 shadow-2xl sm:p-7 md:p-8">
-        <header className="flex items-center gap-4 border-b border-white/20 pb-6">
-          <span className="grid h-14 min-w-20 place-items-center rounded-xl bg-lime px-4 font-display text-lg font-bold text-black">
+      <div className="mx-auto max-w-[1400px] rounded-2xl border border-white/14 bg-[#141713]/92 p-5 shadow-2xl backdrop-blur-sm sm:p-7 md:p-8">
+        <header className="flex items-center gap-3.5 border-b border-white/12 pb-5 sm:gap-4 sm:pb-6">
+          <span className="grid h-12 min-w-16 place-items-center rounded-xl bg-lime px-4 font-display text-base font-bold text-black sm:h-14 sm:min-w-20 sm:text-lg">
             About
           </span>
-          <div>
-            <h2 id="profile-heading" className="font-display text-2xl font-bold sm:text-3xl">
+          <div className="min-w-0">
+            <h2 id="profile-heading" className="font-display text-xl font-bold sm:text-3xl">
               Harshad <span className="text-lime">Nimble</span>
             </h2>
-            <p className="mt-1 text-sm text-white/70 sm:text-base">
+            <p className="mt-1 text-xs text-white/70 sm:text-base">
               {profile.role} · {profile.company}
             </p>
           </div>
@@ -147,28 +99,43 @@ export default function Profile() {
               {profile.bio}
             </p>
 
-            <div className="rounded-xl bg-[#252525] p-5">
+            <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-4 sm:p-5">
               <SectionLabel>Tools</SectionLabel>
-              <div className="flex flex-wrap gap-2.5">
-                {tools.map((tool) => (
-                  <div
-                    key={tool.id}
-                    className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#191919] px-3 py-2"
-                  >
-                    <ToolLogo id={tool.id} />
-                    <span className="text-sm font-medium text-white/90">{tool.name}</span>
-                  </div>
-                ))}
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+                {tools.map((tool) =>
+                  tool.isWordmark && tool.image ? (
+                    <div
+                      key={tool.id}
+                      className="flex min-h-[2.875rem] items-center justify-center rounded-xl border border-white/12 bg-[#121411] px-3.5 py-2"
+                    >
+                      <Image
+                        src={tool.image}
+                        alt={tool.name}
+                        width={129}
+                        height={24}
+                        className="h-5 w-auto object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      key={tool.id}
+                      className="flex min-h-[2.875rem] items-center gap-2.5 rounded-xl border border-white/12 bg-[#121411] px-3 py-2"
+                    >
+                      <ToolLogo tool={tool} />
+                      <span className="truncate text-xs font-medium text-white/90 sm:text-sm">{tool.name}</span>
+                    </div>
+                  )
+                )}
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#252525] p-5">
+            <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
               <SectionLabel>Interests</SectionLabel>
               <div className="flex flex-wrap gap-2">
                 {interests.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/15 bg-[#191919] px-4 py-2 text-sm font-medium text-white/85"
+                    className="rounded-full border border-white/12 bg-[#121411] px-4 py-2 text-sm font-medium text-white/85"
                   >
                     {item}
                   </span>
@@ -179,7 +146,7 @@ export default function Profile() {
 
           {/* Contact / Education / Certifications */}
           <div className="flex flex-col gap-4 md:col-span-5">
-            <div className="rounded-xl bg-[#252525] p-5">
+            <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
               <SectionLabel>Contact</SectionLabel>
               <ul className="space-y-3 text-sm text-white/85">
                 <li className="flex items-center gap-3">
@@ -192,7 +159,7 @@ export default function Profile() {
                     href={profile.behance}
                     target="_blank"
                     rel="noreferrer"
-                    className="underline underline-offset-4 transition-colors hover:text-lime"
+                    className="min-w-0 break-all underline underline-offset-4 transition-colors hover:text-lime"
                   >
                     behance.net/harshadnimble
                   </a>
@@ -211,7 +178,7 @@ export default function Profile() {
               </ul>
             </div>
 
-            <div className="rounded-xl bg-[#252525] p-5">
+            <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
               <SectionLabel>Education</SectionLabel>
               <ul className="space-y-4">
                 {education.map((item) => (
@@ -224,7 +191,7 @@ export default function Profile() {
               </ul>
             </div>
 
-            <div className="rounded-xl bg-[#252525] p-5">
+            <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
               <SectionLabel>Certifications</SectionLabel>
               <ul className="space-y-3">
                 {certifications.map((item) => (
