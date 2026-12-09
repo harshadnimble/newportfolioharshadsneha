@@ -14,15 +14,15 @@ export const education = [
   {
     school: "Zee Institute of Creative Art (ZICA)",
     location: "Borivali, Mumbai",
-    period: "2018 — 2022",
+    period: "2017 - 2020",
   },
 ];
 
 export const certifications = [
-  { name: "Fundamentals of Digital Marketing", issuer: "Google" },
-  { name: "Content and Creative Design Certification", issuer: "LinkedIn" },
+  { name: "LinkedIn Content and Creative Design Certification", issuer: "LinkedIn" },
   { name: "Digital Marketing Certified", issuer: "HubSpot Academy" },
   { name: "Apple Ads Certified", issuer: "Apple" },
+  { name: "Fundamentals of Digital Marketing", issuer: "Google" },
 ];
 
 export const experience = [
@@ -43,7 +43,29 @@ export const interests = [
   "Motion Design",
 ];
 
-export const tools = ["Ps", "Ai", "Id", "Xd", "Fg"];
+export type ToolItem = {
+  id:
+    | "photoshop"
+    | "illustrator"
+    | "indesign"
+    | "xd"
+    | "figma"
+    | "antigravity"
+    | "stitch"
+    | "google-ai-studio";
+  name: string;
+};
+
+export const tools: ToolItem[] = [
+  { id: "photoshop", name: "Photoshop" },
+  { id: "illustrator", name: "Illustrator" },
+  { id: "indesign", name: "InDesign" },
+  { id: "xd", name: "Adobe XD" },
+  { id: "figma", name: "Figma" },
+  { id: "antigravity", name: "Antigravity" },
+  { id: "stitch", name: "Stitch" },
+  { id: "google-ai-studio", name: "Google AI Studio" },
+];
 
 export type WorkSectionData = {
   slug: string;

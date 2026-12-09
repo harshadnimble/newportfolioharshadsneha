@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -13,9 +14,10 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Rocket, Sparkles, Zap } from "lucide-react";
+import { ArrowUpRight, Award, ChevronLeft, ChevronRight, Rocket, Sparkles, Zap } from "lucide-react";
 import { FanGallery, type FanCard } from "@/components/ui/fan-gallery";
 import LogoCloudSwap from "@/components/ui/logo-clouds";
+import { BannerSlider, type BannerSlideItem } from "@/components/ui/banner-slider";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const GRADIENT = "from-[#F16B0D] to-[#E61416]";
@@ -116,6 +118,17 @@ const fanCards: FanCard[] = [
   { src: "/projects/porta-finestra-design/gallery/044d57148907479.62de515d2e0d6.png", label: "Porta Finestra Design", tags: ["Design", "Visual"] },
 ];
 
+const bannerSliderItems: BannerSlideItem[] = [
+  { src: "/img-sliders/viopatch.jpg", title: "Viopatch", category: "Healthcare Campaign" },
+  { src: "/img-sliders/just-in-time.jpg", title: "Just In Time", category: "Watch Retail" },
+  { src: "/img-sliders/autohangar.jpg", title: "AutoHangar", category: "Automotive Social" },
+  { src: "/img-sliders/bharat-vedica.jpg", title: "Bharat Vedica", category: "Organic Food Brand" },
+  { src: "/img-sliders/connplex.jpg", title: "Connplex Miniplex", category: "Cinema & Franchise" },
+  { src: "/img-sliders/khelo-fantasy.jpg", title: "Khelo Fantasy Live", category: "Fantasy Sports" },
+  { src: "/img-sliders/bharti-jewellers.jpg", title: "Bharti Jewellers", category: "Jewellery Brand" },
+  { src: "/img-sliders/karishma.jpg", title: "Karishma Sarees & Suits", category: "Fashion Campaign" },
+];
+
 const services = [
   { title: "Brand Identity", bullets: ["Visual Systems", "Logo & Mark", "Style Guides", "Art Direction"] },
   { title: "UI/UX Design", bullets: ["Wireframing", "Prototyping", "User Research", "Design Systems"] },
@@ -124,11 +137,46 @@ const services = [
   { title: "Brand Strategy", bullets: ["Market Research", "Positioning", "Naming", "Brand Guidelines"] },
 ];
 
-const certifications = [
-  { name: "Fundamentals of Digital Marketing", issuer: "Google · 2024" },
-  { name: "Content and Creative Design Certification", issuer: "LinkedIn · 2023" },
-  { name: "Digital Marketing Certified", issuer: "HubSpot Academy · 2023" },
-  { name: "Apple Ads Certified", issuer: "Apple · 2022" },
+type CertificationItem = {
+  id: "linkedin" | "hubspot" | "apple" | "google";
+  name: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  verifyUrl?: string;
+};
+
+const certifications: CertificationItem[] = [
+  {
+    id: "linkedin",
+    name: "LinkedIn Content and Creative Design Certification",
+    issuer: "LinkedIn",
+    date: "Jul 2026",
+    credentialId: "7ditcn3qhjaa",
+    verifyUrl: "https://verify.skilljar.com/c/7ditcn3qhjaa",
+  },
+  {
+    id: "hubspot",
+    name: "Digital Marketing Certified",
+    issuer: "HubSpot Academy",
+    date: "Jun 2026",
+    credentialId: "n5tlxw2k",
+  },
+  {
+    id: "apple",
+    name: "Apple Ads Certified",
+    issuer: "Apple",
+    date: "Jun 2026",
+    credentialId: "oJJmtkjinj",
+    verifyUrl: "https://certification-ads.apple.com/certificate/oJJmtkjinj",
+  },
+  {
+    id: "google",
+    name: "Fundamentals of Digital Marketing",
+    issuer: "Google",
+    date: "Jul 2026",
+    credentialId: "469621459",
+  },
 ];
 
 const clients = ["Sharpsell.ai", "Lirante", "Sugee", "Cinetrade", "Sharpsell.ai", "Lirante", "Sugee", "Cinetrade"];
@@ -185,19 +233,6 @@ function Reveal({
     >
       {children}
     </Component>
-  );
-}
-
-function DrawLine({ className }: { className?: string }) {
-  return (
-    <m.span
-      className={className}
-      style={{ transformOrigin: "left" }}
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.9, ease: EASE }}
-    />
   );
 }
 
@@ -410,7 +445,9 @@ function WhyWorkWithMe() {
         title={<>Selected <span className="text-[#C2F22E]">Projects</span></>}
         cards={fanCards}
         className="relative z-10 min-h-0 px-0 py-16"
-      />
+      >
+        <BannerSlider items={bannerSliderItems} className="mt-10 mb-8" />
+      </FanGallery>
       <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-4" />
     </section>
   );
@@ -422,21 +459,97 @@ function Services() {
   const x = useTransform(scrollYProgress, [0, 1], ["80vw", "-90%"]);
 
   return (
-    <section ref={sectionRef} id="services" className="relative h-[260vh] text-white">
+    <section ref={sectionRef} id="services" aria-labelledby="audience-heading" className="relative min-h-[260vh] text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.36)_0%,rgba(217,217,217,0)_100%)]"
       />
-      <div className="px-6 pt-[9vw] sm:px-10 md:pt-[9vw]">
-        <div className="mx-auto max-w-[1800px]">
+      <div className="px-6 pt-[8vw] sm:px-10 md:pt-[7vw] lg:px-[5.3vw]">
+        <div className="mx-auto grid w-full max-w-[1600px] items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <Reveal>
-            <h2 className="max-w-5xl text-[clamp(3.5rem,5.5vw,7rem)] font-bold leading-[1.05]">
-              Design That Speaks<br /><span className="text-[#C2F22E]">to Your Audience</span>
-            </h2>
-            <p className="mt-8 max-w-3xl text-[4.5vw] leading-relaxed text-white/60 sm:text-[2.5vw] md:text-[1.25vw]">
-              My practice is focused on solving real-world digital challenges with thoughtful design thinking —
-              clarity, craft, and consistency for clients across industries.
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#C2F22E] sm:text-sm">
+              Product &amp; Brand Designer
             </p>
+            <h2
+              id="audience-heading"
+              className="max-w-[780px] font-display text-[clamp(2.8rem,6.8vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.045em]"
+            >
+              <span className="block">Design That</span>
+              <span className="block">Speaks</span>
+              <span className="block text-[#C2F22E]">to Your Audience</span>
+            </h2>
+            <p className="mt-7 max-w-[540px] text-base leading-relaxed text-white/70 sm:text-lg sm:leading-[1.65]">
+              I create brand identities, motion graphics, and digital experiences that help brands connect with the people they want to reach.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#work-with-me"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#C2F22E] px-6 py-3.5 text-sm font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:px-7 sm:text-base"
+              >
+                View Selected Work <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#portfolio-contact"
+                className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-6 py-3.5 text-sm font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:text-base"
+              >
+                Let&apos;s Collaborate
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <div className="relative mx-auto h-[320px] w-full max-w-[560px] sm:h-[400px] lg:h-[430px]">
+              <Link
+                href="/portfolio/khelo-fantasy"
+                aria-label="View Khelo Fantasy Live project"
+                className="group absolute left-0 top-0 z-10 aspect-square w-[50%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
+              >
+                <Image
+                  src="/projects/khelo-fantasy/gallery/image-01.jpg"
+                  alt="Khelo Fantasy Live campaign visual"
+                  fill
+                  sizes="(max-width: 1024px) 55vw, 320px"
+                  className="object-cover"
+                />
+              </Link>
+
+              <Link
+                href="/portfolio/amg"
+                aria-label="View Mercedes-AMG project"
+                className="group absolute right-0 top-[10%] z-0 aspect-[1.05/1] w-[56%] overflow-hidden rounded-2xl border border-white/15 shadow-2xl transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
+              >
+                <Image
+                  src="/projects/amg/gallery/amgperformancecentermumbai_1660972921_2908774145010566318_11335775649.jpg"
+                  alt="Mercedes-AMG campaign visual"
+                  fill
+                  sizes="(max-width: 1024px) 55vw, 320px"
+                  className="object-cover"
+                />
+              </Link>
+
+              <Link
+                href="/portfolio/olivia"
+                aria-label="View Olivia Beauty project"
+                className="group absolute bottom-0 left-[34%] z-20 aspect-[16/10] w-[52%] overflow-hidden rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:z-30 hover:scale-[1.03]"
+              >
+                <Image
+                  src="/projects/olivia/gallery/image-01.jpg"
+                  alt="Olivia Beauty campaign visual"
+                  fill
+                  sizes="(max-width: 1024px) 55vw, 320px"
+                  className="object-cover"
+                />
+              </Link>
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="pointer-events-none absolute bottom-[3%] right-[3%] h-6 w-6 text-white/55 sm:h-7 sm:w-7"
+                fill="currentColor"
+              >
+                <path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z" />
+              </svg>
+            </div>
           </Reveal>
         </div>
       </div>
@@ -474,6 +587,169 @@ function Services() {
   );
 }
 
+function CertificatePreview({ item }: { item: CertificationItem }) {
+  if (item.id === "linkedin") {
+    return (
+      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#BBD6F2] bg-gradient-to-br from-[#EAF3FD] via-[#FFFFFF] to-[#D4E7FA] p-5 text-[#111827] shadow-inner">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rotate-12 rounded-3xl bg-[#0A66C2]/15"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-10 -left-8 h-28 w-28 -rotate-12 rounded-full bg-[#0A66C2]/10"
+        />
+        <div className="relative flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded bg-[#0A66C2] text-xs font-extrabold text-white">
+              in
+            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A66C2]">
+              Marketing Labs
+            </span>
+          </div>
+          <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">
+            Certificate
+          </span>
+        </div>
+
+        <div className="relative my-auto py-2 text-center">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+            Presented to
+          </p>
+          <p className="mt-1 font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+            Harshad Nimble
+          </p>
+          <p className="mx-auto mt-1.5 max-w-[28ch] text-xs font-medium leading-snug text-[#0A66C2]">
+            {item.name}
+          </p>
+        </div>
+
+        <div className="relative flex items-center justify-between border-t border-slate-200/80 pt-2.5 text-[10px] text-slate-500">
+          <span>Issued {item.date}</span>
+          <span className="font-mono">ID: {item.credentialId}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (item.id === "hubspot") {
+    return (
+      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-5 text-[#2D3E50] shadow-inner">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2.5 rounded-lg border border-[#FF7A59]/30"
+        />
+        <div className="relative flex items-center justify-between px-1.5 pt-0.5">
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF7A59] text-white">
+              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <span className="text-[11px] font-bold tracking-wide text-[#2D3E50]">
+              HubSpot Academy
+            </span>
+          </div>
+          <span className="rounded-full bg-[#FF7A59]/12 px-2 py-0.5 text-[10px] font-semibold text-[#FF5C35]">
+            Certified
+          </span>
+        </div>
+
+        <div className="relative my-auto px-2 py-2 text-center">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+            This certifies that
+          </p>
+          <p className="mt-1 font-display text-lg font-bold tracking-tight text-[#2D3E50] sm:text-xl">
+            Harshad Nimble
+          </p>
+          <p className="mt-1.5 text-xs font-semibold text-[#FF5C35]">{item.name}</p>
+        </div>
+
+        <div className="relative flex items-center justify-between px-1.5 pb-0.5 text-[10px] text-slate-500">
+          <span>Issued {item.date}</span>
+          <span className="font-mono">ID: {item.credentialId}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (item.id === "apple") {
+    return (
+      <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-gradient-to-b from-[#FFFFFF] to-[#F4F4F5] p-5 text-zinc-900 shadow-inner">
+        <div className="relative flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-zinc-900" aria-hidden="true">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+            </svg>
+            <span className="text-[11px] font-semibold tracking-tight text-zinc-900">
+              Apple Ads
+            </span>
+          </div>
+          <span className="text-[10px] font-medium uppercase tracking-widest text-zinc-400">
+            Official Credential
+          </span>
+        </div>
+
+        <div className="relative my-auto py-2 text-center">
+          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-400">
+            Certificate of Achievement
+          </p>
+          <p className="mt-1 font-display text-lg font-bold tracking-tight text-zinc-950 sm:text-xl">
+            Harshad Nimble
+          </p>
+          <p className="mt-1.5 text-xs font-medium text-zinc-600">{item.name}</p>
+        </div>
+
+        <div className="relative flex items-center justify-between border-t border-zinc-200 pt-2.5 text-[10px] text-zinc-500">
+          <span>Issued {item.date}</span>
+          <span className="font-mono">ID: {item.credentialId}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-inner">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 flex h-1.5"
+      >
+        <span className="flex-1 bg-[#4285F4]" />
+        <span className="flex-1 bg-[#EA4335]" />
+        <span className="flex-1 bg-[#FBBC05]" />
+        <span className="flex-1 bg-[#34A853]" />
+      </div>
+      <div className="relative flex items-center justify-between pt-1">
+        <div className="flex items-center gap-2">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#34A853]/12 text-xs font-extrabold text-[#34A853]">
+            G
+          </span>
+          <span className="text-[11px] font-semibold tracking-wide text-slate-700">
+            Google Digital Garage
+          </span>
+        </div>
+        <span className="rounded-full bg-[#34A853]/12 px-2 py-0.5 text-[10px] font-semibold text-[#188038]">
+          Verified
+        </span>
+      </div>
+
+      <div className="relative my-auto py-2 text-center">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+          Awarded to
+        </p>
+        <p className="mt-1 font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+          Harshad Nimble
+        </p>
+        <p className="mt-1.5 text-xs font-medium text-slate-600">{item.name}</p>
+      </div>
+
+      <div className="relative flex items-center justify-between border-t border-slate-200 pt-2.5 text-[10px] text-slate-500">
+        <span>Issued {item.date}</span>
+        <span className="font-mono">ID: {item.credentialId}</span>
+      </div>
+    </div>
+  );
+}
+
 function Awards() {
   return (
     <section
@@ -488,17 +764,42 @@ function Awards() {
           </h2>
         </Reveal>
 
-        <div className="mt-20 md:mt-24">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:mt-20 md:grid-cols-2 lg:gap-8">
           {certifications.map((item, index) => (
-            <div key={item.name}>
-              <Reveal delay={index * 0.05} className="py-8">
-                <h3 className="font-display text-2xl font-normal sm:text-3xl">{item.name}</h3>
-                <p className="mt-4 text-base tracking-wide text-white/30 sm:text-xl">{item.issuer}</p>
-              </Reveal>
-              <span className="relative block h-px w-full bg-transparent">
-                <DrawLine className="absolute inset-0 h-px bg-white/30" />
-              </span>
-            </div>
+            <Reveal key={item.name} delay={index * 0.08} className="h-full">
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#161616]/90 p-5 shadow-2xl backdrop-blur-sm transition-colors duration-300 hover:border-[#C2F22E]/50 sm:p-6">
+                <div
+                  aria-hidden="true"
+                  className="radial-mask-bg-fill pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.22)_0%,rgba(217,217,217,0)_100%)]"
+                />
+
+                <div className="relative">
+                  <CertificatePreview item={item} />
+                </div>
+
+                <div className="relative mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                  <div>
+                    <h3 className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+                      {item.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm font-medium text-[#C2F22E]">
+                      {item.issuer} · {item.date}
+                    </p>
+                  </div>
+
+                  {item.verifyUrl && (
+                    <a
+                      href={item.verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#C2F22E] hover:text-[#C2F22E]"
+                    >
+                      Verify <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

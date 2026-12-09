@@ -19,12 +19,16 @@ export type LogoCloudSwapProps = {
   className?: string;
 };
 
-const WIPE_DURATION = 0.92;
-const WIPE_TIMES = [0, 0.4, 1];
+const WIPE_DURATION = 0.75;
+const WIPE_TIMES = [0, 0.45, 1];
 
 const DEFAULT_LOGOS: LogoEntry[] = LOGOS.map((l) => ({
   icon: (
-    <img src={l.src} alt="" className="h-12 w-16 object-contain sm:h-14 sm:w-20" />
+    <img
+      src={l.src}
+      alt=""
+      className="max-h-full max-w-full object-contain"
+    />
   ),
   name: l.name,
   id: l.name,
@@ -51,44 +55,24 @@ function LogoItem({
       animate={
         isWaving
           ? {
-              clipPath: [
-                "inset(0 0% 0 0)",
-                "inset(0 100% 0 0)",
-                "inset(0 0% 0 0)",
-              ],
-              filter: ["blur(0px)", "blur(8px)", "blur(0px)"],
-              opacity: [1, 0.2, 1],
+              scale: [1, 0.97, 1],
+              opacity: [1, 0.78, 1],
             }
           : {
-              clipPath: "inset(0 0% 0 0)",
-              filter: "blur(0px)",
+              scale: 1,
               opacity: 1,
             }
       }
       transition={
         isWaving
           ? {
-              clipPath: {
-                duration: WIPE_DURATION,
-                times: WIPE_TIMES,
-                ease: ["easeIn", [0.16, 1, 0.3, 1]],
-                delay: index * stagger,
-              },
-              filter: {
-                duration: WIPE_DURATION * 0.9,
-                times: WIPE_TIMES,
-                ease: "easeInOut" as const,
-                delay: index * stagger,
-              },
-              opacity: {
-                duration: WIPE_DURATION * 0.85,
-                times: WIPE_TIMES,
-                ease: "easeInOut" as const,
-                delay: index * stagger,
-              },
+              duration: WIPE_DURATION,
+              times: WIPE_TIMES,
+              ease: "easeInOut",
+              delay: index * stagger,
             }
           : {
-              duration: 0.3,
+              duration: 0.25,
               ease: "easeOut",
             }
       }
@@ -96,21 +80,14 @@ function LogoItem({
         if (isWaving && index === totalCount - 1) onDone();
       }}
       whileHover={{
-        scale: 1.07,
+        scale: 1.04,
         opacity: 1,
-        filter: "blur(0px)",
         transition: { type: "spring", stiffness: 340, damping: 24 },
       }}
-      className="flex w-24 shrink-0 cursor-default flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-4 shadow-[0_8px_28px_rgba(0,0,0,0.2)] transition-colors hover:border-lime/40 hover:bg-white/[0.08] sm:w-28"
+      className="flex h-16 w-full shrink-0 cursor-default items-center justify-center rounded-2xl border border-white/15 bg-[radial-gradient(circle_at_50%_35%,rgba(176,186,162,0.58)_0%,rgba(118,126,108,0.48)_55%,rgba(68,74,62,0.46)_100%)] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_20px_rgba(0,0,0,0.28)] backdrop-blur-md transition-colors hover:border-lime/55 sm:h-[4.25rem] sm:w-36"
+      title={logo.name}
     >
-      <span className="flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16">
-        {logo.icon}
-      </span>
-      {logo.name && (
-        <span className="select-none whitespace-normal text-center text-[10px] font-semibold leading-tight tracking-wide text-white/90 sm:text-xs">
-          {logo.name}
-        </span>
-      )}
+      {logo.icon}
     </motion.div>
   );
 }
@@ -132,7 +109,7 @@ export default function LogoCloudSwap({
 
   return (
     <section
-      className={cn("w-full bg-black/75 px-4 py-12 text-white backdrop-blur-sm sm:py-16", className)}
+      className={cn("w-full bg-transparent px-4 py-12 text-white sm:py-16", className)}
     >
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -144,7 +121,7 @@ export default function LogoCloudSwap({
       </div>
 
       <div className="mx-auto mt-10 max-w-7xl sm:mt-12">
-        <div className="hidden items-center justify-center gap-4 sm:flex sm:flex-wrap sm:gap-6 md:gap-8 lg:gap-10">
+        <div className="hidden items-center justify-center gap-4 sm:flex sm:flex-wrap sm:gap-5 md:gap-6">
           {logos.map((logo, i) => (
             <LogoItem
               key={logo.id ?? i}
@@ -158,7 +135,7 @@ export default function LogoCloudSwap({
           ))}
         </div>
 
-        <div className="grid grid-cols-3 place-items-center gap-y-6 sm:hidden">
+        <div className="grid grid-cols-2 place-items-stretch gap-3 sm:hidden">
           {logos.map((logo, i) => (
             <LogoItem
               key={logo.id ?? i}

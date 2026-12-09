@@ -62,47 +62,37 @@ export default function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative overflow-hidden border-l border-[#354b61] bg-[linear-gradient(110deg,#11120f_0%,#10110f_53%,#26320d_100%)] px-5 py-12 text-white sm:px-8 md:px-10 md:py-16"
+      className="relative px-5 py-10 text-white sm:px-8 md:px-10 md:py-16"
     >
-      <div className="relative mx-auto max-w-5xl">
-        <h2
-          id="experience-heading"
-          className="text-center font-display text-3xl font-bold tracking-tight sm:text-4xl"
-        >
-          My <span className="text-lime">Work Experience</span>
-        </h2>
+      <div className="mx-auto max-w-6xl rounded-2xl border border-white/25 bg-[#191919] p-5 shadow-2xl sm:p-7 md:p-8">
+        <header className="flex items-center gap-4 border-b border-white/20 pb-6">
+          <span className="grid h-14 min-w-20 place-items-center rounded-xl bg-lime px-4 font-display text-lg font-bold text-black">Experience</span>
+          <div>
+            <h2 id="experience-heading" className="font-display text-2xl font-bold sm:text-3xl">
+              Work <span className="text-lime">Experience</span>
+            </h2>
+            <p className="mt-1 text-sm text-white/70 sm:text-base">Creative Designer · 8+ Years Experience</p>
+          </div>
+        </header>
 
-        <div className="relative mt-10">
-          <div
-            aria-hidden="true"
-            className="absolute bottom-5 left-[9px] top-5 border-l border-dotted border-white/50 md:left-1/2 md:-translate-x-1/2"
-          />
-          <div className="space-y-8 md:space-y-0">
-            {roles.map((role, index) => (
-              <article
-                key={role.company}
-                className="relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-4 md:min-h-[132px] md:grid-cols-[1fr_36px_1fr] md:gap-x-7"
-              >
-                <div
-                  aria-hidden="true"
-                  className={`z-10 mt-1 h-3 w-3 rounded-full border border-white ${index === 0 ? "bg-white" : "bg-transparent"} md:col-start-2 md:justify-self-center`}
-                />
-                <div className="md:col-start-1 md:row-start-1 md:pr-2 md:text-right">
-                  <h3 className="font-display text-lg font-bold uppercase leading-tight sm:text-xl">
-                    {role.company}
-                  </h3>
-                  <p className="text-sm text-slate-300">({role.title})</p>
-                  <p className="mt-1 text-sm text-slate-300">
-                    {role.location} / {role.period}
-                  </p>
-                </div>
-                <p className="col-start-2 row-start-2 pb-1 text-sm leading-relaxed text-slate-300 md:col-start-3 md:row-start-1 md:pl-2 sm:text-base">
-                  {role.description}
-                </p>
-              </article>
-            ))}
+        <div className="py-6">
+          <p className="font-semibold">Creative thinking meets visual storytelling.</p>
+          <p className="mt-3 max-w-5xl text-sm leading-relaxed text-white/70 sm:text-base">
+            I’m Harshad Nimble, a creative designer with experience in graphic design, motion graphics, video editing, and creative strategy. I create impactful brand visuals and campaigns for brands across multiple industries.
+          </p>
+        </div>
+
+        <div className="grid gap-3 border-b border-white/20 pb-6 sm:grid-cols-2">
+          <div className="rounded-xl bg-[#252525] p-5">
+            <p className="font-display text-2xl font-bold text-lime">08+</p>
+            <p className="mt-3 text-sm text-white/80">Years of Experience</p>
+          </div>
+          <div className="rounded-xl bg-[#252525] p-5">
+            <p className="font-display text-2xl font-bold text-lime">50+</p>
+            <p className="mt-3 text-sm text-white/80">Brands Worked With</p>
           </div>
         </div>
+
       </div>
     </section>
   );

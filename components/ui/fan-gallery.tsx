@@ -31,6 +31,7 @@ export interface FanGalleryProps {
   /** Milliseconds between automatic moves; 0 disables autoplay. */
   interval?: number
   className?: string
+  children?: React.ReactNode
 }
 
 const ease = [0.42, 0, 0, 1] as const
@@ -80,6 +81,7 @@ export function FanGallery({
   cards,
   interval = 3600,
   className,
+  children,
 }: FanGalleryProps) {
   const n = cards.length
   const start = Math.floor(n / 2)
@@ -187,6 +189,8 @@ export function FanGallery({
       >
         {cards.map((card, i) => <Card key={card.src} card={card} index={i} n={n} pos={pos} step={geo.step} radius={geo.radius} />)}
       </div>
+
+      {children}
 
       <Link
         href="/portfolio"

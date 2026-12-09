@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import About from "../components/About";
 import Service from "../components/Service";
 import Marquee from "../components/Marquee";
 import Profile from "../components/Profile";
@@ -20,10 +19,10 @@ export default function PortfolioTwoPage() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-         <PortfolioTwoSections />
-        {/* <Service />
+        <Profile />
         <Experience />
+        <PortfolioTwoSections />
+        {/* <Service />
         <Portfolio />
         <Resume />
         <Project />
@@ -31,7 +30,7 @@ export default function PortfolioTwoPage() {
         <Connect />
         <Marquee text="UX Design · App Design · Dashboard · Wireframe · User Research" tone="lime" />
         <Blog />
-        <Profile /> */}
+        */}
       </main>
       <Footer />
     </>
