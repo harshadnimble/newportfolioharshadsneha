@@ -1,5 +1,5 @@
-import PortfolioTwoPage from "./portfolio-2/portfolio-two-page";
+import ScrollIntro from './components/scroll-intro';
 
 export default function Home() {
-  return <PortfolioTwoPage />;
+  return <ScrollIntro />;
 }

@@ -1447,7 +1447,7 @@ function AwardsTrophy() {
 function Awards() {
   return (
     <section
-      id="awards"
+      id="certificates"
       className="relative px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12"
     >
       <div className="mx-auto max-w-[1400px]">
@@ -1458,7 +1458,7 @@ function Awards() {
                 Honors &amp; Certifications
               </span>
               <h2 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Awards and<br />Industry <span className="text-[#C2F22E]">Recognition</span>
+                Certificates and<br />Industry <span className="text-[#C2F22E]">Recognition</span>
               </h2>
               <p className="mt-4 max-w-2xl text-sm text-white/60 sm:text-base">
                 Recognized by industry leaders for excellence in design, strategy, and digital innovation.

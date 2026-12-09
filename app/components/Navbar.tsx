@@ -9,7 +9,7 @@ const leftLinks: { label: string; href: string; active?: boolean }[] = [
 ];
 
 const rightLinks: { label: string; href: string; active?: boolean }[] = [
-  { label: "Awards", href: "#awards" },
+  { label: "Certificates", href: "#certificates" },
   { label: "Work", href: "#selected-work" },
   { label: "Contact", href: "#portfolio-contact" },
 ];
