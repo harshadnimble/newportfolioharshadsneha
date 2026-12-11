@@ -95,6 +95,11 @@ const projects = [
     title: "Porta Finestra Design — Visual Design",
     href: "/portfolio/porta-finestra-design",
   },
+  {
+    src: "/projects/prime-nuts/gallery/primenuts_1703478625_3265337830886887938_4684897651.jpg",
+    title: "Prime Nuts — Dry Fruits & Festive Campaign",
+    href: "/portfolio/prime-nuts",
+  },
 ];
 
 export default function PortfolioPage() {

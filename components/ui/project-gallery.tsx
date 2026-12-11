@@ -20,9 +20,30 @@ export interface ProjectGalleryProps {
  */
 export function ProjectGallery({ items, className }: ProjectGalleryProps) {
   const rootRef = React.useRef<HTMLDivElement | null>(null)
+  const videoRefs = React.useRef<Record<number, HTMLVideoElement | null>>({})
+  const hoveredVideoRef = React.useRef<number | null>(null)
   const [active, setActive] = React.useState<number | null>(null)
-  // only images open the lightbox; videos keep their own inline controls
+  // only images open the lightbox; videos autoplay muted in a continuous loop without controls
   const imageIndexes = React.useMemo(() => items.map((it, i) => (it.kind === "video" ? -1 : i)).filter((i) => i >= 0), [items])
+
+  const syncVideoAudio = React.useCallback((targetIndex: number | null) => {
+    for (const [key, video] of Object.entries(videoRefs.current)) {
+      if (!video) continue
+      const idx = Number(key)
+      if (idx === targetIndex) {
+        video.muted = false
+        video.volume = 1
+        void video.play().catch(() => {
+          // If browser blocks unmuted playback before first user gesture, keep looping muted
+          video.muted = true
+          void video.play().catch(() => {})
+        })
+      } else {
+        video.muted = true
+        if (video.paused) void video.play().catch(() => {})
+      }
+    }
+  }, [])
 
   const step = React.useCallback(
     (dir: 1 | -1) => {
@@ -77,6 +98,17 @@ export function ProjectGallery({ items, className }: ProjectGalleryProps) {
     return () => io.disconnect()
   }, [items])
 
+  React.useEffect(() => {
+    syncVideoAudio(null)
+  }, [items, syncVideoAudio])
+
+  React.useEffect(() => {
+    if (active !== null) {
+      hoveredVideoRef.current = null
+      syncVideoAudio(null)
+    }
+  }, [active, syncVideoAudio])
+
   return (
     <div ref={rootRef} className={"columns-2 gap-3 sm:columns-3 sm:gap-5 lg:columns-4" + (className ? " " + className : "")}>
       {items.map((item, index) => (
@@ -84,15 +116,49 @@ export function ProjectGallery({ items, className }: ProjectGalleryProps) {
           key={item.src}
           data-reveal=""
           style={{ transitionDelay: (index % 9) * 55 + "ms" }}
+          onMouseEnter={
+            item.kind === "video"
+              ? () => {
+                  hoveredVideoRef.current = index
+                  syncVideoAudio(index)
+                }
+              : undefined
+          }
+          onMouseLeave={
+            item.kind === "video"
+              ? () => {
+                  if (hoveredVideoRef.current === index) {
+                    hoveredVideoRef.current = null
+                    syncVideoAudio(null)
+                  }
+                }
+              : undefined
+          }
+          onClick={
+            item.kind === "video"
+              ? () => {
+                  hoveredVideoRef.current = index
+                  syncVideoAudio(index)
+                }
+              : undefined
+          }
           className="group relative mb-3 break-inside-avoid overflow-hidden rounded-2xl bg-[#ecebed] opacity-0 translate-y-6 shadow-[0_20px_45px_-26px_rgba(0,0,0,0.65)] transition-[opacity,transform] duration-700 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100 sm:mb-5 sm:rounded-3xl"
         >
           {item.kind === "video" ? (
             <video
               aria-label={item.alt}
-              className="block w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-              controls
+              className="pointer-events-none block w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              autoPlay
+              loop
+              muted
               playsInline
-              preload="metadata"
+              preload="auto"
+              disablePictureInPicture
+              controlsList="nodownload nofullscreen noremoteplayback"
+              onContextMenu={(e) => e.preventDefault()}
+              ref={(el) => {
+                videoRefs.current[index] = el
+              }}
             >
               <source src={item.src} type="video/mp4" />
             </video>

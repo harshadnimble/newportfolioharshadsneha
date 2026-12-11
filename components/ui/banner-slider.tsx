@@ -95,13 +95,13 @@ function CoverflowBannerCard({
 
 export function BannerSlider({
   items,
-  badge = "Portfolio Highlights",
+  badge = "My Creative Work",
   title = (
     <>
       Selected <span className="text-[#C2F22E]">Projects</span>
     </>
   ),
-  subtitle = "A curated showcase of branding, UI/UX, motion graphics, and digital campaigns.",
+  subtitle = "Explore a collection of creative work across brand identity, graphic design, motion graphics, UI/UX, and digital campaigns—where strategy meets visual storytelling.",
   portfolioHref = "/portfolio",
   interval = 1800,
   className,
@@ -241,7 +241,7 @@ export function BannerSlider({
           {title}
         </h2>
         {subtitle && (
-          <p className="mx-auto mt-3 max-w-lg text-sm text-white/60 sm:text-base">{subtitle}</p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-white/60 sm:text-base">{subtitle}</p>
         )}
       </div>
 

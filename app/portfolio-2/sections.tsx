@@ -10,11 +10,10 @@ import {
   m,
   type MotionValue,
   useMotionTemplate,
-  useMotionValueEvent,
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight, Award, Check, ChevronLeft, ChevronRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Award, Calendar, Check, ChevronLeft, ChevronRight, Clapperboard, Mail, Phone } from "lucide-react";
 import LogoCloudSwap from "@/components/ui/logo-clouds";
 import { BannerSlider, type BannerSlideItem } from "@/components/ui/banner-slider";
 
@@ -28,64 +27,209 @@ type ExperienceRole = {
   period: string;
   description: string;
   tags: string;
+  shortTags: string;
   href?: string;
+  logo?: string;
+  logoDarkBg?: boolean;
+  navItems: [string, string, string, string];
+  eyebrow: string;
+  showcaseTitle: string;
+  showcaseBody: string;
+  ctaLabel: string;
+  cardTitle: string;
+  perfMetric: string;
+  statA: [string, string];
+  statB: [string, string];
+  pillars: [string, string, string];
+  mobileBrand?: string;
+  mobileTitle: string;
+  mobileSubtitle: string;
+  mobileTask: string;
+  mobileStatA: [string, string];
+  mobileStatB: [string, string];
+  mobileActivityTitle: string;
 };
 
 const experience: ExperienceRole[] = [
   {
     company: "Sharpsell.ai",
     href: "https://www.sharpsell.ai/",
+    logo: "/company-logos/sharpsell.png",
     title: "Lead Motion Graphic Designer",
     location: "Andheri",
     period: "2026 – Present",
     tags: "Motion Design · Product UI Animation · 2D Explainer · Visual Systems",
+    shortTags: "Design · Motion · Brand",
     description:
-      "Led motion graphics, promotional videos, and digital creatives at SharpSell, ensuring brand consistency and delivering impactful visual content for AI-powered sales solutions.",
+      "Lead motion graphics, promotional videos, and digital creatives at SharpSell, ensuring brand consistency and delivering impactful visual content for AI-powered sales technology.",
+    navItems: ["Platform", "Solutions", "Technology", "Resources"],
+    eyebrow: "THE SYSTEM OF EXECUTION™ FOR SALES",
+    showcaseTitle: "Give your frontline an AI team, not another CRM to update.",
+    showcaseBody:
+      "AI Sales CRM running over Salesforce, SAP & core systems — capturing voice updates in 11+ languages and preparing sellers before every pitch.",
+    ctaLabel: "Request a Demo",
+    cardTitle: "Enterprise Execution",
+    perfMetric: "20+ AI Agents",
+    statA: ["2.2M+", "Frontline Users"],
+    statB: ["100M+", "Touchpoints / Yr"],
+    pillars: ["Voice AI Capture", "AI Coach", "AI Enablement"],
+    mobileBrand: "sharpsell.ai",
+    mobileTitle: "AI Sales CRM",
+    mobileSubtitle: "Built for field sellers",
+    mobileTask: "Voice sync: Salesforce & SAP",
+    mobileStatA: ["20+", "AI Agents"],
+    mobileStatB: ["11+", "Languages"],
+    mobileActivityTitle: "Trusted · LIC, Tata Motors, Axis",
   },
   {
     company: "Filter Coffee Co.",
+    href: "https://filter-coffee-co.vercel.app/",
     title: "Senior Motion Graphic Designer",
     location: "Lower Parel",
     period: "2025 – 2026",
     tags: "Social Motion · Ad Creatives · Product Launches · Brand Reels",
+    shortTags: "Motion · Social · Reels",
     description:
       "Designed engaging motion visuals for social media, ads, and product launches, increasing audience engagement and brand visibility.",
+    navItems: ["Work", "Services", "Brands", "About"],
+    eyebrow: "CREATIVE & DIGITAL MARKETING AGENCY · MUMBAI",
+    showcaseTitle: "Creative digital marketing & content built for iconic consumer brands.",
+    showcaseBody:
+      "Full-service creative studio specializing in branding, social media management, content production, digital strategy & influencer campaigns.",
+    ctaLabel: "Visit Website",
+    cardTitle: "Agency Reach",
+    perfMetric: "Est. 2014",
+    statA: ["10+ Yrs", "Creative Craft"],
+    statB: ["100+", "Brand Mandates"],
+    pillars: ["Social Media", "Content & Video", "Influencer & PR"],
+    mobileBrand: "filtercoffeeco",
+    mobileTitle: "Filter Coffee Co.",
+    mobileSubtitle: "Mumbai · Creative Agency",
+    mobileTask: "Social & video production",
+    mobileStatA: ["2014", "Founded"],
+    mobileStatB: ["100+", "Brands"],
+    mobileActivityTitle: "Clients · Nykaa, Starbucks, L'Oréal",
   },
   {
     company: "Logicloop & Realtte",
+    href: "https://logicloop.io/#firstPage",
+    logo: "/company-logos/logicloop.png",
+    logoDarkBg: true,
     title: "Senior Motion Graphic Designer",
     location: "Andheri",
     period: "2022 – 2023 / 2024 – 2025",
     tags: "Visual Narratives · Kinetic Type · Advanced Motion · Digital Ads",
+    shortTags: "Motion · Narrative · Ads",
     description:
       "Adept at translating concepts into captivating visual narratives through advanced animation and design techniques.",
+    navItems: ["Branding", "Marketing", "Tech", "Clients"],
+    eyebrow: "DIGITAL TRANSFORMATION, TECH & PERFORMANCE AGENCY",
+    showcaseTitle: "360° digital marketing, branding & MarTech built to scale.",
+    showcaseBody:
+      "Tech-first agency across Mumbai, Dubai & UK delivering ad films, SEO, performance media, custom apps, and enterprise Odoo solutions.",
+    ctaLabel: "Visit Logicloop",
+    cardTitle: "Global Footprint",
+    perfMetric: "Est. 2017",
+    statA: ["3 Hubs", "Mumbai · Dubai · UK"],
+    statB: ["360°", "Tech & Growth"],
+    pillars: ["Branding & Film", "Performance Ads", "MarTech & ERP"],
+    mobileBrand: "logicloop.io",
+    mobileTitle: "Logicloop Digital",
+    mobileSubtitle: "Tech · Brand · Performance",
+    mobileTask: "Triplead & full-funnel growth",
+    mobileStatA: ["2017", "Founded"],
+    mobileStatB: ["360°", "Full-Funnel"],
+    mobileActivityTitle: "Sectors · Real Estate, Health, Ed",
   },
   {
-    company: "Primarc Peacan",
+    company: "Primarc Pecan",
+    href: "https://primarcpecan.com/",
+    logo: "/company-logos/primarc-pecan.webp",
     title: "Senior Motion Graphic Designer",
     location: "Andheri",
     period: "2023 – 2024",
     tags: "Logo Animation · Dynamic Illustrations · Video Storytelling",
+    shortTags: "Motion · E-Commerce · Video",
     description:
       "Creating visually compelling and dynamic animated elements, such as logos, text, and illustrations, to enhance storytelling and convey information in videos.",
+    navItems: ["Strategy", "Marketplace", "D2C", "Pulse"],
+    eyebrow: "END-TO-END E-COMMERCE & MARKETPLACE ENABLER",
+    showcaseTitle: "Scaling brands across marketplaces, D2C storefronts & retail.",
+    showcaseBody:
+      "Full-funnel Amazon & Flipkart management, A+ brand stores, ROAS advertising, warehouse fulfillment, and Primarc Pecan Pulse analytics.",
+    ctaLabel: "Visit Primarc Pecan",
+    cardTitle: "Marketplace Growth",
+    perfMetric: "ROAS Lift",
+    statA: ["Amazon+", "A+ Brand Stores"],
+    statB: ["Pulse", "Live Analytics"],
+    pillars: ["Marketplace Ops", "ROAS Growth", "D2C Solutions"],
+    mobileBrand: "primarcpecan",
+    mobileTitle: "Primarc Pecan Pulse",
+    mobileSubtitle: "E-Commerce · Marketplace · D2C",
+    mobileTask: "Amazon & Flipkart brand stores",
+    mobileStatA: ["EBC+", "Listings"],
+    mobileStatB: ["D2C", "Scale"],
+    mobileActivityTitle: "Strategy · Ads · Fulfillment",
   },
   {
     company: "Webshakers",
+    href: "https://www.webshakers.in/index.html",
+    logo: "/company-logos/webshakers.png",
     title: "Senior Graphic Designer",
     location: "Malad",
     period: "2021 – 2022",
     tags: "Brand Identity · Campaign Graphics · Team Collaboration",
+    shortTags: "Graphic · Brand · Identity",
     description:
       "Proficient in design software, adept at collaborating with teams, and dedicated to delivering impactful designs that align with brand identity.",
+    navItems: ["Branding", "Digital", "AR Tech", "Media"],
+    eyebrow: "DIGITAL MARKETING, BRANDING & AR AGENCY · MUMBAI & USA",
+    showcaseTitle: "Analytical creativity blended across branding, web & AR media.",
+    showcaseBody:
+      "Full-service agency established in 2018 crafting brand identities, social & PPC campaigns, web builds, video production, and interactive AR experiences.",
+    ctaLabel: "Visit WebShakers",
+    cardTitle: "Omnichannel Reach",
+    perfMetric: "Est. 2018",
+    statA: ["IN + US", "Global Ops"],
+    statB: ["AR + Web", "Creative Tech"],
+    pillars: ["Brand & Print", "SMM & PPC", "Web & AR Tech"],
+    mobileBrand: "webshakers.in",
+    mobileTitle: "WebShakers",
+    mobileSubtitle: "Mumbai · USA · Est. 2018",
+    mobileTask: "Brand USP, SMM & AR campaigns",
+    mobileStatA: ["SEO/PPC", "Growth"],
+    mobileStatB: ["AR", "Solutions"],
+    mobileActivityTitle: "Branding · Video · Digital PR",
   },
   {
     company: "Cyringe Media",
+    href: "https://cyringe.ai/",
+    logo: "/company-logos/cyringe.png",
     title: "Associate Graphic Designer",
     location: "Malad",
     period: "2020 – 2021",
     tags: "Visual Communication · Layout Systems · Social Creatives",
+    shortTags: "Visual · Layout · AI Marketing",
     description:
       "Entry-level Associate Graphic Designer with a passion for visual communication and a foundation in design principles.",
+    navItems: ["Platform", "Workflows", "Content", "Brands"],
+    eyebrow: "AI-POWERED SOCIAL & DIGITAL MARKETING PLATFORM",
+    showcaseTitle: "Automating creative strategy, content & social publishing.",
+    showcaseBody:
+      "Built to bridge creative agencies and growing businesses with generative AI workflows for visuals, copy, scheduling & campaign optimization.",
+    ctaLabel: "Visit Cyringe.ai",
+    cardTitle: "Workflow Automation",
+    perfMetric: "AI-First",
+    statA: ["Auto", "Content & Copy"],
+    statB: ["MSME", "Growth Engine"],
+    pillars: ["AI Strategy", "Visual Creation", "Auto Publish"],
+    mobileBrand: "cyringe.ai",
+    mobileTitle: "Cyringe AI",
+    mobileSubtitle: "AI Marketing Co-Pilot",
+    mobileTask: "Generate & schedule campaign",
+    mobileStatA: ["AI", "Creatives"],
+    mobileStatB: ["24/7", "Scheduling"],
+    mobileActivityTitle: "Strategy · Captions · Optimization",
   },
   {
     company: "ED Marketing",
@@ -93,19 +237,27 @@ const experience: ExperienceRole[] = [
     location: "Mira Road",
     period: "2018 – 2020",
     tags: "Graphic Design · Print & Digital Collateral · Brand Assets",
+    shortTags: "Design · Print · Digital",
     description:
       "Versatile Graphic Designer with a strong aesthetic sense and proficiency in industry-standard design tools.",
+    navItems: ["Print", "Digital", "Outdoor", "Brand"],
+    eyebrow: "PRINT, PACKAGING & DIGITAL COLLATERAL",
+    showcaseTitle: "Versatile print and digital design built from the ground up.",
+    showcaseBody:
+      "Created brochures, outdoor hoardings, social campaigns, and brand collateral with attention to colour and composition.",
+    ctaLabel: "Collateral",
+    cardTitle: "Print & Digital",
+    perfMetric: "+36%",
+    statA: ["150+", "Layouts"],
+    statB: ["22", "Launches"],
+    pillars: ["Draft", "Proof", "Print"],
+    mobileTitle: "Print & Digital",
+    mobileSubtitle: "Press check done",
+    mobileTask: "Final artwork ready",
+    mobileStatA: ["CMYK", "Print"],
+    mobileStatB: ["RGB", "Social"],
+    mobileActivityTitle: "Activity this week",
   },
-];
-
-const ROLE_COLORS = [
-  "from-[#f7b898] via-[#f6d6bd] to-[#e6a27c]",
-  "from-[#0a8b68] via-[#52b798] to-[#d0e4c5]",
-  "from-[#f5bd24] via-[#f2d977] to-[#fbefbb]",
-  "from-[#202e56] via-[#54719c] to-[#c0cad8]",
-  "from-[#6c2b1f] via-[#b4593e] to-[#e9b79b]",
-  "from-[#1d3b53] via-[#3f7ea6] to-[#bcdff0]",
-  "from-[#4a1942] via-[#8c3f7c] to-[#d9a9d0]",
 ];
 
 type WhyWorkItem = {
@@ -153,6 +305,7 @@ const bannerSliderItems: BannerSlideItem[] = [
   { src: "/img-sliders/khelo-fantasy.jpg", title: "Khelo Fantasy Live", category: "Fantasy Sports" },
   { src: "/img-sliders/bharti-jewellers.jpg", title: "Bharti Jewellers", category: "Jewellery Brand" },
   { src: "/img-sliders/karishma.jpg", title: "Karishma Sarees & Suits", category: "Fashion Campaign" },
+  { src: "/img-sliders/prime-nuts.jpg", title: "Prime Nuts", category: "Gourmet FMCG Campaign" },
 ];
 
 type ServiceItem = {
@@ -450,9 +603,9 @@ function ServiceIllustration({ id }: { id: ServiceItem["id"] }) {
   );
 }
 
-function RoleArtwork({ company, color }: { company: string; color: string }) {
-  const isSharpsell = company === "Sharpsell.ai";
-  const initials = company
+function CompanyBadge({ role, size = "md" }: { role: ExperienceRole; size?: "sm" | "md" }) {
+  const isSharpsell = role.company === "Sharpsell.ai";
+  const initials = role.company
     .split(/[\s&.]+/)
     .filter(Boolean)
     .slice(0, 2)
@@ -460,220 +613,314 @@ function RoleArtwork({ company, color }: { company: string; color: string }) {
     .join("")
     .toUpperCase();
 
-  return (
-    <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${color}`}>
-      {/* Flowing lime motion wave ribbon */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 800 320"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
-        preserveAspectRatio="none"
-        fill="none"
+  if (size === "sm") {
+    if (role.logo) {
+      return (
+        <span
+          className={
+            role.logoDarkBg
+              ? "inline-flex items-center rounded-md bg-[#161a14] px-2 py-0.5"
+              : "inline-flex items-center"
+          }
+        >
+          <img
+            src={role.logo}
+            alt={role.company}
+            className="h-3.5 w-auto max-w-[96px] object-contain sm:h-4 sm:max-w-[116px]"
+          />
+        </span>
+      );
+    }
+
+    if (isSharpsell) {
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true">
+          <path d="M16.5 4.5H9.2c-2.3 0-4 1.5-4 3.6 0 2 1.5 3.1 3.7 3.5l3.6.7c1.4.3 2.1.8 2.1 1.8 0 1.2-1.1 2-2.8 2H5.8v3.4h7.1c2.7 0 4.8-1.6 4.8-4.1 0-2.2-1.4-3.4-4-3.9l-3.4-.6c-1.3-.2-2-.7-2-1.6 0-1 .9-1.6 2.3-1.6h5.9V4.5Z" fill="#E83E58" />
+        </svg>
+      );
+    }
+    return (
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-[#C2F22E] text-[7px] font-extrabold text-[#111711]">
+        {initials}
+      </span>
+    );
+  }
+
+  if (role.logo) {
+    return (
+      <span
+        className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full p-1.5 shadow-[0_0_24px_rgba(194,242,46,0.3)] ring-2 ${
+          role.logoDarkBg ? "bg-[#141712] ring-[#C2F22E]/45" : "bg-white ring-[#C2F22E]/30"
+        }`}
       >
-        <path
-          d="M-20 210 C120 130, 240 270, 410 190 C560 120, 680 230, 820 155"
-          stroke="#C2F22E"
-          strokeWidth="2.5"
-          strokeOpacity="0.55"
-        />
-        <path
-          d="M-20 245 C140 165, 290 295, 460 220 C610 155, 700 245, 820 185"
-          stroke="#FFFFFF"
-          strokeWidth="1.2"
-          strokeOpacity="0.25"
-        />
-      </svg>
+        <img src={role.logo} alt="" className="h-full w-full object-contain" />
+      </span>
+    );
+  }
 
-      {isSharpsell ? (
-        <>
-          {/* Tilted Desktop Tablet UI with Motion Timeline */}
-          <div
-            aria-hidden="true"
-            className="absolute left-[7%] top-[10%] flex h-[78%] w-[56%] rotate-[-4deg] flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-[#fcfbf9] text-[#15251a] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
-          >
-            <div className="flex h-[13%] items-center justify-between border-b border-black/10 px-[5%]">
-              <img src="/logos/Sharpsell.png" alt="" className="h-3.5 w-[28%] object-contain object-left sm:h-4" />
-              <span className="hidden text-[7px] font-medium text-black/50 sm:inline">Platform · Technology · Solutions</span>
-            </div>
+  return (
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_0_24px_rgba(194,242,46,0.3)] ring-2 ring-[#C2F22E]/30">
+      <span className="font-display text-xs font-extrabold tracking-tight text-[#111711]">{initials}</span>
+    </span>
+  );
+}
 
-            <div className="grid flex-1 grid-cols-[1.25fr_0.95fr] items-center gap-2 px-[5%] py-[4%]">
-              <div>
-                <p className="text-[5px] font-semibold uppercase tracking-[0.14em] text-emerald-700 sm:text-[6px]">
-                  The System of Execution for Sales™
-                </p>
-                <h4 className="mt-1 text-[10px] font-bold leading-[1.1] tracking-tight sm:text-[13px]">
-                  Give your frontline an AI team, not another CRM to update.
-                </h4>
-                <p className="mt-1.5 text-[5.5px] leading-relaxed text-black/60 sm:text-[6.5px]">
-                  Capture every customer conversation, prepare sellers for what comes next, and automate follow-ups.
-                </p>
-                <span className="mt-2 inline-flex rounded-full bg-[#C2F22E] px-2.5 py-0.5 text-[6px] font-bold text-[#17200a] sm:px-3 sm:py-1">
-                  Request a Demo ↗
+function RoleDevicesShowcase({ role }: { role: ExperienceRole }) {
+  const brandLabel = role.company === "Sharpsell.ai" ? "SharpSell" : role.company;
+
+  return (
+    <div className="relative mx-auto w-full pb-4 pt-2 sm:pb-6 sm:pt-4">
+      {/* Ambient lime spotlight glow beneath and behind floating devices */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-[6%] bottom-1 h-28 rounded-full bg-[radial-gradient(ellipse_at_50%_60%,rgba(194,242,46,0.34),rgba(194,242,46,0.08)_55%,transparent_80%)] blur-2xl"
+      />
+
+      <div className="relative flex items-end justify-center sm:justify-start sm:pl-2 sm:pr-[16%]">
+        {/* Floating 3D Perspective Tablet Frame */}
+        <div
+          className="relative w-full max-w-[540px] rounded-[18px] border border-white/25 bg-gradient-to-b from-[#2b3127] via-[#1b1f18] to-[#121510] p-[3px] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85),0_0_45px_-12px_rgba(194,242,46,0.28)] sm:rounded-[24px] sm:p-[4px] md:[transform:perspective(1200px)_rotateY(-7deg)_rotateX(3deg)]"
+        >
+          {/* Top-left sheen highlight */}
+          <div className="pointer-events-none absolute -top-px left-8 h-[2px] w-28 bg-gradient-to-r from-transparent via-[#C2F22E]/80 to-transparent" />
+
+          <div className="overflow-hidden rounded-[15px] bg-gradient-to-br from-[#fdfdfb] via-[#f6f8f2] to-[#ecf2e3] text-[#141a12] sm:rounded-[20px]">
+            {/* Tablet Top Nav */}
+            <div className="flex items-center justify-between border-b border-black/[0.06] px-4 py-2.5 sm:px-6 sm:py-3.5">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <CompanyBadge role={role} size="sm" />
+                {!role.logo && (
+                  <span className="font-display text-[10px] font-bold tracking-tight text-[#141a12] sm:text-xs">
+                    {brandLabel}
+                  </span>
+                )}
+              </div>
+
+              <div className="hidden items-center gap-3.5 text-[7px] font-medium text-black/50 sm:flex">
+                {role.navItems.map((navLabel) => (
+                  <span key={navLabel}>{navLabel}</span>
+                ))}
+                <span className="h-4 w-4 rounded-full bg-gradient-to-tr from-[#C2F22E] to-emerald-600 p-[1px]">
+                  <span className="flex h-full w-full items-center justify-center rounded-full bg-[#1a2216] text-[6px] font-bold text-white">
+                    HN
+                  </span>
                 </span>
               </div>
+            </div>
 
-              {/* Embedded Analytics Preview */}
-              <div className="rounded-xl border border-black/8 bg-white p-2 shadow-sm">
-                <div className="flex items-center justify-between text-[5px] text-black/45">
-                  <span>Performance</span>
-                  <span className="font-semibold text-emerald-600">+38%</span>
+            {/* Tablet Main Body */}
+            <div className="grid grid-cols-1 gap-3 px-4 py-3.5 sm:grid-cols-[1.15fr_0.85fr] sm:items-center sm:gap-4 sm:px-6 sm:py-5">
+              <div>
+                <p className="text-[6px] font-bold uppercase tracking-[0.14em] text-emerald-700/80 sm:text-[7px]">
+                  {role.eyebrow}
+                </p>
+                <h4 className="mt-1.5 font-display text-[13px] font-extrabold leading-[1.1] tracking-tight text-[#111710] sm:text-[18px]">
+                  {role.showcaseTitle}
+                </h4>
+                <p className="mt-1.5 text-[7px] leading-relaxed text-black/60 sm:text-[8.5px]">
+                  {role.showcaseBody}
+                </p>
+                {role.href ? (
+                  <a
+                    href={role.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[#C2F22E] px-3 py-1 text-[7px] font-bold text-[#111710] shadow-[0_6px_16px_rgba(194,242,46,0.45)] transition-transform hover:scale-105 sm:mt-3.5 sm:px-3.5 sm:py-1.5 sm:text-[8px]"
+                  >
+                    {role.ctaLabel} <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <span className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[#C2F22E] px-3 py-1 text-[7px] font-bold text-[#111710] shadow-[0_6px_16px_rgba(194,242,46,0.45)] sm:mt-3.5 sm:px-3.5 sm:py-1.5 sm:text-[8px]">
+                    {role.ctaLabel} <span>→</span>
+                  </span>
+                )}
+              </div>
+
+              {/* Embedded Analytics Card */}
+              <div className="rounded-xl border border-black/[0.06] bg-white/95 p-2.5 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.08)] sm:rounded-2xl sm:p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[7px] font-semibold text-[#182015] sm:text-[8px]">
+                    {role.cardTitle}
+                  </span>
+                  <span className="rounded-full bg-[#dcfce7] px-1.5 py-0.5 text-[6px] font-bold text-emerald-700 sm:text-[6.5px]">
+                    ↑ {role.perfMetric}
+                  </span>
                 </div>
-                <svg viewBox="0 0 100 44" className="mt-1 h-8 w-full sm:h-10" fill="none">
-                  <path d="M4 36 C22 30, 32 18, 48 22 C64 26, 74 10, 96 6" stroke="#C2F22E" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M4 38 C24 34, 40 28, 58 29 C74 30, 84 20, 96 18" stroke="#f97316" strokeWidth="1.5" strokeDasharray="2 2" />
+
+                <svg viewBox="0 0 120 46" className="mt-1.5 h-8 w-full sm:mt-2 sm:h-11" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="tabletChartFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#A3E635" stopOpacity="0.32" />
+                      <stop offset="100%" stopColor="#A3E635" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M4 38 C20 34, 30 22, 46 25 C62 28, 72 13, 88 16 C100 18, 108 8, 116 6 L116 44 L4 44 Z"
+                    fill="url(#tabletChartFill)"
+                  />
+                  <path
+                    d="M4 38 C20 34, 30 22, 46 25 C62 28, 72 13, 88 16 C100 18, 108 8, 116 6"
+                    stroke="#9BD81D"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
                 </svg>
-                <div className="mt-1 flex justify-between border-t border-black/8 pt-1 text-[5px] text-black/55">
-                  <span><b className="text-[7px] text-[#17200a]">2.2M+</b> users</span>
-                  <span><b className="text-[7px] text-[#17200a]">120M+</b> actions</span>
+
+                <div className="mt-1.5 grid grid-cols-2 gap-1.5 border-t border-black/[0.06] pt-1.5 sm:pt-2">
+                  <div className="rounded-lg bg-[#f8faf5] px-2 py-1">
+                    <p className="font-display text-[10px] font-bold text-[#141a12] sm:text-xs">{role.statA[0]}</p>
+                    <p className="text-[6px] text-black/50 sm:text-[6.5px]">{role.statA[1]}</p>
+                  </div>
+                  <div className="rounded-lg bg-[#f8faf5] px-2 py-1">
+                    <p className="font-display text-[10px] font-bold text-[#141a12] sm:text-xs">{role.statB[0]}</p>
+                    <p className="text-[6px] text-black/50 sm:text-[6.5px]">{role.statB[1]}</p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Motion Editing Timeline Strip */}
-            <div className="border-t border-black/10 bg-[#f3f2ef] px-[5%] py-1.5">
-              <div className="flex items-center justify-between text-[5px] font-medium text-black/45">
-                <span>00:00</span>
-                <span className="rounded bg-black/85 px-1.5 py-0.5 text-white">Motion Editing</span>
-                <span>00:15</span>
-                <span>00:30</span>
-              </div>
-              <div className="mt-1 flex items-center gap-1">
-                <div className="h-2 w-[30%] rounded bg-[#a78bfa]/75" />
-                <div className="h-2 w-[36%] rounded bg-[#C2F22E]" />
-                <div className="h-2 w-[26%] rounded bg-amber-300" />
+            {/* Bottom Stage Progress Bars */}
+            <div className="border-t border-black/[0.06] bg-white/60 px-4 py-2 sm:px-6 sm:py-2.5">
+              <div className="grid grid-cols-3 gap-2 text-[6.5px] font-semibold text-black/60 sm:gap-3 sm:text-[7.5px]">
+                <div>
+                  <span>{role.pillars[0]}</span>
+                  <div className="mt-1 h-1.5 w-full rounded-full bg-gradient-to-r from-[#8b7cf6] to-[#a78bfa]" />
+                </div>
+                <div>
+                  <span>{role.pillars[1]}</span>
+                  <div className="mt-1 h-1.5 w-full rounded-full bg-gradient-to-r from-[#9bd81d] to-[#C2F22E]" />
+                </div>
+                <div>
+                  <span>{role.pillars[2]}</span>
+                  <div className="mt-1 h-1.5 w-full rounded-full bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" />
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Tilted Mobile UI Card */}
-          <div
+        {/* Floating 3D Perspective Smartphone overlapping bottom-right */}
+        <div
+          className="relative z-10 -ml-10 mb-[-6px] hidden w-[150px] shrink-0 sm:block lg:absolute lg:-bottom-1 lg:right-0 lg:ml-0 lg:w-[175px]"
+        >
+          {/* Floating Lime Accent Sparks */}
+          <svg
+            viewBox="0 0 32 24"
             aria-hidden="true"
-            className="absolute right-[7%] top-[16%] h-[72%] w-[27%] rotate-[5deg] overflow-hidden rounded-[20px] border-[3px] border-white/85 bg-[#f8faf7] text-[#17231c] shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+            className="pointer-events-none absolute -right-3 -top-6 h-5 w-7 text-[#C2F22E]"
+            fill="none"
           >
-            <div className="flex h-[12%] items-center justify-between border-b border-black/10 px-[10%] text-[6.5px] font-bold">
-              <span>Sharpsell</span>
-              <span className="text-emerald-700">● Live</span>
+            <path d="M5 17 L9 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M14 15 L20 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M21 19 L29 14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+
+          <div className="rounded-[22px] border-[3px] border-[#1f241c] bg-gradient-to-br from-white via-[#f9faf6] to-[#eef3e6] p-2.5 text-[#141a12] shadow-[-16px_22px_50px_rgba(0,0,0,0.8),0_0_28px_rgba(194,242,46,0.22)] ring-1 ring-white/25 lg:[transform:perspective(1000px)_rotateY(-10deg)_rotateX(3deg)]">
+            <div className="flex items-center justify-between px-0.5 pt-0.5">
+              <div className="flex items-center gap-1">
+                {role.logo ? (
+                  <span
+                    className={
+                      role.logoDarkBg
+                        ? "inline-flex items-center rounded bg-[#161a14] px-1.5 py-0.5"
+                        : "inline-flex items-center"
+                    }
+                  >
+                    <img
+                      src={role.logo}
+                      alt={role.company}
+                      className="h-3 w-auto max-w-[74px] object-contain"
+                    />
+                  </span>
+                ) : (
+                  <>
+                    <CompanyBadge role={role} size="sm" />
+                    <span className="font-display text-[8px] font-bold tracking-tight">
+                      {role.mobileBrand ?? brandLabel}
+                    </span>
+                  </>
+                )}
+              </div>
+              <span className="text-[9px] leading-none text-black/55" aria-hidden="true">≡</span>
             </div>
-            <div className="p-[10%]">
-              <p className="text-[5px] text-black/45">Good morning, Team</p>
-              <h4 className="mt-0.5 text-[8.5px] font-bold leading-tight sm:text-[9.5px]">Your sales day</h4>
-              <div className="mt-2 rounded-lg bg-white p-1.5 shadow-sm">
-                <p className="text-[5px] text-black/45">PRIORITY</p>
-                <p className="mt-0.5 text-[6px] font-semibold">Follow up with 8 leads</p>
-                <div className="mt-1.5 h-1 rounded-full bg-[#C2F22E]" />
+
+            <div className="mt-2.5 px-0.5">
+              <h5 className="font-display text-[11px] font-extrabold leading-tight text-[#141a12]">
+                {role.mobileTitle}
+              </h5>
+              <p className="mt-0.5 text-[7px] text-black/50">{role.mobileSubtitle}</p>
+
+              <div className="mt-2 flex items-center justify-between rounded-lg bg-[#e8f5cf] px-2 py-1.5 text-[7px] font-semibold text-[#1a2810]">
+                <span className="flex items-center gap-1 truncate">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#7cb518]" aria-hidden="true" />
+                  <span className="truncate">{role.mobileTask}</span>
+                </span>
+                <span className="text-black/45" aria-hidden="true">›</span>
               </div>
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-                <div className="rounded-lg bg-white p-1.5 shadow-sm">
-                  <p className="text-[4.5px] text-black/45">MEETINGS</p>
-                  <p className="text-[8px] font-bold">04</p>
+
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                <div className="rounded-lg border border-black/[0.06] bg-white px-2 py-1.5 shadow-sm">
+                  <p className="font-display text-[11px] font-bold leading-none text-[#141a12]">
+                    {role.mobileStatA[0]}
+                  </p>
+                  <p className="mt-0.5 text-[6.5px] text-black/50">{role.mobileStatA[1]}</p>
                 </div>
-                <div className="rounded-lg bg-white p-1.5 shadow-sm">
-                  <p className="text-[4.5px] text-black/45">DEALS</p>
-                  <p className="text-[8px] font-bold">775</p>
+                <div className="rounded-lg border border-black/[0.06] bg-white px-2 py-1.5 shadow-sm">
+                  <p className="font-display text-[11px] font-bold leading-none text-[#141a12]">
+                    {role.mobileStatB[0]}
+                  </p>
+                  <p className="mt-0.5 text-[6.5px] text-black/50">{role.mobileStatB[1]}</p>
                 </div>
               </div>
-              <div className="mt-2 rounded-lg bg-[#e9f5d5] p-1.5">
-                <p className="text-[5px] font-semibold text-emerald-800">Interactive Analytics</p>
-                <svg viewBox="0 0 80 24" className="mt-1 h-4 w-full" fill="none">
-                  <path d="M2 20 C18 18, 30 10, 44 13 C58 16, 68 6, 78 3" stroke="#65a30d" strokeWidth="2" strokeLinecap="round" />
+
+              <div className="mt-2 rounded-lg bg-[#edf7dc] p-2">
+                <p className="truncate text-[6px] font-semibold text-emerald-800">{role.mobileActivityTitle}</p>
+                <svg viewBox="0 0 84 22" className="mt-1 h-4 w-full" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 18 C18 16, 28 11, 44 13 C58 14, 70 6, 81 3"
+                    stroke="#65a30d"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </div>
-            </div>
-          </div>
 
-          {/* Floating Play Badge */}
-          <div
-            aria-hidden="true"
-            className="absolute bottom-[16%] right-[13%] z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/75 bg-white/30 shadow-lg backdrop-blur-md sm:h-12 sm:w-12"
-          >
-            <svg viewBox="0 0 20 20" className="ml-0.5 h-4 w-4 fill-white sm:h-5 sm:w-5" aria-hidden="true">
-              <polygon points="5,3 17,10 5,17" />
-            </svg>
-          </div>
-        </>
-      ) : (
-        <>
-          <div
-            aria-hidden="true"
-            className="absolute left-[10%] top-[14%] h-[72%] w-[46%] rotate-[-5deg] rounded-2xl border border-white/60 bg-white/25 p-4 shadow-xl backdrop-blur-md"
-          >
-            <div className="flex items-center justify-between">
-              <span className="h-2 w-2 rounded-full bg-[#C2F22E]" />
-              <span className="h-1.5 w-12 rounded-full bg-white/45" />
+              <div className="mt-2 flex justify-end">
+                {role.href ? (
+                  <a
+                    href={role.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Visit ${brandLabel}`}
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C2F22E] text-xs font-bold text-[#111710] shadow-[0_6px_14px_rgba(194,242,46,0.5)] transition-transform hover:scale-110"
+                  >
+                    →
+                  </a>
+                ) : (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C2F22E] text-xs font-bold text-[#111710] shadow-[0_6px_14px_rgba(194,242,46,0.5)]">
+                    →
+                  </span>
+                )}
+              </div>
             </div>
-            <div className="mt-5 space-y-2">
-              <div className="h-3 w-3/4 rounded bg-white/45" />
-              <div className="h-2 w-1/2 rounded bg-white/30" />
-            </div>
-            <div className="mt-6 h-16 rounded-xl border border-white/35 bg-white/20" />
           </div>
-          <div
-            aria-hidden="true"
-            className="absolute right-[10%] top-[20%] h-[64%] w-[34%] rotate-[6deg] rounded-2xl border border-white/70 bg-white/45 p-3 shadow-xl backdrop-blur-md"
-          >
-            <span className="inline-block h-2 w-2 rounded-full bg-white/90" />
-            <span className="mt-4 block h-[4px] w-[72%] rounded-full bg-black/20" />
-            <span className="mt-2 block h-[4px] w-[54%] rounded-full bg-black/15" />
-            <div className="mt-6 h-[32%] rounded-xl bg-white/55" />
-          </div>
-          <span className="relative z-10 font-display text-4xl font-bold tracking-tight text-white drop-shadow-lg sm:text-5xl">
-            {initials}
-          </span>
-        </>
-      )}
+        </div>
+      </div>
     </div>
   );
 }
 
-function RoleDetailCard({ role, index, parallax }: { role: ExperienceRole; index: number; parallax: MotionValue<number> }) {
+function RoleCalloutCard({ role, index }: { role: ExperienceRole; index: number }) {
   const num = `0${index + 1}`;
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#121411]/95 text-white shadow-2xl sm:rounded-3xl">
-      {/* Top Window Chrome Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#151813]/95 px-4 py-3 sm:px-6 sm:py-3.5">
-        <div className="flex items-center gap-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#C2F22E] shadow-[0_0_10px_rgba(194,242,46,0.9)]" aria-hidden="true" />
-          {role.href ? (
-            <a
-              href={role.href}
-              target="_blank"
-              rel="noreferrer"
-              className="font-display text-sm font-semibold tracking-tight text-white underline-offset-4 hover:text-[#C2F22E] hover:underline sm:text-base"
-            >
-              {role.company}
-            </a>
-          ) : (
-            <span className="font-display text-sm font-semibold tracking-tight text-white sm:text-base">
-              {role.company}
-            </span>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75 sm:text-[10px]">
-            Role {num} · {role.title}
-          </span>
-          <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/85 sm:text-[10px]">
-            {role.period}
-          </span>
-        </div>
-      </div>
-
-      {/* Middle Showcase Artwork */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden">
-        <m.div style={{ y: parallax, scale: 1.04 }} className="absolute inset-0">
-          <RoleArtwork company={role.company} color={ROLE_COLORS[index % ROLE_COLORS.length]} />
-        </m.div>
-      </div>
-
-      {/* Bottom Metadata Panel */}
-      <div className="flex flex-1 flex-col justify-between border-t border-white/10 bg-gradient-to-b from-[#161913] to-[#10120f] px-5 py-5 sm:px-7 sm:py-6">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]/85 sm:text-[11px]">
+    <div className="relative rounded-2xl border border-[#C2F22E]/45 bg-[#0c100a]/90 px-5 py-5 shadow-[0_0_32px_rgba(194,242,46,0.12),inset_0_1px_0_rgba(194,242,46,0.18)] backdrop-blur-md sm:px-7 sm:py-6">
+      <div className="grid grid-cols-1 items-center gap-5 sm:grid-cols-[1fr_auto]">
+        <div className="min-w-0">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C2F22E]">
             Role — {num}
           </p>
-          <h3 className="mt-1.5 font-display text-lg font-bold uppercase tracking-tight text-white sm:text-2xl">
+          <h3 className="mt-1.5 font-display text-lg font-extrabold uppercase tracking-tight text-white sm:text-[1.45rem]">
             {role.title}
           </h3>
           <p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/65 sm:text-sm">
@@ -681,11 +928,15 @@ function RoleDetailCard({ role, index, parallax }: { role: ExperienceRole; index
           </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-[10px] sm:text-[11px]">
-          <span className="font-medium uppercase tracking-wider text-white/60">
-            {role.location} / {role.period}
+        <div className="flex items-center gap-3 border-t border-white/12 pt-4 sm:flex-col sm:justify-center sm:border-l sm:border-t-0 sm:pl-7 sm:pt-0">
+          <Clapperboard
+            className="h-7 w-7 shrink-0 text-[#C2F22E] drop-shadow-[0_0_12px_rgba(194,242,46,0.45)]"
+            strokeWidth={1.7}
+            aria-hidden="true"
+          />
+          <span className="whitespace-nowrap text-xs font-medium tracking-wide text-white/75">
+            {role.shortTags}
           </span>
-          <span className="text-white/55">{role.tags}</span>
         </div>
       </div>
     </div>
@@ -696,28 +947,63 @@ function SelectedWork() {
   const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const previewParallax = useTransform(scrollYProgress, [0, 1], [-10, 10]);
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const next = Math.min(experience.length - 1, Math.floor(progress * experience.length));
-    setActive((current) => (current === next ? current : next));
-  });
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+  const previewParallax = useTransform(scrollYProgress, [0, 1], [-8, 8]);
 
   return (
-    <section ref={sectionRef} id="selected-work" className="relative w-full px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12">
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-12">
+    <section
+      ref={sectionRef}
+      id="selected-work"
+      className="relative w-full overflow-hidden px-5 py-16 text-white sm:px-8 sm:py-24 lg:px-12"
+    >
+      {/* Subtle right-side emerald-lime atmospheric aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgba(194,242,46,0.14),rgba(194,242,46,0.03)_42%,transparent_72%)]"
+      />
+
+      <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-start gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:items-center lg:gap-12">
         {/* Left Timeline Column */}
         <div>
-          <span className="inline-flex items-center rounded-full bg-[#C2F22E] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#111111] shadow-[0_0_24px_rgba(194,242,46,0.42)]">
+          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/[0.08] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
             Career Timeline
           </span>
-          <h2 className="mt-5 font-display text-3xl font-bold leading-[1.06] tracking-tight text-white sm:text-4xl lg:text-5xl">
+
+          <h2 className="mt-5 font-display text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
             My Work
             <br />
-            <span className="text-[#C2F22E]">Experience</span>
+            <span className="relative inline-block text-[#C2F22E]">
+              Experience
+              <svg
+                viewBox="0 0 240 20"
+                aria-hidden="true"
+                className="mt-0.5 block h-3.5 w-[108%] -translate-x-1 overflow-visible"
+                fill="none"
+              >
+                <path
+                  d="M4 12 C62 3, 152 2, 234 9"
+                  stroke="#C2F22E"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M66 16 C118 11, 168 10, 206 13"
+                  stroke="#C2F22E"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeOpacity="0.85"
+                />
+              </svg>
+            </span>
           </h2>
 
-          <ul className="relative mt-8 flex flex-col gap-5 border-l border-white/18 pl-6 sm:mt-10 sm:gap-6 sm:pl-7">
+          <ul className="relative mt-8 flex flex-col gap-5 sm:mt-10">
+            {/* Vertical Timeline Rail aligned with 40px badge center (20px) */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-3 left-[19.5px] top-5 w-px bg-white/18"
+            />
+
             {experience.map((role, index) => {
               const isActive = active === index;
               return (
@@ -726,22 +1012,25 @@ function SelectedWork() {
                   onMouseEnter={() => setActive(index)}
                   onClick={() => setActive(index)}
                   aria-current={isActive ? "step" : undefined}
-                  className="relative cursor-pointer transition-opacity duration-200"
+                  className="relative cursor-pointer pl-14 transition-opacity duration-200"
                 >
-                  <span
-                    className={`absolute -left-[calc(1.5rem+5.5px)] top-1.5 h-2.5 w-2.5 rounded-full transition-all duration-300 sm:-left-[calc(1.75rem+5.5px)] ${
-                      isActive
-                        ? "bg-[#C2F22E] shadow-[0_0_12px_rgba(194,242,46,0.95)] ring-4 ring-[#C2F22E]/25"
-                        : "border border-white/35 bg-[#0e100d]"
-                    }`}
-                  />
+                  {isActive ? (
+                    <span className="absolute left-0 top-0.5 z-10">
+                      <CompanyBadge role={role} />
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[15px] top-1.5 z-10 h-2.5 w-2.5 rounded-full border border-white/40 bg-[#0d100c] transition-colors hover:border-[#C2F22E]"
+                    />
+                  )}
 
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h3
                       className={`font-display leading-tight transition-colors duration-200 ${
                         isActive
                           ? "text-xl font-bold text-white sm:text-2xl"
-                          : "text-base font-medium text-white/60 hover:text-white/90 sm:text-lg"
+                          : "text-base font-medium text-white/75 hover:text-white sm:text-lg"
                       }`}
                     >
                       {role.href ? (
@@ -758,18 +1047,22 @@ function SelectedWork() {
                       )}
                     </h3>
                     {isActive && (
-                      <span className="rounded-full border border-[#C2F22E]/40 bg-[#C2F22E]/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#C2F22E]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C2F22E]/40 bg-[#C2F22E]/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#C2F22E]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#C2F22E]" aria-hidden="true" />
                         Active
                       </span>
                     )}
                   </div>
 
-                  <p className={`mt-1 text-xs sm:text-sm ${isActive ? "text-white/80" : "text-white/45"}`}>
+                  <p className={`mt-0.5 text-xs sm:text-sm ${isActive ? "text-white/85" : "text-white/45"}`}>
                     {role.title}
                   </p>
                   {isActive && (
-                    <p className="mt-1 text-[11px] font-medium text-[#C2F22E]/85">
-                      {role.period} · {role.location}
+                    <p className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-white/55">
+                      <Calendar className="h-3 w-3 text-[#C2F22E]/85" aria-hidden="true" />
+                      <span>
+                        {role.period} · {role.location}
+                      </span>
                     </p>
                   )}
                 </li>
@@ -778,17 +1071,21 @@ function SelectedWork() {
           </ul>
         </div>
 
-        {/* Right Showcase Frame */}
-        <div aria-live="polite" className="relative w-full">
+        {/* Right Floating Devices + Bottom Role Callout */}
+        <div aria-live="polite" className="relative flex w-full flex-col gap-5">
           <AnimatePresence mode="wait">
             <m.div
               key={active}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: EASE }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.32, ease: EASE }}
+              className="flex flex-col gap-5"
             >
-              <RoleDetailCard role={experience[active]} index={active} parallax={previewParallax} />
+              <m.div style={{ y: previewParallax }}>
+                <RoleDevicesShowcase role={experience[active]} />
+              </m.div>
+              <RoleCalloutCard role={experience[active]} index={active} />
             </m.div>
           </AnimatePresence>
         </div>
@@ -993,10 +1290,10 @@ function WhyWorkWithMe() {
         </div>
       </div>
 
+      <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-14 sm:pt-20" />
       <div className="relative z-10 mx-auto max-w-[1400px] pt-14 sm:pt-20">
         <BannerSlider items={bannerSliderItems} />
       </div>
-      <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-14 sm:pt-20" />
     </section>
   );
 }
@@ -1022,12 +1319,12 @@ function Services() {
               I create brand identities, motion graphics, and digital experiences that help brands connect with the people they want to reach.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
-              <a
-                href="#work-with-me"
+              <Link
+                href="/portfolio"
                 className="inline-flex items-center gap-2 rounded-full bg-[#C2F22E] px-5 py-3 text-sm font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
               >
-                View Selected Work <span aria-hidden="true">→</span>
-              </a>
+                View Work <span aria-hidden="true">→</span>
+              </Link>
               <a
                 href="#portfolio-contact"
                 className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
@@ -1876,10 +2173,10 @@ export default function PortfolioTwoSections() {
   return (
     <LazyMotion features={domAnimation}>
       <div className="text-white">
+        <Awards />
         <SelectedWork />
         <WhyWorkWithMe />
         <Services />
-        <Awards />
         {/* <TrustedBy /> */}
         {/* <Testimonials /> */}
         {/* <FAQ /> */}

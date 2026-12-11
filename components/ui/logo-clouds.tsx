@@ -103,10 +103,10 @@ export default function LogoCloudSwap({
   logos = DEFAULT_LOGOS,
   title = (
     <>
-      Trusted by Founders and <span className="text-[#C2F22E]">Brands</span>
+      Trusted by Brands. <span className="text-[#C2F22E]">Driven by Creativity.</span>
     </>
   ),
-  subtitle = "Teams I've designed brand identity, UI/UX, and motion work for — from startups to global leaders.",
+  subtitle = "From emerging startups to established global brands, I've collaborated with businesses across industries to create impactful brand identities, engaging digital experiences, and compelling visual stories.",
   interval = 3200,
   stagger = 0.11,
   className,
@@ -124,7 +124,7 @@ export default function LogoCloudSwap({
     >
       <div className="mx-auto max-w-3xl text-center">
         <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
-          Clients &amp; Partners
+          Clients &amp; Brand Partners
         </span>
         <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
           {title}
@@ -132,6 +132,9 @@ export default function LogoCloudSwap({
         {subtitle && (
           <p className="mt-3 text-sm text-white/60 sm:text-base">{subtitle}</p>
         )}
+        <p className="mt-4 text-xs font-semibold tracking-wide text-[#C2F22E]/90 sm:text-sm">
+          50+ Brands <span className="mx-1.5 text-white/35">|</span> Multiple Industries <span className="mx-1.5 text-white/35">|</span> 8+ Years of Creative Experience
+        </p>
       </div>
 
       <div className="mx-auto mt-10 max-w-[1400px] sm:mt-12">
