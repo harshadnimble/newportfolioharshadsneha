@@ -123,9 +123,9 @@ export function BannerSlider({
     const fit = () => {
       const vw = window.innerWidth;
       if (vw < 640) {
-        const bw = Math.round(Math.min(180, Math.max(148, vw * 0.43)));
-        const bh = Math.round(bw * 1.8);
-        setGeo({ bw, bh, stepX: Math.round(bw * 0.42), h: bh + 20 });
+        const bw = Math.round(Math.min(148, Math.max(126, vw * 0.36)));
+        const bh = Math.round(bw * 1.68);
+        setGeo({ bw, bh, stepX: Math.round(bw * 0.44), h: bh + 18 });
         return;
       }
       if (vw < 1024) {
@@ -334,13 +334,13 @@ export function BannerSlider({
         </div>
 
         {portfolioHref && (
-          <div className="mt-6 flex justify-center sm:mt-7">
+          <div className="mt-4 flex justify-center sm:mt-7">
             <Link
               href={portfolioHref}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#C2F22E] px-8 py-3.5 text-sm font-bold text-[#111210] shadow-[0_0_28px_rgba(194,242,46,0.4)] transition-transform hover:scale-[1.03] hover:bg-[#b8e632] sm:px-9 sm:py-4 sm:text-base"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C2F22E] px-5 py-2.5 text-xs font-bold text-[#111210] shadow-[0_0_28px_rgba(194,242,46,0.4)] transition-transform hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-9 sm:py-4 sm:text-base"
             >
               View Portfolio
-              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
             </Link>
           </div>
         )}

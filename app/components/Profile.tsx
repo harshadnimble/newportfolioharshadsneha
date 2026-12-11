@@ -47,23 +47,23 @@ export default function Profile() {
                   tool.isWordmark && tool.image ? (
                     <div
                       key={tool.id}
-                      className="flex min-h-8 items-center justify-center rounded-lg border border-white/12 bg-[#121411] px-2.5 py-1 sm:min-h-[2.875rem] sm:rounded-xl sm:px-3.5 sm:py-2"
+                      className="flex min-h-7 items-center justify-center rounded-lg border border-white/12 bg-[#121411] px-2 py-1 sm:min-h-[2.875rem] sm:rounded-xl sm:px-3.5 sm:py-2"
                     >
                       <Image
                         src={tool.image}
                         alt={tool.name}
                         width={129}
                         height={24}
-                        className="h-3.5 w-auto object-contain sm:h-5"
+                        className="h-3 w-auto object-contain sm:h-5"
                       />
                     </div>
                   ) : (
                     <div
                       key={tool.id}
-                      className="flex min-h-8 items-center gap-1.5 rounded-lg border border-white/12 bg-[#121411] px-2 py-1 sm:min-h-[2.875rem] sm:gap-2.5 sm:rounded-xl sm:px-3 sm:py-2"
+                      className="flex min-h-7 items-center gap-1.5 rounded-lg border border-white/12 bg-[#121411] px-2 py-1 sm:min-h-[2.875rem] sm:gap-2.5 sm:rounded-xl sm:px-3 sm:py-2"
                     >
                       <ToolLogo tool={tool} />
-                      <span className="truncate text-[11px] font-medium text-white/90 sm:text-sm">{tool.name}</span>
+                      <span className="truncate text-[10.5px] font-medium text-white/90 sm:text-sm">{tool.name}</span>
                     </div>
                   )
                 )}

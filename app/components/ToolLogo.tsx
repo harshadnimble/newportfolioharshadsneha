@@ -10,7 +10,10 @@ const ADOBE_STYLES: Partial<Record<ToolItem["id"], { label: string; bg: string; 
 
 /** Renders the icon badge for a design/AI tool from profile.tools. */
 export default function ToolLogo({ tool, size = "md" }: { tool: ToolItem; size?: "sm" | "md" }) {
-  const boxCls = size === "sm" ? "h-5 w-5 shrink-0 rounded" : "h-7 w-7 shrink-0 rounded-md";
+  const boxCls =
+    size === "sm"
+      ? "h-4 w-4 shrink-0 rounded sm:h-5 sm:w-5"
+      : "h-[18px] w-[18px] shrink-0 rounded sm:h-7 sm:w-7 sm:rounded-md";
 
   if (tool.image) {
     return (

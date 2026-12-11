@@ -23,9 +23,9 @@ export default function PortfolioHero({
   return (
     <section
       aria-label="Harshad Nimble Selected Work"
-      className="relative px-5 pb-8 pt-10 text-white sm:px-8 sm:pb-12 sm:pt-14 lg:px-12 lg:pt-16"
+      className="relative px-3.5 pb-4 pt-6 text-white sm:px-8 sm:pb-12 sm:pt-14 lg:px-12 lg:pt-16"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
         {/* Left Stacked Typography Column */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -33,12 +33,12 @@ export default function PortfolioHero({
           transition={{ duration: 0.65, ease: EASE }}
           className="text-center lg:text-left"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2F22E] shadow-[0_0_24px_rgba(194,242,46,0.16)]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#C2F22E] shadow-[0_0_24px_rgba(194,242,46,0.16)] sm:px-4 sm:py-1.5 sm:text-[11px]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C2F22E] shadow-[0_0_8px_#C2F22E]" aria-hidden="true" />
             {eyebrow}
           </span>
 
-          <h1 className="mt-5 font-display text-[clamp(2.6rem,7.2vw,5.75rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white sm:mt-6">
+          <h1 className="mt-3 font-display text-[clamp(2rem,8.5vw,5.75rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white sm:mt-6">
             <span className="block bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-transparent">
               Harshad
             </span>
@@ -51,12 +51,12 @@ export default function PortfolioHero({
             <span className="block text-[#C2F22E]">Work</span>
           </h1>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8 lg:justify-start">
-            <span className="inline-flex items-center rounded-full border border-white/18 bg-white/[0.04] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-8 sm:gap-3 lg:justify-start">
+            <span className="inline-flex items-center rounded-full border border-white/18 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90 sm:px-4 sm:py-1.5 sm:text-[11px]">
               {countLabel}
             </span>
             {disciplines && (
-              <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/55">
+              <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/55 sm:text-[11px] sm:tracking-[0.16em]">
                 · {disciplines}
               </span>
             )}
@@ -70,7 +70,7 @@ export default function PortfolioHero({
           transition={{ duration: 0.75, ease: EASE, delay: 0.08 }}
           className="flex justify-center lg:justify-end"
         >
-          <div className="relative flex aspect-square w-full max-w-[320px] items-center justify-center overflow-hidden rounded-3xl border border-white/16 bg-[#141713]/90 p-5 shadow-[0_24px_64px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:max-w-[390px] sm:p-6">
+          <div className="relative flex aspect-square w-full max-w-[210px] items-center justify-center overflow-hidden rounded-2xl border border-white/16 bg-[#141713]/90 p-3.5 shadow-[0_24px_64px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:max-w-[390px] sm:rounded-3xl sm:p-6">
             {/* Diagonal orbit & corner reticles */}
             <svg
               aria-hidden="true"

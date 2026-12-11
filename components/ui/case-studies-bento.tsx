@@ -97,53 +97,53 @@ export default function CaseStudiesBento({
     <section
       id="case-studies"
       aria-labelledby="case-studies-heading"
-      className="relative px-5 pb-16 pt-6 text-white sm:px-8 sm:pb-20 sm:pt-8 lg:px-12"
+      className="relative px-3.5 pb-10 pt-4 text-white sm:px-8 sm:pb-20 sm:pt-8 lg:px-12"
     >
       <div className="mx-auto max-w-[1400px]">
-        <div className="rounded-3xl border border-white/14 bg-[#121411]/92 p-5 shadow-2xl backdrop-blur-xl sm:p-7 lg:p-8">
+        <div className="rounded-2xl border border-white/14 bg-[#121411]/92 p-3.5 shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:p-7 lg:p-8">
           {/* Top Behance Creator Bar */}
-          <div className="flex flex-col justify-between gap-4 border-b border-white/12 pb-5 lg:flex-row lg:items-center">
-            <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex flex-col justify-between gap-3 border-b border-white/12 pb-3.5 sm:gap-4 sm:pb-5 lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <Image
                 src="/harshad.png"
                 alt="Harshad Nimble"
                 width={44}
                 height={44}
-                className="h-11 w-11 rounded-full border border-[#C2F22E]/45 object-cover"
+                className="h-9 w-9 rounded-full border border-[#C2F22E]/45 object-cover sm:h-11 sm:w-11"
               />
               <div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <p className="font-display text-base font-bold text-white sm:text-lg">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                  <p className="font-display text-sm font-bold text-white sm:text-lg">
                     Harshad Nimble
                   </p>
                   <a
                     href="https://www.behance.net/harshadnimble"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-3 py-0.5 text-[11px] font-semibold text-white/90 transition-colors hover:border-[#C2F22E] hover:text-[#C2F22E]"
+                    className="inline-flex items-center rounded-full border border-white/20 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-white/90 transition-colors hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-3 sm:text-[11px]"
                   >
                     Follow
                   </a>
                 </div>
-                <p className="mt-0.5 text-xs text-white/55">Visual Designer &amp; Motion Director</p>
+                <p className="mt-0.5 text-[11px] text-white/55 sm:text-xs">Visual Designer &amp; Motion Director</p>
               </div>
             </div>
 
-            <div className="flex flex-col items-start gap-2 lg:items-end">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-white/80">
-                <span className="inline-flex h-5 items-center rounded bg-[#1769FF] px-1.5 text-[10px] font-extrabold text-white">
+            <div className="flex flex-col items-start gap-1.5 sm:gap-2 lg:items-end">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-white/80 sm:gap-2 sm:text-xs">
+                <span className="inline-flex h-4 items-center rounded bg-[#1769FF] px-1.5 text-[9px] font-extrabold text-white sm:h-5 sm:text-[10px]">
                   Bē
                 </span>
-                <Award className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                <Award className="h-3.5 w-3.5 text-amber-400 sm:h-4 sm:w-4" aria-hidden="true" />
                 <span>Featured in Motion · Graphic Design · UI/UX</span>
               </div>
-              <div className="flex flex-wrap items-center gap-4 text-[11px] text-white/60">
-                <span className="inline-flex items-center gap-1.5">
-                  <ThumbsUp className="h-3.5 w-3.5 text-white/50" aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-3 text-[10px] text-white/60 sm:gap-4 sm:text-[11px]">
+                <span className="inline-flex items-center gap-1 sm:gap-1.5">
+                  <ThumbsUp className="h-3 w-3 text-white/50 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                   Appreciations: <strong className="font-semibold text-white">12.8k</strong>
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Eye className="h-3.5 w-3.5 text-white/50" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 sm:gap-1.5">
+                  <Eye className="h-3 w-3 text-white/50 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                   Views: <strong className="font-semibold text-white">98k</strong>
                 </span>
                 <a
@@ -152,7 +152,7 @@ export default function CaseStudiesBento({
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-white/70 transition-colors hover:text-[#C2F22E]"
                 >
-                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Share2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                   Share
                 </a>
               </div>
@@ -160,27 +160,27 @@ export default function CaseStudiesBento({
           </div>
 
           {/* Section Title */}
-          <div className="mt-6">
+          <div className="mt-4 sm:mt-6">
             <h2
               id="case-studies-heading"
-              className="font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl lg:text-4xl"
+              className="font-display text-lg font-bold uppercase tracking-tight text-white sm:text-3xl lg:text-4xl"
             >
               Selected Projects · <span className="text-[#C2F22E]">Case Studies</span>
             </h2>
-            <p className="mt-1.5 max-w-2xl text-xs text-white/60 sm:text-sm">
+            <p className="mt-1 max-w-2xl text-[11px] text-white/60 sm:mt-1.5 sm:text-sm">
               A curated collection of brand identity, UI/UX, motion graphics, and digital campaigns by Harshad Nimble.
             </p>
           </div>
 
           {/* Bento Showcase Grid */}
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 lg:grid-cols-12">
             {/* Hero Feature Card */}
             <Link
               href={`/portfolio/${hero.slug}`}
-              className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-[#C2F22E]/75 bg-[#17120e] shadow-[0_0_28px_rgba(194,242,46,0.14)] transition-all duration-300 hover:border-[#C2F22E] sm:min-h-[420px] md:col-span-2 lg:col-span-8 lg:row-span-2"
+              className="group relative col-span-2 flex min-h-[220px] flex-col justify-end overflow-hidden rounded-xl border border-[#C2F22E]/75 bg-[#17120e] shadow-[0_0_28px_rgba(194,242,46,0.14)] transition-all duration-300 hover:border-[#C2F22E] sm:min-h-[420px] sm:rounded-2xl lg:col-span-8 lg:row-span-2"
             >
-              <div className="absolute inset-0 grid grid-cols-[1.35fr_0.65fr] gap-2 p-2.5 sm:p-3">
-                <div className="relative h-full w-full overflow-hidden rounded-xl">
+              <div className="absolute inset-0 grid grid-cols-[1.35fr_0.65fr] gap-1.5 p-2 sm:gap-2 sm:p-3">
+                <div className="relative h-full w-full overflow-hidden rounded-lg sm:rounded-xl">
                   <Image
                     src={hero.primaryImage}
                     alt={`${hero.title} primary showcase`}
@@ -189,7 +189,7 @@ export default function CaseStudiesBento({
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="relative h-full w-full overflow-hidden rounded-xl">
+                <div className="relative h-full w-full overflow-hidden rounded-lg sm:rounded-xl">
                   <Image
                     src={hero.secondaryImage}
                     alt={`${hero.title} campaign detail`}
@@ -205,31 +205,31 @@ export default function CaseStudiesBento({
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10"
               />
 
-              <span className="absolute left-4 top-4 z-10 inline-flex items-center rounded-full bg-[#C2F22E] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111] shadow-[0_0_16px_rgba(194,242,46,0.45)]">
+              <span className="absolute left-2.5 top-2.5 z-10 inline-flex items-center rounded-full bg-[#C2F22E] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#111111] shadow-[0_0_16px_rgba(194,242,46,0.45)] sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-[10px]">
                 Hero Feature
               </span>
 
-              <div className="relative z-10 flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-end sm:p-6">
+              <div className="relative z-10 flex flex-col justify-between gap-2 p-3 sm:flex-row sm:items-end sm:gap-3 sm:p-6">
                 <div>
-                  <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-2xl">
+                  <h3 className="font-display text-sm font-bold tracking-tight text-white sm:text-2xl">
                     {hero.title} <span className="font-medium text-white/80">— {hero.subtitle}</span>
                   </h3>
-                  <div className="mt-2 flex flex-wrap items-center gap-2.5 text-xs text-white/75">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-white/75 sm:mt-2 sm:gap-2.5 sm:text-xs">
                     <span>{hero.disciplines}</span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                    <span className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 text-[11px] font-medium text-amber-300 sm:inline-flex">
                       <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden="true" />
                       Featured on Behance
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs text-white/80">
+                <div className="flex items-center gap-3 text-[10px] text-white/80 sm:text-xs">
                   <span className="inline-flex items-center gap-1">
-                    <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" aria-hidden="true" />
+                    <Heart className="h-3 w-3 fill-rose-500 text-rose-500 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                     {hero.likes}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Eye className="h-3.5 w-3.5 text-white/60" aria-hidden="true" />
+                    <Eye className="h-3 w-3 text-white/60 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                     {hero.views}
                   </span>
                 </div>
@@ -241,45 +241,45 @@ export default function CaseStudiesBento({
               <Link
                 key={item.slug}
                 href={`/portfolio/${item.slug}`}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/14 bg-[#171915] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C2F22E]/60 lg:col-span-4"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/14 bg-[#171915] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C2F22E]/60 sm:rounded-2xl [&:last-child]:col-span-2 lg:col-span-4 lg:[&:last-child]:col-span-4"
               >
-                <div className="grid aspect-[16/9] w-full grid-cols-[1.2fr_0.8fr] gap-1.5 p-2">
-                  <div className="relative h-full w-full overflow-hidden rounded-lg">
+                <div className="grid aspect-[16/9] w-full grid-cols-[1.2fr_0.8fr] gap-1 p-1.5 sm:gap-1.5 sm:p-2">
+                  <div className="relative h-full w-full overflow-hidden rounded-md sm:rounded-lg">
                     <Image
                       src={item.primaryImage}
                       alt={`${item.title} showcase`}
                       fill
-                      sizes="(max-width: 1024px) 55vw, 280px"
+                      sizes="(max-width: 1024px) 45vw, 280px"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="relative h-full w-full overflow-hidden rounded-lg">
+                  <div className="relative h-full w-full overflow-hidden rounded-md sm:rounded-lg">
                     <Image
                       src={item.secondaryImage}
                       alt={`${item.title} detail`}
                       fill
-                      sizes="(max-width: 1024px) 35vw, 180px"
+                      sizes="(max-width: 1024px) 30vw, 180px"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between gap-2 px-4 pb-4 pt-1">
+                <div className="flex flex-col justify-between gap-1.5 px-2.5 pb-2.5 pt-0.5 sm:gap-2 sm:px-4 sm:pb-4 sm:pt-1">
                   <div>
-                    <h3 className="font-display text-sm font-bold tracking-tight text-white sm:text-base">
-                      {item.title} <span className="font-normal text-white/75">— {item.subtitle}</span>
+                    <h3 className="font-display text-[11px] font-bold leading-snug tracking-tight text-white sm:text-base">
+                      {item.title} <span className="hidden font-normal text-white/75 sm:inline">— {item.subtitle}</span>
                     </h3>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-white/55">
+                  <div className="flex items-center justify-between gap-1.5 text-[9.5px] text-white/55 sm:gap-2 sm:text-[11px]">
                     <span className="truncate">{item.disciplines}</span>
-                    <div className="flex shrink-0 items-center gap-2.5 text-white/75">
-                      <span className="inline-flex items-center gap-1">
-                        <Heart className="h-3 w-3 fill-rose-500 text-rose-500" aria-hidden="true" />
+                    <div className="flex shrink-0 items-center gap-1.5 text-white/75 sm:gap-2.5">
+                      <span className="inline-flex items-center gap-0.5 sm:gap-1">
+                        <Heart className="h-2.5 w-2.5 fill-rose-500 text-rose-500 sm:h-3 sm:w-3" aria-hidden="true" />
                         {item.likes}
                       </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Eye className="h-3 w-3 text-white/50" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-0.5 sm:gap-1">
+                        <Eye className="h-2.5 w-2.5 text-white/50 sm:h-3 sm:w-3" aria-hidden="true" />
                         {item.views}
                       </span>
                     </div>
@@ -290,44 +290,44 @@ export default function CaseStudiesBento({
           </div>
         </div>
 
-        {/* Complete 17-Project Archive Grid */}
+        {/* Complete Project Archive Grid */}
         {allProjects && allProjects.length > 0 && (
-          <div className="mt-14 sm:mt-16">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="mt-8 sm:mt-16">
+            <div className="flex flex-wrap items-end justify-between gap-2 sm:gap-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E] sm:text-[11px]">
                   Complete Archive
                 </p>
-                <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h3 className="mt-1 font-display text-lg font-bold tracking-tight text-white sm:mt-1.5 sm:text-3xl">
                   All Selected <span className="text-[#C2F22E]">Works ({allProjects.length})</span>
                 </h3>
               </div>
-              <p className="text-xs text-white/55 sm:text-sm">
+              <p className="text-[11px] text-white/55 sm:text-sm">
                 Click any project card to open its full case study.
               </p>
             </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-7 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
               {allProjects.map((project, idx) => (
                 <Link
                   key={project.title}
                   href={project.href ?? "/portfolio"}
-                  className="group overflow-hidden rounded-2xl border border-white/12 bg-[#141713]/90 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C2F22E]/60"
+                  className="group overflow-hidden rounded-xl border border-white/12 bg-[#141713]/90 p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C2F22E]/60 sm:rounded-2xl sm:p-3"
                 >
-                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#0e100d]">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-[#0e100d] sm:rounded-xl">
                     <Image
                       src={project.src}
                       alt={project.title}
                       fill
-                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 320px"
+                      sizes="(max-width: 640px) 46vw, (max-width: 1024px) 46vw, 320px"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                     />
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 px-1">
-                    <p className="truncate text-xs font-semibold text-white/90 group-hover:text-[#C2F22E] sm:text-sm">
+                  <div className="mt-2 flex items-center justify-between gap-1.5 px-0.5 sm:mt-3 sm:gap-2 sm:px-1">
+                    <p className="truncate text-[11px] font-semibold text-white/90 group-hover:text-[#C2F22E] sm:text-sm">
                       {project.title}
                     </p>
-                    <span className="shrink-0 font-mono text-[10px] text-white/45">
+                    <span className="shrink-0 font-mono text-[9px] text-white/45 sm:text-[10px]">
                       {String(idx + 1).padStart(2, "0")}/{allProjects.length}
                     </span>
                   </div>
