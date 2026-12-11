@@ -1441,7 +1441,7 @@ function Services() {
 function CertificatePreview({ item }: { item: CertificationItem }) {
   if (item.id === "linkedin") {
     return (
-      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#BBD6F2] bg-gradient-to-br from-[#EAF3FD] via-[#FFFFFF] to-[#D4E7FA] p-3.5 text-[#111827] shadow-inner xl:p-4">
+      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg border border-[#BBD6F2] bg-gradient-to-br from-[#EAF3FD] via-[#FFFFFF] to-[#D4E7FA] p-2 text-[#111827] shadow-inner sm:rounded-xl sm:p-3.5 xl:p-4">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rotate-12 rounded-3xl bg-[#0A66C2]/15"
@@ -1450,34 +1450,34 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-10 -left-8 h-24 w-24 -rotate-12 rounded-full bg-[#0A66C2]/10"
         />
-        <div className="relative flex items-center justify-between gap-1.5">
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#0A66C2] text-[10px] font-extrabold text-white">
+        <div className="relative flex items-center justify-between gap-1">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded bg-[#0A66C2] text-[7px] font-extrabold text-white sm:h-5 sm:w-5 sm:text-[10px]">
               in
             </span>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#0A66C2] xl:text-[10px]">
+            <span className="text-[7px] font-semibold uppercase tracking-[0.08em] text-[#0A66C2] sm:text-[9px] sm:tracking-[0.12em] xl:text-[10px]">
               Marketing Labs
             </span>
           </div>
-          <span className="text-[8px] font-medium uppercase tracking-wider text-slate-500 xl:text-[9px]">
+          <span className="hidden text-[8px] font-medium uppercase tracking-wider text-slate-500 sm:inline xl:text-[9px]">
             Certificate
           </span>
         </div>
 
-        <div className="relative my-auto py-1.5 text-center">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+        <div className="relative my-auto py-0.5 text-center sm:py-1.5">
+          <p className="text-[6.5px] font-semibold uppercase tracking-[0.14em] text-slate-500 sm:text-[9px] sm:tracking-[0.18em]">
             Presented to
           </p>
-          <p className="mt-0.5 font-display text-base font-bold tracking-tight text-slate-900 xl:text-lg">
+          <p className="mt-0.5 font-display text-[11px] font-bold tracking-tight text-slate-900 sm:text-base xl:text-lg">
             Harshad Nimble
           </p>
-          <p className="mx-auto mt-1 max-w-[24ch] text-[10px] font-medium leading-snug text-[#0A66C2] xl:text-[11px]">
+          <p className="mx-auto mt-0.5 line-clamp-2 max-w-[24ch] text-[7.5px] font-medium leading-tight text-[#0A66C2] sm:mt-1 sm:text-[10px] sm:leading-snug xl:text-[11px]">
             {item.name}
           </p>
         </div>
 
-        <div className="relative flex items-center justify-between gap-2 border-t border-slate-200/80 pt-2 text-[9px] text-slate-500">
-          <span>{item.date}</span>
+        <div className="relative flex items-center justify-between gap-1.5 border-t border-slate-200/80 pt-1 text-[6.5px] text-slate-500 sm:gap-2 sm:pt-2 sm:text-[9px]">
+          <span className="shrink-0">{item.date}</span>
           <span className="truncate font-mono">ID: {item.credentialId}</span>
         </div>
       </div>
@@ -1486,37 +1486,39 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
 
   if (item.id === "hubspot") {
     return (
-      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-3.5 text-[#2D3E50] shadow-inner xl:p-4">
+      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] p-2 text-[#2D3E50] shadow-inner sm:rounded-xl sm:p-3.5 xl:p-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-lg border border-[#FF7A59]/30"
+          className="pointer-events-none absolute inset-1.5 rounded-md border border-[#FF7A59]/30 sm:inset-2 sm:rounded-lg"
         />
-        <div className="relative flex items-center justify-between gap-1.5 px-1 pt-0.5">
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF7A59] text-white">
-              <Award className="h-3 w-3" aria-hidden="true" />
+        <div className="relative flex items-center justify-between gap-1 px-0.5 pt-0.5 sm:gap-1.5 sm:px-1">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-[#FF7A59] text-white sm:h-5 sm:w-5">
+              <Award className="h-2 w-2 sm:h-3 sm:w-3" aria-hidden="true" />
             </span>
-            <span className="text-[9px] font-bold tracking-wide text-[#2D3E50] xl:text-[10px]">
+            <span className="text-[7px] font-bold tracking-wide text-[#2D3E50] sm:text-[9px] xl:text-[10px]">
               HubSpot Academy
             </span>
           </div>
-          <span className="rounded-full bg-[#FF7A59]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#FF5C35]">
+          <span className="hidden rounded-full bg-[#FF7A59]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#FF5C35] sm:inline">
             Certified
           </span>
         </div>
 
-        <div className="relative my-auto px-1.5 py-1.5 text-center">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <div className="relative my-auto px-1 py-0.5 text-center sm:px-1.5 sm:py-1.5">
+          <p className="text-[6.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:text-[9px] sm:tracking-[0.18em]">
             This certifies that
           </p>
-          <p className="mt-0.5 font-display text-base font-bold tracking-tight text-[#2D3E50] xl:text-lg">
+          <p className="mt-0.5 font-display text-[11px] font-bold tracking-tight text-[#2D3E50] sm:text-base xl:text-lg">
             Harshad Nimble
           </p>
-          <p className="mt-1 text-[10px] font-semibold text-[#FF5C35] xl:text-[11px]">{item.name}</p>
+          <p className="mt-0.5 line-clamp-2 text-[7.5px] font-semibold leading-tight text-[#FF5C35] sm:mt-1 sm:text-[10px] xl:text-[11px]">
+            {item.name}
+          </p>
         </div>
 
-        <div className="relative flex items-center justify-between gap-2 px-1 pb-0.5 text-[9px] text-slate-500">
-          <span>{item.date}</span>
+        <div className="relative flex items-center justify-between gap-1.5 px-0.5 pb-0.5 text-[6.5px] text-slate-500 sm:gap-2 sm:px-1 sm:text-[9px]">
+          <span className="shrink-0">{item.date}</span>
           <span className="truncate font-mono">ID: {item.credentialId}</span>
         </div>
       </div>
@@ -1525,33 +1527,35 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
 
   if (item.id === "apple") {
     return (
-      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-gradient-to-b from-[#FFFFFF] to-[#F4F4F5] p-3.5 text-zinc-900 shadow-inner xl:p-4">
-        <div className="relative flex items-center justify-between gap-1.5">
-          <div className="flex items-center gap-1.5">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-zinc-900" aria-hidden="true">
+      <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg border border-zinc-200 bg-gradient-to-b from-[#FFFFFF] to-[#F4F4F5] p-2 text-zinc-900 shadow-inner sm:rounded-xl sm:p-3.5 xl:p-4">
+        <div className="relative flex items-center justify-between gap-1 sm:gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 fill-zinc-900 sm:h-4 sm:w-4" aria-hidden="true">
               <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
             </svg>
-            <span className="text-[10px] font-semibold tracking-tight text-zinc-900">
+            <span className="text-[7.5px] font-semibold tracking-tight text-zinc-900 sm:text-[10px]">
               Apple Ads
             </span>
           </div>
-          <span className="text-[8px] font-medium uppercase tracking-wider text-zinc-400 xl:text-[9px]">
+          <span className="hidden text-[8px] font-medium uppercase tracking-wider text-zinc-400 sm:inline xl:text-[9px]">
             Credential
           </span>
         </div>
 
-        <div className="relative my-auto py-1.5 text-center">
-          <p className="text-[8px] font-medium uppercase tracking-[0.18em] text-zinc-400 xl:text-[9px]">
+        <div className="relative my-auto py-0.5 text-center sm:py-1.5">
+          <p className="text-[6.5px] font-medium uppercase tracking-[0.14em] text-zinc-400 sm:text-[8px] sm:tracking-[0.18em] xl:text-[9px]">
             Certificate of Achievement
           </p>
-          <p className="mt-0.5 font-display text-base font-bold tracking-tight text-zinc-950 xl:text-lg">
+          <p className="mt-0.5 font-display text-[11px] font-bold tracking-tight text-zinc-950 sm:text-base xl:text-lg">
             Harshad Nimble
           </p>
-          <p className="mt-1 text-[10px] font-medium text-zinc-600 xl:text-[11px]">{item.name}</p>
+          <p className="mt-0.5 line-clamp-2 text-[7.5px] font-medium leading-tight text-zinc-600 sm:mt-1 sm:text-[10px] xl:text-[11px]">
+            {item.name}
+          </p>
         </div>
 
-        <div className="relative flex items-center justify-between gap-2 border-t border-zinc-200 pt-2 text-[9px] text-zinc-500">
-          <span>{item.date}</span>
+        <div className="relative flex items-center justify-between gap-1.5 border-t border-zinc-200 pt-1 text-[6.5px] text-zinc-500 sm:gap-2 sm:pt-2 sm:text-[9px]">
+          <span className="shrink-0">{item.date}</span>
           <span className="truncate font-mono">ID: {item.credentialId}</span>
         </div>
       </div>
@@ -1559,42 +1563,44 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
   }
 
   return (
-    <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white p-3.5 text-slate-900 shadow-inner xl:p-4">
+    <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-lg border border-slate-200 bg-white p-2 text-slate-900 shadow-inner sm:rounded-xl sm:p-3.5 xl:p-4">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 flex h-1.5"
+        className="pointer-events-none absolute inset-x-0 top-0 flex h-1 sm:h-1.5"
       >
         <span className="flex-1 bg-[#4285F4]" />
         <span className="flex-1 bg-[#EA4335]" />
         <span className="flex-1 bg-[#FBBC05]" />
         <span className="flex-1 bg-[#34A853]" />
       </div>
-      <div className="relative flex items-center justify-between gap-1.5 pt-1">
-        <div className="flex items-center gap-1.5">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#34A853]/12 text-[10px] font-extrabold text-[#34A853]">
+      <div className="relative flex items-center justify-between gap-1 pt-0.5 sm:gap-1.5 sm:pt-1">
+        <div className="flex items-center gap-1 sm:gap-1.5">
+          <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-[#34A853]/12 text-[7px] font-extrabold text-[#34A853] sm:h-5 sm:w-5 sm:text-[10px]">
             G
           </span>
-          <span className="text-[9px] font-semibold tracking-wide text-slate-700 xl:text-[10px]">
+          <span className="text-[7px] font-semibold tracking-wide text-slate-700 sm:text-[9px] xl:text-[10px]">
             Google Digital Garage
           </span>
         </div>
-        <span className="rounded-full bg-[#34A853]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#188038]">
+        <span className="hidden rounded-full bg-[#34A853]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[#188038] sm:inline">
           Verified
         </span>
       </div>
 
-      <div className="relative my-auto py-1.5 text-center">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+      <div className="relative my-auto py-0.5 text-center sm:py-1.5">
+        <p className="text-[6.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:text-[9px] sm:tracking-[0.18em]">
           Awarded to
         </p>
-        <p className="mt-0.5 font-display text-base font-bold tracking-tight text-slate-900 xl:text-lg">
+        <p className="mt-0.5 font-display text-[11px] font-bold tracking-tight text-slate-900 sm:text-base xl:text-lg">
           Harshad Nimble
         </p>
-        <p className="mt-1 text-[10px] font-medium text-slate-600 xl:text-[11px]">{item.name}</p>
+        <p className="mt-0.5 line-clamp-2 text-[7.5px] font-medium leading-tight text-slate-600 sm:mt-1 sm:text-[10px] xl:text-[11px]">
+          {item.name}
+        </p>
       </div>
 
-      <div className="relative flex items-center justify-between gap-2 border-t border-slate-200 pt-2 text-[9px] text-slate-500">
-        <span>{item.date}</span>
+      <div className="relative flex items-center justify-between gap-1.5 border-t border-slate-200 pt-1 text-[6.5px] text-slate-500 sm:gap-2 sm:pt-2 sm:text-[9px]">
+        <span className="shrink-0">{item.date}</span>
         <span className="truncate font-mono">ID: {item.credentialId}</span>
       </div>
     </div>
@@ -1771,9 +1777,9 @@ function Awards() {
                   <CertificatePreview item={item} />
                 </div>
 
-                <div className="relative mt-2.5 flex flex-1 flex-col justify-between gap-2 sm:mt-4 sm:gap-4">
+                <div className="relative mt-2 flex flex-1 flex-col justify-between gap-1.5 sm:mt-4 sm:gap-4">
                   <div>
-                    <h3 className="font-display text-xs font-semibold leading-snug text-white sm:text-base xl:text-lg">
+                    <h3 className="font-display text-[11px] font-semibold leading-snug text-white sm:text-base xl:text-lg">
                       {item.name}
                     </h3>
                   </div>

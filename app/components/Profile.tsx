@@ -136,7 +136,7 @@ export default function Profile() {
               <SectionLabel>Certifications</SectionLabel>
               <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2.5 md:grid-cols-1 md:gap-3">
                 {certifications.map((item) => (
-                  <li key={item.name} className="text-[11px] leading-snug sm:text-sm">
+                  <li key={item.name} className="text-[10.5px] leading-snug sm:text-sm">
                     <span className="font-semibold text-white">{item.name}</span>
                     <span className="text-white/65"> — {item.issuer}</span>
                   </li>
