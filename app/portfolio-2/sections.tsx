@@ -13,7 +13,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight, Award, Calendar, Check, ChevronLeft, ChevronRight, Clapperboard, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Award, Check, ChevronLeft, ChevronRight, Clapperboard, Mail, Phone } from "lucide-react";
 import LogoCloudSwap from "@/components/ui/logo-clouds";
 import { BannerSlider, type BannerSlideItem } from "@/components/ui/banner-slider";
 
@@ -1057,14 +1057,6 @@ function SelectedWork() {
                   <p className={`mt-0.5 text-xs sm:text-sm ${isActive ? "text-white/85" : "text-white/45"}`}>
                     {role.title}
                   </p>
-                  {isActive && (
-                    <p className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-white/55">
-                      <Calendar className="h-3 w-3 text-[#C2F22E]/85" aria-hidden="true" />
-                      <span>
-                        {role.period} · {role.location}
-                      </span>
-                    </p>
-                  )}
                 </li>
               );
             })}
