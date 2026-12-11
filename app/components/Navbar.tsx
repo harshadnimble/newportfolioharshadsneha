@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { profile } from "../lib/profile";
 
 const leftLinks: { label: string; href: string }[] = [
@@ -10,19 +11,23 @@ const leftLinks: { label: string; href: string }[] = [
 
 const rightLinks: { label: string; href: string }[] = [
   { label: "Work", href: "#selected-work" },
-  { label: "Services", href: "#services" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "#portfolio-contact" },
 ];
 
 const allLinks = [...leftLinks, ...rightLinks];
-const sectionIds = allLinks.map((link) => link.href.slice(1));
+const sectionIds = allLinks
+  .filter((link) => link.href.startsWith("#"))
+  .map((link) => link.href.slice(1));
 
 export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState(baseHref ? "#selected-work" : "#home");
+  const [activeHref, setActiveHref] = useState(baseHref ? "/portfolio" : "#home");
   const getHref = (href: string) => (href.startsWith("#") ? `${baseHref}${href}` : href);
 
   useEffect(() => {
+    if (baseHref) return;
+
     const sections = sectionIds
       .map((id) => ({ id, el: document.getElementById(id) }))
       .filter((entry): entry is { id: string; el: HTMLElement } => entry.el !== null);
@@ -129,6 +134,18 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
         <nav aria-label="Secondary" className="hidden items-center gap-2 md:flex">
           {rightLinks.map((link) => {
             const isActive = activeHref === link.href;
+            if (!link.href.startsWith("#")) {
+              return (
+                <Link
+                  key={link.label}
+                  href={getHref(link.href)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={linkClass(isActive)}
+                >
+                  {link.label}
+                </Link>
+              );
+            }
             return (
               <a
                 key={link.label}
@@ -165,6 +182,22 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
         <div className="mx-auto mt-2 flex max-w-5xl flex-col gap-1 rounded-3xl border border-white/10 bg-[#0d0e0b]/95 p-4 text-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm md:hidden">
           {allLinks.map((link) => {
             const isActive = activeHref === link.href;
+            const mobileCls = isActive
+              ? "flex min-h-11 items-center rounded-full bg-lime px-4 text-sm font-semibold text-ink transition-colors"
+              : "flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/70 transition-colors hover:text-white";
+            if (!link.href.startsWith("#")) {
+              return (
+                <Link
+                  key={link.label}
+                  href={getHref(link.href)}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={mobileCls}
+                >
+                  {link.label}
+                </Link>
+              );
+            }
             return (
               <a
                 key={link.label}
@@ -174,11 +207,7 @@ export default function Navbar({ baseHref = "" }: { baseHref?: string }) {
                   if (!baseHref) setActiveHref(link.href);
                   setMenuOpen(false);
                 }}
-                className={
-                  isActive
-                    ? "flex min-h-11 items-center rounded-full bg-lime px-4 text-sm font-semibold text-ink transition-colors"
-                    : "flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-white/70 transition-colors hover:text-white"
-                }
+                className={mobileCls}
               >
                 {link.label}
               </a>
