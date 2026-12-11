@@ -142,15 +142,21 @@ export default function DisableContextMenu() {
       }
     };
 
+    const onDragStart = (e: DragEvent) => {
+      e.preventDefault();
+    };
+
     document.addEventListener("contextmenu", onContextMenu, true);
     document.addEventListener("mousedown", onRightMouseDown, true);
     document.addEventListener("auxclick", onAuxClick, true);
+    document.addEventListener("dragstart", onDragStart, true);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
 
     return () => {
       document.removeEventListener("contextmenu", onContextMenu, true);
       document.removeEventListener("mousedown", onRightMouseDown, true);
       document.removeEventListener("auxclick", onAuxClick, true);
+      document.removeEventListener("dragstart", onDragStart, true);
       window.removeEventListener("pointermove", onPointerMove);
       if (hideTimerRef.current !== null) {
         window.clearTimeout(hideTimerRef.current);

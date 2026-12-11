@@ -143,3 +143,18 @@ body.intro-lock { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) { .scroll-intro { display: none; } }
+
+/* Prevent long-press / drag / native download sheets on images and videos (mobile & desktop) */
+img,
+video {
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+a,
+button {
+  -webkit-touch-callout: none;
+}
