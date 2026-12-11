@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import KineticGrid from "@/components/ui/kinetic-grid";
+import DisableContextMenu from "./components/DisableContextMenu";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
       <body className="min-h-full bg-black text-ink">
+        <DisableContextMenu />
         <KineticGrid globalColor="monochrome">{children}</KineticGrid>
       </body>
     </html>
