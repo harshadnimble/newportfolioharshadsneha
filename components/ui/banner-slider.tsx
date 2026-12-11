@@ -123,9 +123,9 @@ export function BannerSlider({
     const fit = () => {
       const vw = window.innerWidth;
       if (vw < 640) {
-        const bw = Math.round(Math.min(220, Math.max(185, vw * 0.54)));
-        const bh = Math.round(bw * 1.85);
-        setGeo({ bw, bh, stepX: Math.round(bw * 0.42), h: bh + 28 });
+        const bw = Math.round(Math.min(180, Math.max(148, vw * 0.43)));
+        const bh = Math.round(bw * 1.8);
+        setGeo({ bw, bh, stepX: Math.round(bw * 0.42), h: bh + 20 });
         return;
       }
       if (vw < 1024) {
@@ -233,19 +233,19 @@ export function BannerSlider({
     <div ref={ref} className={cn("relative w-full overflow-x-clip", className)}>
       <div className="mx-auto max-w-3xl text-center">
         {badge && (
-          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E] sm:px-4 sm:py-1.5 sm:text-[11px]">
             {badge}
           </span>
         )}
-        <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-5xl">
           {title}
         </h2>
         {subtitle && (
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-white/60 sm:text-base">{subtitle}</p>
+          <p className="mx-auto mt-2 max-w-2xl text-xs text-white/60 sm:mt-3 sm:text-base">{subtitle}</p>
         )}
       </div>
 
-      <div className="relative mx-auto mt-8 w-full max-w-[1400px] sm:mt-10">
+      <div className="relative mx-auto mt-5 w-full max-w-[1400px] sm:mt-10">
         <button
           type="button"
           onClick={() => stepBy(-1)}

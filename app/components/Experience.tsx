@@ -62,34 +62,38 @@ export default function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative px-5 pt-4 pb-10 text-white sm:px-8 sm:pt-6 sm:pb-14 lg:px-12"
+      className="relative px-3.5 pt-2.5 pb-6 text-white sm:px-8 sm:pt-6 sm:pb-14 lg:px-12"
     >
-      <div className="mx-auto max-w-[1400px] rounded-2xl border border-white/14 bg-[#141713]/92 p-5 shadow-2xl backdrop-blur-sm sm:p-7 md:p-8">
-        <header className="flex items-center gap-3.5 border-b border-white/12 pb-5 sm:gap-4 sm:pb-6">
-          <span className="grid h-12 shrink-0 place-items-center rounded-xl bg-lime px-4 font-display text-base font-bold text-black sm:h-14 sm:px-5 sm:text-lg">Experience</span>
+      <div className="mx-auto max-w-[1400px] rounded-2xl border border-white/14 bg-[#141713]/92 p-3.5 shadow-2xl backdrop-blur-sm sm:p-7 md:p-8">
+        <header className="flex items-center gap-3 border-b border-white/12 pb-3.5 sm:gap-4 sm:pb-6">
+          <span className="grid h-9 shrink-0 place-items-center rounded-xl bg-lime px-3 font-display text-xs font-bold text-black sm:h-14 sm:px-5 sm:text-lg">
+            Experience
+          </span>
           <div className="min-w-0">
-            <h2 id="experience-heading" className="font-display text-xl font-bold sm:text-3xl">
+            <h2 id="experience-heading" className="font-display text-lg font-bold sm:text-3xl">
               Work <span className="text-lime">Experience</span>
             </h2>
-            <p className="mt-1 text-xs text-white/70 sm:text-base">Creative Designer · 8+ Years Experience</p>
+            <p className="mt-0.5 text-[11px] text-white/70 sm:mt-1 sm:text-base">
+              Creative Designer · 8+ Years Experience
+            </p>
           </div>
         </header>
 
-        <div className="py-6">
-          <p className="font-semibold">Creative thinking meets visual storytelling.</p>
-          <p className="mt-3 max-w-5xl text-sm leading-relaxed text-white/70 sm:text-base">
+        <div className="py-3.5 sm:py-6">
+          <p className="text-xs font-semibold sm:text-base">Creative thinking meets visual storytelling.</p>
+          <p className="mt-1.5 max-w-5xl text-xs leading-relaxed text-white/70 sm:mt-3 sm:text-base">
             I’m Harshad Nimble, a creative designer with experience in graphic design, motion graphics, video editing, and creative strategy. I create impactful brand visuals and campaigns for brands across multiple industries.
           </p>
         </div>
 
-        <div className="grid gap-4 border-t border-white/12 pt-6 sm:grid-cols-2">
-          <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
-            <p className="font-display text-2xl font-bold text-lime">08+</p>
-            <p className="mt-2 text-sm text-white/80">Years of Experience</p>
+        <div className="grid grid-cols-2 gap-2.5 border-t border-white/12 pt-3.5 sm:gap-4 sm:pt-6">
+          <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-3 sm:p-5">
+            <p className="font-display text-xl font-bold text-lime sm:text-2xl">08+</p>
+            <p className="mt-1 text-xs text-white/80 sm:mt-2 sm:text-sm">Years of Experience</p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-5">
-            <p className="font-display text-2xl font-bold text-lime">50+</p>
-            <p className="mt-2 text-sm text-white/80">Brands Worked With</p>
+          <div className="rounded-xl border border-white/10 bg-[#1b1f1a]/90 p-3 sm:p-5">
+            <p className="font-display text-xl font-bold text-lime sm:text-2xl">50+</p>
+            <p className="mt-1 text-xs text-white/80 sm:mt-2 sm:text-sm">Brands Worked With</p>
           </div>
         </div>
 

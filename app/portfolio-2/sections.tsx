@@ -914,27 +914,27 @@ function RoleCalloutCard({ role, index }: { role: ExperienceRole; index: number 
   const num = `0${index + 1}`;
 
   return (
-    <div className="relative rounded-2xl border border-[#C2F22E]/45 bg-[#0c100a]/90 px-5 py-5 shadow-[0_0_32px_rgba(194,242,46,0.12),inset_0_1px_0_rgba(194,242,46,0.18)] backdrop-blur-md sm:px-7 sm:py-6">
-      <div className="grid grid-cols-1 items-center gap-5 sm:grid-cols-[1fr_auto]">
+    <div className="relative rounded-2xl border border-[#C2F22E]/45 bg-[#0c100a]/90 px-4 py-3.5 shadow-[0_0_32px_rgba(194,242,46,0.12),inset_0_1px_0_rgba(194,242,46,0.18)] backdrop-blur-md sm:px-7 sm:py-6">
+      <div className="grid grid-cols-1 items-center gap-3.5 sm:grid-cols-[1fr_auto] sm:gap-5">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C2F22E]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C2F22E] sm:text-[11px]">
             Role — {num}
           </p>
-          <h3 className="mt-1.5 font-display text-lg font-extrabold uppercase tracking-tight text-white sm:text-[1.45rem]">
+          <h3 className="mt-1 font-display text-sm font-extrabold uppercase tracking-tight text-white sm:mt-1.5 sm:text-[1.45rem]">
             {role.title}
           </h3>
-          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/65 sm:text-sm">
+          <p className="mt-1.5 max-w-2xl text-[11px] leading-relaxed text-white/65 sm:mt-2 sm:text-sm">
             {role.description}
           </p>
         </div>
 
-        <div className="flex items-center gap-3 border-t border-white/12 pt-4 sm:flex-col sm:justify-center sm:border-l sm:border-t-0 sm:pl-7 sm:pt-0">
+        <div className="flex items-center gap-2.5 border-t border-white/12 pt-3 sm:flex-col sm:justify-center sm:gap-3 sm:border-l sm:border-t-0 sm:pl-7 sm:pt-0">
           <Clapperboard
-            className="h-7 w-7 shrink-0 text-[#C2F22E] drop-shadow-[0_0_12px_rgba(194,242,46,0.45)]"
+            className="h-5 w-5 shrink-0 text-[#C2F22E] drop-shadow-[0_0_12px_rgba(194,242,46,0.45)] sm:h-7 sm:w-7"
             strokeWidth={1.7}
             aria-hidden="true"
           />
-          <span className="whitespace-nowrap text-xs font-medium tracking-wide text-white/75">
+          <span className="whitespace-nowrap text-[11px] font-medium tracking-wide text-white/75 sm:text-xs">
             {role.shortTags}
           </span>
         </div>
@@ -954,7 +954,7 @@ function SelectedWork() {
     <section
       ref={sectionRef}
       id="selected-work"
-      className="relative w-full overflow-hidden px-5 py-16 text-white sm:px-8 sm:py-24 lg:px-12"
+      className="relative w-full overflow-hidden px-3.5 py-8 text-white sm:px-8 sm:py-24 lg:px-12"
     >
       {/* Subtle right-side emerald-lime atmospheric aura */}
       <div
@@ -962,14 +962,14 @@ function SelectedWork() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgba(194,242,46,0.14),rgba(194,242,46,0.03)_42%,transparent_72%)]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-start gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:items-center lg:gap-12">
+      <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-start gap-5 sm:gap-10 lg:grid-cols-[0.38fr_0.62fr] lg:items-center lg:gap-12">
         {/* Left Timeline Column */}
         <div>
-          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/[0.08] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/[0.08] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E] sm:px-4 sm:py-1.5 sm:text-[11px]">
             Career Timeline
           </span>
 
-          <h2 className="mt-5 font-display text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+          <h2 className="mt-3 font-display text-2xl font-bold leading-[1.04] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[3.35rem]">
             My Work
             <br />
             <span className="relative inline-block text-[#C2F22E]">
@@ -977,7 +977,7 @@ function SelectedWork() {
               <svg
                 viewBox="0 0 240 20"
                 aria-hidden="true"
-                className="mt-0.5 block h-3.5 w-[108%] -translate-x-1 overflow-visible"
+                className="mt-0.5 block h-2.5 w-[108%] -translate-x-1 overflow-visible sm:h-3.5"
                 fill="none"
               >
                 <path
@@ -997,7 +997,7 @@ function SelectedWork() {
             </span>
           </h2>
 
-          <ul className="relative mt-8 flex flex-col gap-5 sm:mt-10">
+          <ul className="relative mt-5 flex flex-col gap-3 sm:mt-10 sm:gap-5">
             {/* Vertical Timeline Rail aligned with 40px badge center (20px) */}
             <span
               aria-hidden="true"
@@ -1012,7 +1012,7 @@ function SelectedWork() {
                   onMouseEnter={() => setActive(index)}
                   onClick={() => setActive(index)}
                   aria-current={isActive ? "step" : undefined}
-                  className="relative cursor-pointer pl-14 transition-opacity duration-200"
+                  className="relative cursor-pointer pl-12 transition-opacity duration-200 sm:pl-14"
                 >
                   {isActive ? (
                     <span className="absolute left-0 top-0.5 z-10">
@@ -1025,12 +1025,12 @@ function SelectedWork() {
                     />
                   )}
 
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                     <h3
                       className={`font-display leading-tight transition-colors duration-200 ${
                         isActive
-                          ? "text-xl font-bold text-white sm:text-2xl"
-                          : "text-base font-medium text-white/75 hover:text-white sm:text-lg"
+                          ? "text-base font-bold text-white sm:text-2xl"
+                          : "text-sm font-medium text-white/75 hover:text-white sm:text-lg"
                       }`}
                     >
                       {role.href ? (
@@ -1215,25 +1215,25 @@ function WhyWorkWithMe() {
   return (
     <section
       id="work-with-me"
-      className="relative isolate px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12"
+      className="relative isolate px-3.5 py-8 text-white sm:px-8 sm:py-20 lg:px-12"
     >
       <div className="relative mx-auto max-w-[1400px]">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+          <span className="inline-flex items-center rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E] sm:px-4 sm:py-1.5 sm:text-[11px]">
             Why Work With Me
           </span>
-          <h2 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h2 className="mt-3 font-display text-2xl font-bold leading-[1.06] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-6xl">
             Why <span className="text-[#C2F22E]">Work With Me?</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-white/60 sm:text-base">
+          <p className="mx-auto mt-2 max-w-xl text-xs text-white/60 sm:mt-4 sm:text-base">
             Fast-track your digital projects with a streamlined, design-driven approach.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:mt-14 md:grid-cols-3 lg:gap-6">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-14 sm:gap-5 md:grid-cols-3 lg:gap-6">
           {whyWorkWithMe.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#141713]/92 p-6 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C2F22E]/50 sm:p-7">
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#141713]/92 p-4 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C2F22E]/50 sm:p-7">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_50%_at_50%_38%,rgba(194,242,46,0.16)_0%,rgba(217,217,217,0)_100%)]"
@@ -1241,36 +1241,36 @@ function WhyWorkWithMe() {
 
                 {/* Top row: Lime number pill & category tag */}
                 <div className="relative flex items-center justify-between gap-2">
-                  <span className="inline-flex h-8 min-w-[2.25rem] items-center justify-center rounded-lg bg-[#C2F22E] px-2 text-xs font-extrabold text-[#111111] shadow-[0_0_16px_rgba(194,242,46,0.35)]">
+                  <span className="inline-flex h-6 min-w-[1.85rem] items-center justify-center rounded-lg bg-[#C2F22E] px-1.5 text-[11px] font-extrabold text-[#111111] shadow-[0_0_16px_rgba(194,242,46,0.35)] sm:h-8 sm:min-w-[2.25rem] sm:px-2 sm:text-xs">
                     {item.num}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/65">
+                  <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/65 sm:px-3 sm:py-1 sm:text-[10px]">
                     {item.badge}
                   </span>
                 </div>
 
                 {/* Center vector illustration */}
-                <div className="relative my-6 flex items-center justify-center sm:my-7">
+                <div className="relative my-2 flex scale-75 items-center justify-center sm:my-7 sm:scale-100">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute h-28 w-28 rounded-full bg-[#C2F22E]/15 blur-2xl"
+                    className="pointer-events-none absolute h-20 w-20 rounded-full bg-[#C2F22E]/15 blur-2xl sm:h-28 sm:w-28"
                   />
                   <WhyWorkIllustration id={item.id} />
                 </div>
 
                 {/* Text & checklist footer */}
                 <div className="relative">
-                  <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
+                  <h3 className="font-display text-base font-bold text-white sm:text-2xl">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-white/65 sm:text-sm">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-white/65 sm:mt-2.5 sm:text-sm">
                     {item.detail}
                   </p>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-4 text-xs text-white/75">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-white/10 pt-3 text-[11px] text-white/75 sm:mt-6 sm:gap-x-4 sm:gap-y-2 sm:pt-4 sm:text-xs">
                     {item.highlights.map((tag) => (
                       <span key={tag} className="inline-flex items-center gap-1.5">
-                        <Check className="h-3.5 w-3.5 text-[#C2F22E]" strokeWidth={2.5} aria-hidden="true" />
+                        <Check className="h-3 w-3 text-[#C2F22E] sm:h-3.5 sm:w-3.5" strokeWidth={2.5} aria-hidden="true" />
                         {tag}
                       </span>
                     ))}
@@ -1282,8 +1282,8 @@ function WhyWorkWithMe() {
         </div>
       </div>
 
-      <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-14 sm:pt-20" />
-      <div className="relative z-10 mx-auto max-w-[1400px] pt-14 sm:pt-20">
+      <LogoCloudSwap className="relative z-10 px-0 pb-0 pt-8 sm:pt-20" />
+      <div className="relative z-10 mx-auto max-w-[1400px] pt-8 sm:pt-20">
         <BannerSlider items={bannerSliderItems} />
       </div>
     </section>
@@ -1293,33 +1293,33 @@ function WhyWorkWithMe() {
 function Services() {
   return (
     <section id="services" aria-labelledby="audience-heading" className="relative text-white">
-      <div className="px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-12">
-        <div className="mx-auto grid w-full max-w-[1400px] items-center gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:gap-12">
+      <div className="px-3.5 pt-8 pb-6 sm:px-8 sm:pt-20 sm:pb-16 lg:px-12">
+        <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 sm:gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:gap-12">
           <Reveal>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C2F22E] sm:mb-4 sm:text-sm">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C2F22E] sm:mb-4 sm:text-sm">
               Product &amp; Brand Designer
             </p>
             <h2
               id="audience-heading"
-              className="max-w-[780px] font-display text-[clamp(2.4rem,6.8vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.045em]"
+              className="max-w-[780px] font-display text-[clamp(1.85rem,7.2vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.045em]"
             >
               <span className="block">Design That</span>
               <span className="block">Speaks</span>
               <span className="block text-[#C2F22E]">to Your Audience</span>
             </h2>
-            <p className="mt-5 max-w-[540px] text-sm leading-relaxed text-white/70 sm:mt-7 sm:text-lg sm:leading-[1.65]">
+            <p className="mt-3 max-w-[540px] text-xs leading-relaxed text-white/70 sm:mt-7 sm:text-lg sm:leading-[1.65]">
               I create brand identities, motion graphics, and digital experiences that help brands connect with the people they want to reach.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-4">
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C2F22E] px-5 py-3 text-sm font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C2F22E] px-4 py-2 text-xs font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 View Work <span aria-hidden="true">→</span>
               </Link>
               <a
                 href="#portfolio-contact"
-                className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-4 py-2 text-xs font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Let&apos;s Collaborate
               </a>
@@ -1327,7 +1327,7 @@ function Services() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="relative mx-auto h-[340px] w-full max-w-[760px] sm:h-[480px] lg:h-[540px] xl:h-[600px]">
+            <div className="relative mx-auto h-[230px] w-full max-w-[760px] sm:h-[480px] lg:h-[540px] xl:h-[600px]">
               <Link
                 href="/portfolio/khelo-fantasy"
                 aria-label="View Khelo Fantasy Live project"
@@ -1375,26 +1375,26 @@ function Services() {
       </div>
 
       {/* Core Capabilities & Expertise 5-card grid */}
-      <div className="relative mx-auto max-w-[1400px] px-5 pt-8 pb-14 sm:px-8 sm:pt-12 sm:pb-20 lg:px-12">
+      <div className="relative mx-auto max-w-[1400px] px-3.5 pt-4 pb-8 sm:px-8 sm:pt-12 sm:pb-20 lg:px-12">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E] sm:px-4 sm:py-1.5 sm:text-[11px]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C2F22E]" aria-hidden="true" />
             Services
           </span>
-          <h3 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:mt-5 sm:text-4xl md:text-5xl">
             Core Capabilities <span className="text-[#C2F22E]">&amp; Expertise</span>
           </h3>
-          <p className="mt-3 text-sm text-white/60 sm:text-base">
+          <p className="mt-2 text-xs text-white/60 sm:mt-3 sm:text-base">
             Crafting digital experiences across brand, strategy, product, web, and motion.
           </p>
         </Reveal>
 
-        <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-5">
+        <div className="relative mt-6 grid grid-cols-2 gap-2.5 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5 xl:gap-5">
           {services.map((service, index) => (
-            <Reveal key={service.title} delay={index * 0.06} className="h-full">
+            <Reveal key={service.title} delay={index * 0.06} className="h-full [&:last-child]:col-span-2 sm:[&:last-child]:col-span-1">
               <a
                 href="#portfolio-contact"
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#161714]/90 p-6 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C2F22E]/50 sm:p-7 xl:p-5 2xl:p-6"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#161714]/90 p-3.5 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C2F22E]/50 sm:p-7 xl:p-5 2xl:p-6"
               >
                 <div
                   aria-hidden="true"
@@ -1402,28 +1402,28 @@ function Services() {
                 />
 
                 <div className="relative flex items-center justify-between">
-                  <span className="font-display text-sm font-semibold tracking-wider text-[#C2F22E]">
+                  <span className="font-display text-xs font-semibold tracking-wider text-[#C2F22E] sm:text-sm">
                     {service.num}
                   </span>
                   <ArrowBadge />
                 </div>
 
-                <div className="relative my-6 flex items-center justify-center sm:my-7">
+                <div className="relative my-2 flex scale-[0.72] items-center justify-center sm:my-7 sm:scale-100">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute h-32 w-32 rounded-full bg-[#C2F22E]/18 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                    className="pointer-events-none absolute h-20 w-20 rounded-full bg-[#C2F22E]/18 blur-2xl transition-opacity duration-300 group-hover:opacity-100 sm:h-32 sm:w-32"
                   />
                   <ServiceIllustration id={service.id} />
                 </div>
 
                 <div className="relative">
-                  <h4 className="font-display text-xl font-bold text-white sm:text-2xl">
+                  <h4 className="font-display text-sm font-bold text-white sm:text-2xl">
                     {service.title}
                   </h4>
-                  <ul className="mt-4 space-y-2.5">
+                  <ul className="mt-2 space-y-1 sm:mt-4 sm:space-y-2.5">
                     {service.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-center gap-2.5 text-sm text-white/80">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2F22E]" />
+                      <li key={bullet} className="flex items-center gap-1.5 text-[11px] text-white/80 sm:gap-2.5 sm:text-sm">
+                        <span className="h-1 w-1 shrink-0 rounded-full bg-[#C2F22E] sm:h-1.5 sm:w-1.5" />
                         {bullet}
                       </li>
                     ))}
@@ -1603,7 +1603,7 @@ function CertificatePreview({ item }: { item: CertificationItem }) {
 
 function AwardsTrophy() {
   return (
-    <div className="relative mx-auto flex h-36 w-36 shrink-0 items-center justify-center sm:h-44 sm:w-44 md:mx-0">
+    <div className="relative flex h-20 w-20 shrink-0 items-center justify-center sm:h-44 sm:w-44">
       {/* Ambient gold & lime halo */}
       <div
         aria-hidden="true"
@@ -1737,19 +1737,19 @@ function Awards() {
   return (
     <section
       id="certificates"
-      className="relative px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-12"
+      className="relative px-3.5 py-8 text-white sm:px-8 sm:py-20 lg:px-12"
     >
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E]">
+          <div className="flex flex-row items-center justify-between gap-3 md:items-end md:gap-8">
+            <div className="min-w-0 max-w-3xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2F22E] sm:px-4 sm:py-1.5 sm:text-[11px]">
                 Honors &amp; Certifications
               </span>
-              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h2 className="mt-3 font-display text-2xl font-bold leading-[1.06] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-6xl">
                 Certificates and<br />Industry <span className="text-[#C2F22E]">Recognition</span>
               </h2>
-              <p className="mt-4 max-w-2xl text-sm text-white/60 sm:text-base">
+              <p className="mt-2 max-w-2xl text-xs text-white/60 sm:mt-4 sm:text-base">
                 Recognized by industry leaders for excellence in design, strategy, and digital innovation.
               </p>
             </div>
@@ -1758,10 +1758,10 @@ function Awards() {
           </div>
         </Reveal>
 
-        <div className="relative mt-12 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 xl:gap-6">
+        <div className="relative mt-6 grid grid-cols-2 gap-2.5 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 xl:gap-6">
           {certifications.map((item, index) => (
             <Reveal key={item.name} delay={index * 0.08} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#C2F22E]/28 bg-[#141712]/92 p-4 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C2F22E]/60 xl:p-5">
+              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#C2F22E]/28 bg-[#141712]/92 p-2.5 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C2F22E]/60 sm:rounded-2xl sm:p-4 xl:p-5">
                 <div
                   aria-hidden="true"
                   className="radial-mask-bg-fill pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(194,242,46,0.22)_0%,rgba(217,217,217,0)_100%)]"
@@ -1771,15 +1771,15 @@ function Awards() {
                   <CertificatePreview item={item} />
                 </div>
 
-                <div className="relative mt-4 flex flex-1 flex-col justify-between gap-4">
+                <div className="relative mt-2.5 flex flex-1 flex-col justify-between gap-2 sm:mt-4 sm:gap-4">
                   <div>
-                    <h3 className="font-display text-base font-semibold leading-snug text-white xl:text-lg">
+                    <h3 className="font-display text-xs font-semibold leading-snug text-white sm:text-base xl:text-lg">
                       {item.name}
                     </h3>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <p className="text-xs font-medium text-[#C2F22E] xl:text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5 sm:gap-2 sm:pt-1">
+                    <p className="text-[10px] font-medium text-[#C2F22E] sm:text-xs xl:text-sm">
                       {item.issuer} · {item.date}
                     </p>
 
@@ -1788,12 +1788,12 @@ function Awards() {
                         href={item.verifyUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/10 px-3 py-1.5 text-xs font-semibold text-[#C2F22E] transition-colors hover:bg-[#C2F22E] hover:text-black"
+                        className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-[#C2F22E]/45 bg-[#C2F22E]/10 px-2 py-0.5 text-[10px] font-semibold text-[#C2F22E] transition-colors hover:bg-[#C2F22E] hover:text-black sm:px-3 sm:py-1.5 sm:text-xs"
                       >
-                        Verify <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        Verify <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       </a>
                     ) : (
-                      <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/8 px-3 py-1.5 text-xs font-semibold text-[#C2F22E]">
+                      <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-[#C2F22E]/35 bg-[#C2F22E]/8 px-2 py-0.5 text-[10px] font-semibold text-[#C2F22E] sm:px-3 sm:py-1.5 sm:text-xs">
                         Verified
                       </span>
                     )}
@@ -2025,11 +2025,11 @@ function ContactFooter() {
   return (
     <footer
       id="portfolio-contact"
-      className="relative px-5 pt-14 pb-12 text-white sm:px-8 sm:pt-20 sm:pb-14 lg:px-12"
+      className="relative px-3.5 pt-8 pb-8 text-white sm:px-8 sm:pt-20 sm:pb-14 lg:px-12"
     >
       <div className="relative mx-auto max-w-[1400px]">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#121411]/95 px-6 py-9 shadow-2xl backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+          <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#121411]/95 px-4 py-6 shadow-2xl backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-12 sm:py-14 lg:px-16 lg:py-16">
             {/* Subtle lime hairline accents along top & bottom */}
             <div
               aria-hidden="true"
@@ -2049,40 +2049,40 @@ function ContactFooter() {
               className="pointer-events-none absolute -right-16 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#C2F22E]/10 blur-3xl"
             />
 
-            <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="relative grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
               {/* Left Column: CTA */}
               <div className="lg:col-span-6">
-                <span className="inline-flex items-center rounded-full bg-[#C2F22E] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#111111] shadow-[0_0_24px_rgba(194,242,46,0.45)]">
+                <span className="inline-flex items-center rounded-full bg-[#C2F22E] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#111111] shadow-[0_0_24px_rgba(194,242,46,0.45)] sm:px-4 sm:py-1.5 sm:text-[11px]">
                   Let&apos;s Work Together
                 </span>
 
-                <h2 className="mt-6 font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                <h2 className="mt-4 font-display text-2xl font-bold leading-[1.08] tracking-tight text-white sm:mt-6 sm:text-4xl lg:text-5xl">
                   Ready to Bring Your
                   <br />
                   <span className="text-[#C2F22E]">Vision to Life?</span>
                 </h2>
 
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60 sm:text-base">
+                <p className="mt-2.5 max-w-md text-xs leading-relaxed text-white/60 sm:mt-4 sm:text-base">
                   Available for freelance, contract work, and creative collaborations worldwide. Let&apos;s create something extraordinary.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3.5">
                   <a
                     href="https://wa.me/918830695460?text=Hi%20Harshad%2C%20I%27d%20like%20to%20discuss%20a%20project."
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[#C2F22E] px-6 py-3.5 text-sm font-semibold text-[#111111] shadow-[0_0_28px_rgba(194,242,46,0.38)] transition-transform hover:scale-[1.03] hover:bg-[#b8e632]"
+                    className="inline-flex w-fit items-center gap-2 rounded-full bg-[#C2F22E] px-4 py-2.5 text-xs font-semibold text-[#111111] shadow-[0_0_28px_rgba(194,242,46,0.38)] transition-transform hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                   >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 fill-current sm:h-4 sm:w-4" aria-hidden="true">
                       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.76 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z" />
                     </svg>
                     WhatsApp Chat
                   </a>
                   <a
                     href="mailto:harshadnimble@gmail.com"
-                    className="inline-flex w-fit items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#111111] shadow-[0_0_24px_rgba(255,255,255,0.25)] transition-transform hover:scale-[1.03]"
+                    className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#111111] shadow-[0_0_24px_rgba(255,255,255,0.25)] transition-transform hover:scale-[1.03] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                   >
-                    Get in Touch <ArrowUpRight className="h-4 w-4" />
+                    Get in Touch <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </a>
                 </div>
               </div>

@@ -160,58 +160,58 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(52%_65%_at_72%_54%,rgba(194,242,46,0.22)_0%,rgba(194,242,46,0.06)_44%,transparent_74%)]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-6 px-5 pt-10 sm:px-8 sm:pt-14 lg:min-h-[640px] lg:grid-cols-[0.86fr_1.14fr] lg:gap-4 lg:px-12 lg:pt-6 xl:min-h-[720px]">
+      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-3 px-4 pt-5 sm:gap-6 sm:px-8 sm:pt-14 lg:min-h-[640px] lg:grid-cols-[0.86fr_1.14fr] lg:gap-4 lg:px-12 lg:pt-6 xl:min-h-[720px]">
         {/* Left Column: Banner Typography & Script Tagline */}
-        <div className="relative z-10 flex flex-col justify-center pb-2 lg:pb-10">
-          <div className="flex items-center gap-4">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.44em] text-white/95 sm:text-sm">
+        <div className="relative z-10 flex flex-col justify-center pb-1 lg:pb-10">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <span className="font-display text-[10px] font-semibold uppercase tracking-[0.38em] text-white/95 sm:text-sm sm:tracking-[0.44em]">
               Designer
             </span>
-            <span className="h-px w-24 bg-white/55 sm:w-44" aria-hidden="true" />
+            <span className="h-px w-16 bg-white/55 sm:w-44" aria-hidden="true" />
           </div>
 
-          <h1 className="mt-3.5 font-display font-black uppercase leading-[0.88] tracking-tight">
-            <span className="block text-[clamp(3.1rem,7.2vw,6.1rem)] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+          <h1 className="mt-2 font-display font-black uppercase leading-[0.88] tracking-tight sm:mt-3.5">
+            <span className="block text-[clamp(2.2rem,9vw,6.1rem)] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
               Harshad
             </span>
-            <span className="block text-[clamp(3.1rem,7.2vw,6.1rem)] text-[#C2F22E] drop-shadow-[0_4px_28px_rgba(194,242,46,0.25)]">
+            <span className="block text-[clamp(2.2rem,9vw,6.1rem)] text-[#C2F22E] drop-shadow-[0_4px_28px_rgba(194,242,46,0.25)]">
               Nimble
             </span>
           </h1>
 
-          <p className="mt-4 font-display text-xs font-medium uppercase tracking-[0.28em] text-white/85 sm:text-sm sm:tracking-[0.36em]">
+          <p className="mt-2.5 font-display text-[10px] font-medium uppercase tracking-[0.22em] text-white/85 sm:mt-4 sm:text-sm sm:tracking-[0.36em]">
             Motion &nbsp;•&nbsp; Graphics &nbsp;•&nbsp; Branding
           </p>
 
           {/* Redesigned Creative Manifesto Pill & Hero Actions */}
-          <div className="mt-7 flex flex-col items-start gap-6 sm:mt-9">
-            <div className="inline-flex flex-wrap items-center gap-3 rounded-2xl border border-[#C2F22E]/35 bg-[#121610]/85 px-4 py-2.5 shadow-[0_0_28px_rgba(194,242,46,0.12)] backdrop-blur-md sm:gap-4 sm:px-5 sm:py-3">
-              <span className="inline-flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-white sm:text-base">
+          <div className="mt-4 flex flex-col items-start gap-3.5 sm:mt-9 sm:gap-6">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#C2F22E]/35 bg-[#121610]/85 px-3 py-1.5 shadow-[0_0_28px_rgba(194,242,46,0.12)] backdrop-blur-md sm:gap-4 sm:rounded-2xl sm:px-5 sm:py-3">
+              <span className="inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-wide text-white sm:gap-2 sm:text-base">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C2F22E]" aria-hidden="true" />
                 Design
               </span>
-              <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-              <span className="inline-flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-white sm:text-base">
+              <span className="h-3 w-px bg-white/15 sm:h-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-wide text-white sm:gap-2 sm:text-base">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C2F22E]" aria-hidden="true" />
                 Create
               </span>
-              <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-              <span className="inline-flex items-center gap-2 font-display text-sm font-bold tracking-wide text-[#C2F22E] sm:text-base">
+              <span className="h-3 w-px bg-white/15 sm:h-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold tracking-wide text-[#C2F22E] sm:gap-2 sm:text-base">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C2F22E] shadow-[0_0_8px_rgba(194,242,46,0.9)]" aria-hidden="true" />
                 Inspire
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C2F22E] px-6 py-3 text-sm font-bold text-[#111210] shadow-[0_0_26px_rgba(194,242,46,0.38)] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C2F22E] px-4 py-2 text-xs font-bold text-[#111210] shadow-[0_0_26px_rgba(194,242,46,0.38)] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 View Portfolio <span aria-hidden="true">→</span>
               </Link>
               <a
                 href="#portfolio-contact"
-                className="inline-flex items-center rounded-full border border-white/25 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center rounded-full border border-white/25 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Let&apos;s Talk
               </a>
@@ -224,7 +224,7 @@ export default function Hero() {
           <div
             ref={rigRef}
             style={{ transformOrigin: "center 84%" }}
-            className="relative aspect-[980/1024] w-full max-w-[440px] will-change-transform sm:max-w-[540px] lg:max-w-[680px] xl:max-w-[740px]"
+            className="relative aspect-[980/1024] w-full max-w-[280px] will-change-transform sm:max-w-[460px] lg:max-w-[680px] xl:max-w-[740px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
