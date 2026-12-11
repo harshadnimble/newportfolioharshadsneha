@@ -123,9 +123,9 @@ export function BannerSlider({
     const fit = () => {
       const vw = window.innerWidth;
       if (vw < 640) {
-        const bw = Math.round(Math.min(148, Math.max(126, vw * 0.36)));
-        const bh = Math.round(bw * 1.68);
-        setGeo({ bw, bh, stepX: Math.round(bw * 0.44), h: bh + 18 });
+        const bw = Math.round(Math.min(132, Math.max(108, vw * 0.3)));
+        const bh = Math.round(bw * 1.9);
+        setGeo({ bw, bh, stepX: Math.round(bw * 0.45), h: bh + 20 });
         return;
       }
       if (vw < 1024) {

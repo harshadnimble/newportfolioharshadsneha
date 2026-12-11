@@ -1294,32 +1294,32 @@ function Services() {
   return (
     <section id="services" aria-labelledby="audience-heading" className="relative text-white">
       <div className="px-3.5 pt-8 pb-6 sm:px-8 sm:pt-20 sm:pb-16 lg:px-12">
-        <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 sm:gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:gap-12">
+        <div className="mx-auto grid w-full max-w-[1400px] grid-cols-[1fr_1fr] items-center gap-3 sm:gap-10 lg:grid-cols-[0.96fr_1.04fr] lg:gap-12">
           <Reveal>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C2F22E] sm:mb-4 sm:text-sm">
+            <p className="mb-1.5 text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#C2F22E] sm:mb-4 sm:text-sm sm:tracking-[0.2em]">
               Product &amp; Brand Designer
             </p>
             <h2
               id="audience-heading"
-              className="max-w-[780px] font-display text-[clamp(1.85rem,7.2vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.045em]"
+              className="max-w-[780px] font-display text-[clamp(1.2rem,5.2vw,6.1rem)] font-bold leading-[0.98] tracking-[-0.045em]"
             >
               <span className="block">Design That</span>
               <span className="block">Speaks</span>
               <span className="block text-[#C2F22E]">to Your Audience</span>
             </h2>
-            <p className="mt-3 max-w-[540px] text-xs leading-relaxed text-white/70 sm:mt-7 sm:text-lg sm:leading-[1.65]">
+            <p className="mt-2 max-w-[540px] text-[10px] leading-snug text-white/70 sm:mt-7 sm:text-lg sm:leading-[1.65]">
               I create brand identities, motion graphics, and digital experiences that help brands connect with the people they want to reach.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-4">
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:mt-9 sm:gap-4">
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#C2F22E] px-4 py-2 text-xs font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center gap-1 rounded-full bg-[#C2F22E] px-3 py-1.5 text-[10px] font-semibold text-[#111210] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#b8e632] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 View Work <span aria-hidden="true">→</span>
               </Link>
               <a
                 href="#portfolio-contact"
-                className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-4 py-2 text-xs font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
+                className="inline-flex items-center rounded-full border border-white/25 bg-black/25 px-3 py-1.5 text-[10px] font-medium text-white transition-colors duration-200 hover:border-[#C2F22E] hover:text-[#C2F22E] sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Let&apos;s Collaborate
               </a>
@@ -1327,7 +1327,7 @@ function Services() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="relative mx-auto h-[230px] w-full max-w-[760px] sm:h-[480px] lg:h-[540px] xl:h-[600px]">
+            <div className="relative mx-auto h-[185px] w-full max-w-[760px] sm:h-[420px] lg:h-[540px] xl:h-[600px]">
               <Link
                 href="/portfolio/khelo-fantasy"
                 aria-label="View Khelo Fantasy Live project"
